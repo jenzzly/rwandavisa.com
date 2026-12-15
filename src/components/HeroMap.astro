@@ -23,7 +23,7 @@
     // Initialize Leaflet map
     const map = L.map('rwandaMap').setView([-1.9441, 29.8739], 8);
     
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> & CartoDB',
       maxZoom: 13
     }).addTo(map);
