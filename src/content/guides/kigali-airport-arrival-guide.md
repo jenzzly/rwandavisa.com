@@ -37,3 +37,5 @@ Rwanda bans single-use plastic bags — they can be confiscated on arrival, so p
 Send your flight details and hotel. We can arrange a fixed-price pickup and a first-day plan so you land, connect and get to your hotel without negotiating anything at midnight.
 
 **Before you fly:** make sure your travel medical insurance covers Rwanda for the whole trip. [SafetyWing Nomad Insurance](https://safetywing.com/nomad-insurance?referenceID=26658220&utm_source=26658220&utm_medium=Ambassador) can be bought even after departure. *(Affiliate link — we may earn a commission at no extra cost to you.)*
+
+**Data on landing:** an [Airalo Rwanda eSIM](https://airalo.tpx.lu/7IGsbrw6) activates before you land, so maps, WhatsApp and ride apps work the moment you exit arrivals — buy a local MTN SIM later for a Rwandan number and MoMo. *(Affiliate link — we may earn a commission at no extra cost to you.)*
