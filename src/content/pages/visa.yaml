@@ -1,65 +1,66 @@
-title: Rwanda Visa Services - Easy E-Visa Application Guide
-label: Visa Services
-heading: "Rwanda E-Visa Guide 2025"
-subheading: "Step-by-step guidance for Rwanda's online visa system — approved in as little as 72 hours for most nationalities."
+title: Rwanda Visa Guide 2026 - Fees, Visa on Arrival & How to Apply
+label: Independent visa guide — not a government website
+heading: "Rwanda Visa Guide 2026"
+subheading: "Every nationality can get a visa on arrival in Rwanda. Many visitors pay nothing. Here is who pays what, and how to apply online first if you prefer."
 visaTypes:
   - icon: "🏖️"
-    title: Tourist Visa
-    desc: 30-day single entry for leisure travel, sightseeing, and visiting family. Renewable once in-country.
-    fee: "$50"
-    processing: 3-5 business days
+    title: Holiday / Tourist Visa (V1)
+    desc: 30-day single entry for leisure, sightseeing, and visiting family. Multiple-entry version lasts 90 days.
+    fee: "$0–$50 single / $70 multiple"
+    processing: On arrival, or ~4 days online via Irembo
   - icon: "💼"
-    title: Business Visa
-    desc: For meetings, conferences, training, or short-term professional engagements. Valid for 30-90 days.
-    fee: "$50"
-    processing: 3-5 business days
-  - icon: "🎓"
-    title: Student Visa
-    desc: For academic programs, research, or internships at Rwandan institutions. Valid for duration of study.
-    fee: "$50"
-    processing: 7-10 business days
+    title: Conference / Business Visit (V5/V6)
+    desc: For meetings, conferences, and short business visits. A visitor visa does not allow employment in Rwanda.
+    fee: "$0–$50 single / $70 multiple"
+    processing: On arrival, or ~4 days online via Irembo
+  - icon: "🌍"
+    title: East Africa Tourist Visa (V11)
+    desc: One visa for Rwanda, Kenya, and Uganda. Multiple entry within the three countries for 90 days.
+    fee: "$100"
+    processing: Apply online before travel via Irembo
   - icon: "✈️"
     title: Transit Visa
     desc: For passing through Rwanda to another destination. Valid for up to 72 hours.
-    fee: "$30"
-    processing: 24-48 hours
+    fee: "$0–$30"
+    processing: On arrival or online via Irembo
 requirementGroups:
-  - icon: "🌍"
-    title: Visa-Free Access
-    intro: "All African Union member states, including:"
-    items:
-      - "Kenya, Uganda, Tanzania"
-      - "South Africa, Nigeria, Ghana"
-      - "Ethiopia, Senegal, Egypt"
-    footnote: "Stay: Up to 90 days"
-  - icon: "📋"
-    title: E-Visa Required
-    intro: "Most other nationalities need an e-visa:"
-    items:
-      - "United States, Canada"
-      - "United Kingdom, Australia"
-      - "Germany, France, Italy"
-      - "China, India, Japan"
-    footnote: "Processing: 72 hours average"
   - icon: "✅"
-    title: Visa on Arrival
-    intro: "Available at Kigali Airport for:"
+    title: Fee Waived — 30 Days
+    intro: "Citizens of African Union, Commonwealth, and La Francophonie member states get a visa on arrival with the fee waived for a 30-day visit, including:"
     items:
-      - "All AU member states"
-      - "Select other nationalities"
-    footnote: "Fee: $50 cash or card"
+      - "United Kingdom, Canada, Australia, India"
+      - "France, Belgium and other Francophonie states"
+      - "Nigeria, South Africa, Ghana and other AU states"
+    footnote: "Fee: $0 for 30 days"
+  - icon: "🌍"
+    title: Free Longer Stays
+    intro: "Some passports get more than 30 days free:"
+    items:
+      - "East African Community citizens: free pass up to 6 months"
+      - "19 listed countries (incl. Ghana, Indonesia, Philippines, Qatar, Senegal, Singapore): free up to 90 days"
+    footnote: "Fee: $0"
+  - icon: "📋"
+    title: Pay on Arrival or Online
+    intro: "Everyone else — including United States, Germany, Italy, Spain, Netherlands, China, and Japan — can simply get a visa on arrival, or apply online first:"
+    items:
+      - "Single entry, 30 days: $50"
+      - "Multiple entry, 90 days: $70"
+      - "East Africa Tourist Visa: $100"
+    footnote: "No advance application required"
 steps:
   - icon: "1️⃣"
-    title: Complete Online Form
-    desc: Fill out the application at irembo.gov.rw with your personal and travel details.
+    title: Check Your Fee
+    desc: Find your passport in the groups above. If your fee is waived, you can travel with just your passport and get the visa on arrival.
   - icon: "2️⃣"
-    title: Upload Documents
-    desc: Passport scan, photo, flight booking, and accommodation proof.
+    title: Apply Online (Optional)
+    desc: Prefer paperwork done before you fly? Apply only on the official Irembo portal, irembo.gov.rw, under Immigration and Emigration → Visa Application.
   - icon: "3️⃣"
-    title: Pay & Receive
-    desc: Pay $50 online and receive your approved visa via email within 72 hours.
+    title: Pay the Government Direct
+    desc: Pay any government fee on Irembo or on arrival — never to a third-party website claiming to be official. Rwanda has no authorised visa agent.
 notes:
-  - Passport must be valid for at least 6 months from arrival date
-  - Yellow fever vaccination certificate required for travelers from endemic countries
-  - Print your e-visa approval — you'll need it for boarding and arrival
-  - East Africa Tourist Visa allows travel between Rwanda, Kenya, and Uganda ($100)
+  - "Independent guide: RwandaVisa.com is not affiliated with the Government of Rwanda and cannot issue visas. Official channels are irembo.gov.rw, migration.gov.rw, Rwandan missions, and visa on arrival."
+  - Passport must be valid for at least 6 months from arrival date.
+  - Yellow fever vaccination certificate may be required if arriving from a country with risk of transmission.
+  - A visitor visa does not permit employment. For work, study, or long stays, ask DGIE which permit class applies before travelling.
+  - Rules and fees change — confirm on irembo.gov.rw shortly before you travel.
+  - "Need a second pair of eyes? We offer paid trip/visa checklist reviews on our contact page. That fee is for our advice only; any government fee is paid by you direct."

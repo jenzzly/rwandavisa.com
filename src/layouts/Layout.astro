@@ -5,7 +5,8 @@ export interface Props {
   description?: string;
 }
 import '../styles/global.css';
-const { title, description = "Rwanda travel and visa services — gorilla trekking, tours, and expert guidance" } = Astro.props;
+const { title, description = "Independent Rwanda travel guide — visa rules explained, gorilla trekking, tours, and trip planning help. Not a government website." } = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://rwandavisa.com').href;
 ---
 
 <!DOCTYPE html>
@@ -17,7 +18,15 @@ const { title, description = "Rwanda travel and visa services — gorilla trekki
   <meta name="description" content={description}>
   <meta name="keywords" content="Rwanda travel, Rwanda visa, gorilla trekking, Kigali, Musanze, Rubavu, Akagera safari">
   <meta name="google-adsense-account" content="ca-pub-8770614237621568">
-  <link rel="canonical" href="https://www.rwandavisa.com/">
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RwandaVisa.com">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content="https://rwandavisa.com/images/rwanda_landscape_hero_1763982560164.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770614237621568" crossorigin="anonymous"></script>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/brand/rwanda-visa-mark.png">
   
@@ -136,7 +145,7 @@ const { title, description = "Rwanda travel and visa services — gorilla trekki
 
     if (!isEU) {
       // Outside the EU/UK/EEA: no banner needed, analytics runs normally.
-      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     } else {
       const initConsent = () => {
         if (window.__consentInitialized) return;
@@ -150,7 +159,8 @@ const { title, description = "Rwanda travel and visa services — gorilla trekki
           },
           categories: {
             necessary: { readOnly: true },
-            analytics: {}
+            analytics: {},
+            advertising: {}
           },
           language: {
             default: 'en',
@@ -158,7 +168,7 @@ const { title, description = "Rwanda travel and visa services — gorilla trekki
               en: {
                 consentModal: {
                   title: 'We use cookies',
-                  description: 'We use Google Analytics to understand how visitors use this site. You can accept all cookies or reject the non-essential ones.',
+                  description: 'We use Google Analytics and Google AdSense to understand visitors and fund this free guide with ads. You can accept all cookies or reject the non-essential ones.',
                   acceptAllBtn: 'Accept all',
                   acceptNecessaryBtn: 'Reject non-essential',
                   showPreferencesBtn: 'Manage preferences'
@@ -171,7 +181,8 @@ const { title, description = "Rwanda travel and visa services — gorilla trekki
                   closeIconLabel: 'Close',
                   sections: [
                     { title: 'Strictly necessary', description: 'Required for the site to function properly. Always active.', linkedCategory: 'necessary' },
-                    { title: 'Analytics', description: 'Helps us understand how visitors use the site, via Google Analytics.', linkedCategory: 'analytics' }
+                    { title: 'Analytics', description: 'Helps us understand how visitors use the site, via Google Analytics.', linkedCategory: 'analytics' },
+                    { title: 'Advertising', description: 'Allows Google AdSense to show and measure ads that fund this site.', linkedCategory: 'advertising' }
                   ]
                 }
               }
@@ -179,12 +190,18 @@ const { title, description = "Rwanda travel and visa services — gorilla trekki
           },
           onConsent: ({ cookie }) => {
             window.gtag('consent', 'update', {
-              analytics_storage: cookie.categories.includes('analytics') ? 'granted' : 'denied'
+              analytics_storage: cookie.categories.includes('analytics') ? 'granted' : 'denied',
+              ad_storage: cookie.categories.includes('advertising') ? 'granted' : 'denied',
+              ad_user_data: cookie.categories.includes('advertising') ? 'granted' : 'denied',
+              ad_personalization: cookie.categories.includes('advertising') ? 'granted' : 'denied'
             });
           },
           onChange: ({ cookie }) => {
             window.gtag('consent', 'update', {
-              analytics_storage: cookie.categories.includes('analytics') ? 'granted' : 'denied'
+              analytics_storage: cookie.categories.includes('analytics') ? 'granted' : 'denied',
+              ad_storage: cookie.categories.includes('advertising') ? 'granted' : 'denied',
+              ad_user_data: cookie.categories.includes('advertising') ? 'granted' : 'denied',
+              ad_personalization: cookie.categories.includes('advertising') ? 'granted' : 'denied'
             });
           }
         });

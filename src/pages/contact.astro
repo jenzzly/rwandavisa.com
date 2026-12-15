@@ -27,9 +27,9 @@ const supportUrl = import.meta.env.PUBLIC_SUPPORT_URL || 'https://www.paypal.com
         ))}
       </div>
 
-      <a class="support-button" href={supportUrl} target="_blank" rel="noopener">Support Rwanda Visa ↗</a>
-      <p class="support-note">After contributing, return here to send your request. Thank you for helping us keep Rwanda travel information accessible.</p>
-      <button class="support-unlock" id="unlockContact" type="button">I’ve completed my donation — reveal support options</button>
+      <a class="support-button" href={supportUrl} target="_blank" rel="noopener">Pay via PayPal ↗</a>
+      <p class="support-note">After paying, return here to send your request and tell us which package you chose. Replies are by email or WhatsApp, usually within 24 hours Monday–Friday.</p>
+      <button class="support-unlock" id="unlockContact" type="button">I've paid — reveal contact options</button>
     </div>
   </section>
 
@@ -64,9 +64,10 @@ const supportUrl = import.meta.env.PUBLIC_SUPPORT_URL || 'https://www.paypal.com
           <label for="subject" style="display: block; margin-bottom: 0.5rem; color: var(--gold);">Subject *</label>
           <select id="subject" name="subject" required style="width: 100%; padding: 0.8rem; background: var(--bg3); border: 1px solid var(--border); color: var(--ink); border-radius: 4px;">
             <option value="">Select subject...</option>
-            <option value="visa">Visa application assistance</option>
+            <option value="visa">Visa checklist review ($29)</option>
+            <option value="quick">Quick question ($15)</option>
             <option value="tour">Tour booking inquiry</option>
-            <option value="itinerary">Custom itinerary request</option>
+            <option value="itinerary">Custom itinerary ($79)</option>
             <option value="general">General travel question</option>
           </select>
         </div>
