@@ -2,312 +2,249 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import SponsorBanner from '../components/SponsorBanner.astro';
-import { getCollection, getEntry } from 'astro:content';
-
-const page = await getEntry('pages', 'home');
-const p = page!.data;
+import { getCollection } from 'astro:content';
 
 const routeStops = (await getCollection('destinations'))
   .filter((d) => d.data.onRoute)
   .sort((a, b) => a.data.order - b.data.order);
 
-const guides = (await getCollection('guides')).slice(0, 3);
+const moneyGuides = [
+  'gorilla-permit-booking',
+  'rwanda-trip-cost-7-days',
+  'rwanda-visa-requirements',
+  'east-africa-tourist-visa',
+  'kigali-airport-arrival-guide',
+  'rwanda-work-permit-digital-nomad',
+];
+const allGuides = await getCollection('guides');
+const guides = moneyGuides
+  .map((slug) => allGuides.find((g) => g.slug === slug))
+  .filter(Boolean);
 
-// Map waypoints: the route out, plus a return leg back to the first stop (Kigali).
-const mapWaypoints = [
-  ...routeStops.map((d) => ({
-    name: d.data.name,
-    slug: d.slug,
-    coords: [d.data.lat, d.data.lng],
-    desc: d.data.intro.split('.')[0] + '.',
-    tag: d.data.tag ?? '',
-  })),
-  routeStops[0] && {
-    name: routeStops[0].data.name,
-    slug: routeStops[0].slug,
-    coords: [routeStops[0].data.lat, routeStops[0].data.lng],
-    desc: 'Return, farewell dinner',
-    tag: 'RETURN',
-  },
-].filter(Boolean);
+const pay = (amount: number, item: string) =>
+  `https://www.paypal.com/donate/?business=4GVQD57J4EWE8&no_recurring=0&amount=${amount}&item_name=${encodeURIComponent(item)}&currency_code=USD`;
+const wa = (text: string) => `https://wa.me/250782388933?text=${encodeURIComponent(text)}`;
+
+const mapStops = routeStops.map((d) => ({
+  name: d.data.name,
+  slug: d.slug,
+  lat: d.data.lat,
+  lng: d.data.lng,
+  tag: d.data.tag ?? '',
+}));
 ---
 
-<Layout title="RwandaVisa — Your Trusted Rwanda Travel Partner">
+<Layout title="Rwanda Visa, Gorilla Permits & Trip Planning — RwandaVisa.com">
   <Header />
 
-  <!-- Hero with Interactive Route Map -->
-  <section id="hero" style="position: relative; height: 100vh; min-height: 640px; width: 100%;">
-    <div id="rwandaMap" style="height: 100%; width: 100%; position: absolute; top: 0; left: 0; z-index: 1;"></div>
-    <div class="hero-grain"></div>
-    <div class="hero-vignette"></div>
-    <div class="hero-bottom-fade"></div>
-    <div class="hero-content" style="position: relative; z-index: 3;">
-      <p class="hero-eyebrow"><strong>{p.heroLabel}</strong></p>
-      <h1 class="hero-title">{p.heroTitle}</h1>
-      <p class="hero-sub">{p.heroSub}</p>
-    </div>
-    <div class="hero-scroll" onclick="document.getElementById('destinations')?.scrollIntoView({behavior:'smooth'})">
-      <div class="scroll-line"></div>
-      <span><strong>SCROLL TO EXPLORE</strong></span>
-    </div>
-  </section>
-
-
-  <SponsorBanner placement="homepage" />
-
-  <section id="intro" style="padding:6rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start">
-    <div class="intro-left reveal">
-      <span class="s-label" style="background:rgba(0,158,96,0.1); padding:0.3rem 0.8rem; border-radius:40px; font-weight:bold;">{p.introLabel}</span>
-      <h2 class="s-heading" style="margin-top:1.5rem;">{p.introHeading}</h2>
-    </div>
-    <div class="intro-right reveal d2">
-      {p.intro?.map((line) => <p style="margin-top:1.2rem">{line}</p>)}
+  <section class="hero">
+    <img class="hero-img" src="/images/rwanda_gorilla_nature_1763982585054.png" alt="Mountain gorilla in Volcanoes National Park, Rwanda" />
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <p class="eyebrow">Independent Rwanda travel help — not a government site</p>
+      <h1>Rwanda, without the expensive mistakes.</h1>
+      <p class="hero-sub">
+        Visa rules in plain English, gorilla permit discounts most visitors miss,
+        and honest trip costs — from people on the ground in Kigali.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="/visa">Check my visa rules</a>
+        <a class="btn btn-ghost" href={wa('Hi, I am planning a Rwanda trip and need help.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>$0–50</strong> visa on arrival, every nationality</li>
+        <li><strong>$1,500 → ~$1,050</strong> gorilla permit with the multi-park discount</li>
+        <li><strong>7 days</strong> is enough for gorillas, chimps &amp; safari</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Destinations Section with Route Stops -->
-  <section id="destinations">
-    <div class="dest-intro">
-      <span class="s-label reveal"><strong>THE ROUTE DEEP DIVE</strong></span>
-      <h2 class="s-heading reveal d1">Seven days,<br><strong><em>six unforgettable stops</em></strong></h2>
-      <p class="s-body reveal d2"><strong>{routeStops.map((d) => d.data.name).join(' → ')} → {routeStops[0]?.data.name}</strong><br>Click any car marker on the map to explore each destination along this classic Rwanda circuit.</p>
+  <section class="wrap">
+    <h2 class="h2">The three questions everyone asks</h2>
+    <div class="cards3">
+      <a class="card" href="/guides/rwanda-visa-requirements">
+        <span class="card-k">Visa</span>
+        <h3>Do I need a visa for Rwanda?</h3>
+        <p>Every nationality gets a visa on arrival. AU, Commonwealth &amp; Francophonie citizens: free 30 days. Everyone else: max $50. No agent needed — ever.</p>
+        <span class="card-link">Read the exact rules →</span>
+      </a>
+      <a class="card" href="/guides/gorilla-permit-booking">
+        <span class="card-k">Gorilla permit</span>
+        <h3>How do I pay less than $1,500?</h3>
+        <p>Nov–May, two nights in Akagera or Nyungwe can cut the permit to ~$1,050. Regional visitors pay $200–500 in 2026. Book the permit before anything else.</p>
+        <span class="card-link">Permit discounts &amp; anti-scam guide →</span>
+      </a>
+      <a class="card" href="/guides/rwanda-trip-cost-7-days">
+        <span class="card-k">Budget</span>
+        <h3>What does a Rwanda trip really cost?</h3>
+        <p>Budget, mid-range and luxury breakdowns for 7 days — permits, lodges, driver, food — so you can plan with real numbers, not brochure prices.</p>
+        <span class="card-link">See the cost breakdown →</span>
+      </a>
     </div>
+  </section>
 
-    <div class="dest-list">
-      {routeStops.map((d, i) => (
-        <div class={`dest-row ${i % 2 === 1 ? 'reverse' : ''}`}>
-          <div class="dest-img-side">
-            <img src={d.data.heroImage} alt={d.data.name} loading="lazy" />
-          </div>
-          <div class="dest-text-side">
-            <div class="dest-num"><strong style="color:var(--gold);">{d.data.tag}</strong></div>
-            <div class="dest-tag-pill"><strong>{d.data.label.toUpperCase()}</strong></div>
-            <h3 class="dest-name"><strong>{d.data.name}</strong></h3>
-            <p class="dest-desc">{d.data.intro}</p>
-            <a href={`/destinations/${d.slug}`} class="dest-link"><strong>EXPLORE {d.data.name.split(' ')[0].toUpperCase()}</strong></a>
-          </div>
+  <section class="band">
+    <div class="wrap">
+      <h2 class="h2 light">Want it checked for your exact trip?</h2>
+      <p class="band-sub">Pay by PayPal, then WhatsApp us your dates and passport country. Advice and planning only — government fees are always paid by you directly to the official channel.</p>
+      <div class="cards3">
+        <div class="price">
+          <span class="price-amt">$15</span>
+          <h3>Quick question</h3>
+          <p>One question, answered properly: visa for your passport, permit timing, route sanity-check.</p>
+          <a class="btn btn-gold" href={pay(15, 'Rwanda quick question - RwandaVisa.com')} target="_blank" rel="noopener">Pay $15 with PayPal</a>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Stats Section -->
-  <section id="stats">
-    <div class="stats-grid">
-      {p.stats?.map((stat) => (
-        <div class="stat-cell reveal">
-          <div class="stat-num"><strong>{stat.number}</strong>{stat.suffix && <span style="font-size:.4em">{stat.suffix}</span>}</div>
-          <div class="stat-label"><strong>{stat.label}</strong></div>
+        <div class="price featured">
+          <span class="price-amt">$29</span>
+          <h3>Checklist review</h3>
+          <p>Send your plan; we review visa, permits, route, timing and budget, and flag what will cost you money.</p>
+          <a class="btn btn-gold" href={pay(29, 'Rwanda visa and trip checklist review - RwandaVisa.com')} target="_blank" rel="noopener">Pay $29 with PayPal</a>
         </div>
-      ))}
+        <div class="price">
+          <span class="price-amt">$79</span>
+          <h3>Custom itinerary</h3>
+          <p>A day-by-day Rwanda plan built around your dates, budget and permit availability — including discount routing.</p>
+          <a class="btn btn-gold" href={pay(79, 'Custom Rwanda itinerary - RwandaVisa.com')} target="_blank" rel="noopener">Pay $79 with PayPal</a>
+        </div>
+      </div>
+      <p class="band-note">After paying: <a href={wa('Hi, I just paid via PayPal on RwandaVisa.com. My question is:')} target="_blank" rel="noopener">message us on WhatsApp →</a></p>
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section id="services">
-    <span class="s-label reveal"><strong>{p.servicesLabel}</strong></span>
-    <h2 class="s-heading reveal d1">{p.servicesHeading}</h2>
-    <div class="svc-grid">
-      {p.services?.map((svc) => (
-        <a href={svc.link} class="svc-cell reveal">
-          <div class="svc-icon">{svc.icon}</div>
-          <div class="svc-title"><strong>{svc.title}</strong></div>
-          <p class="svc-desc">{svc.desc}</p>
-          <span class="svc-arrow"><strong>{svc.linkText}</strong></span>
+  <section class="wrap">
+    <h2 class="h2">The classic 7-day Rwanda circuit</h2>
+    <p class="lede">{routeStops.map((d) => d.data.name).join(' → ')} → Kigali. Tap a marker to explore each stop.</p>
+    <div id="rwandaMap" role="application" aria-label="Map of the 7-day Rwanda route"></div>
+    <p class="map-credit">Map data © OpenStreetMap contributors · Built with Leaflet (open source)</p>
+    <div class="dest-grid">
+      {routeStops.map((d) => (
+        <a class="dest" href={`/destinations/${d.slug}`}>
+          <img src={d.data.heroImage} alt={d.data.name} loading="lazy" />
+          <span class="dest-tag">{d.data.tag}</span>
+          <h3>{d.data.name}</h3>
+          <p>{d.data.intro.split('.')[0]}.</p>
         </a>
       ))}
     </div>
   </section>
 
-
-  <!-- Editorial Section: latest guides, always fresh from the guides collection -->
-  {guides.length > 0 && (
-    <section id="editorial">
-      <span class="s-label reveal"><strong>TRAVEL INTELLIGENCE</strong></span>
-      <h2 class="s-heading reveal d1">Trusted by travelers<br><strong><em>who return</em></strong></h2>
-      <div class="articles-list">
-        {guides.map((g) => (
-          <a href={`/guides/${g.slug}`} class="article-mini reveal">
-            <span class="art-cat"><strong>{g.data.label.toUpperCase()}</strong></span>
-            <h4><strong>{g.data.title}</strong></h4>
-            <p>{g.data.intro}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <!-- Testimonial -->
-  <div style="background: var(--bg-off); padding: 4rem 2rem; text-align: center;">
-    <div style="max-width: 700px; margin: 0 auto;">
-      <div style="font-family: var(--serif); font-size: 1.3rem; color: var(--ink-light); font-style: italic;">"{p.testimonialQuote}"</div>
-      <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--gold); font-weight: bold;">{p.testimonialAuthor}</div>
+  <section class="wrap">
+    <h2 class="h2">Guides that save you money</h2>
+    <div class="cards3">
+      {guides.map((g) => (
+        <a class="card" href={`/guides/${g!.slug}`}>
+          <span class="card-k">{g!.data.label}</span>
+          <h3>{g!.data.title}</h3>
+          <p>{g!.data.intro}</p>
+          <span class="card-link">Read guide →</span>
+        </a>
+      ))}
     </div>
-  </div>
+    <p class="center"><a class="btn btn-dark" href="/guides">All Rwanda guides</a></p>
+  </section>
 
-  <!-- CTA Section -->
-  <section id="cta">
-    <div class="cta-content">
-      <span class="s-label" style="color:rgba(255,255,255,0.8);"><strong>{p.ctaLabel}</strong></span>
-      <h2 class="cta-heading">{p.ctaHeading}</h2>
-      <div class="cta-row">
-        {p.ctaButtons?.map((btn, i) => (
-          <a href={btn.link} class={i === 0 ? 'btn-gold' : 'btn-outline-gold'}><strong>{btn.label}</strong></a>
-        ))}
+  <section class="band band-green">
+    <div class="wrap split">
+      <div>
+        <h2 class="h2 light">Run tours in Rwanda?</h2>
+        <p class="band-sub">Travellers land on this site searching visas, permits and itineraries — then need an operator. List your company where the intent already is.</p>
+      </div>
+      <div class="b2b-ctas">
+        <a class="btn btn-gold" href={pay(25, 'Operator standard listing 1 month - RwandaVisa.com')} target="_blank" rel="noopener">$25/mo standard listing</a>
+        <a class="btn btn-ghost" href={pay(75, 'Operator featured listing 1 month - RwandaVisa.com')} target="_blank" rel="noopener">$75/mo featured listing</a>
+        <a class="band-note-link" href="/operators">See the operators page →</a>
       </div>
     </div>
   </section>
 
+  <section class="wrap narrow">
+    <h2 class="h2">Straight answers</h2>
+    <details><summary>Is this an official government website?</summary><p>No. RwandaVisa.com is independent. Official visa channels are irembo.gov.rw, migration.gov.rw, Rwandan missions, and visa on arrival. Rwanda's immigration directorate states no single agent is authorised to apply for a visa on your behalf — we sell advice and planning, never visas.</p></details>
+    <details><summary>Can you book my gorilla permit?</summary><p>Permits are issued by the Rwanda Development Board. We help you choose dates, use the discounts, and avoid scams; you (or a licensed operator) pay the RDB directly.</p></details>
+    <details><summary>How does paid help work?</summary><p>Pay by PayPal, then WhatsApp us with your payment name, dates and passport country. Quick questions are answered in chat; checklist reviews and itineraries come back as a written plan.</p></details>
+    <details><summary>When is the best time to visit Rwanda?</summary><p>June–September (long dry season) and mid-December–February. November–May is when the gorilla permit multi-park discount applies — often the best value window.</p></details>
+  </section>
+
   <Footer />
 
-  <!-- Load Leaflet and Routing Machine, then draw the route from destinations data -->
-  <script type="application/json" id="route-data" set:html={JSON.stringify(mapWaypoints)} />
-  <script>
-    function loadScript(src, callback) {
-      const script = document.createElement('script');
-      script.src = src;
-      script.onload = callback;
-      script.onerror = () => console.error(`Failed to load script: ${src}`);
-      document.head.appendChild(script);
-    }
-
-    const leafletCSS = document.createElement('link');
-    leafletCSS.rel = 'stylesheet';
-    leafletCSS.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    document.head.appendChild(leafletCSS);
-
-    const routingCSS = document.createElement('link');
-    routingCSS.rel = 'stylesheet';
-    routingCSS.href = 'https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css';
-    document.head.appendChild(routingCSS);
-
-    loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', () => {
-      loadScript('https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js', () => {
-        initMap();
-      });
-    });
-
-    function initMap() {
-      if (typeof L === 'undefined') {
-        console.error('Leaflet (L) is not defined');
-        return;
-      }
-
-      const routeWaypoints = JSON.parse(document.getElementById('route-data').textContent);
-
-      const map = L.map('rwandaMap').setView([-1.9441, 29.8739], 7.5);
-
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> & CartoDB',
-        subdomains: 'abcd',
-        maxZoom: 13,
-        minZoom: 7
+  <script type="application/json" id="route-data" set:html={JSON.stringify(mapStops)} />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script is:inline>
+    (function () {
+      var stops = JSON.parse(document.getElementById('route-data').textContent);
+      if (!window.L || !stops.length) return;
+      var map = L.map('rwandaMap', { scrollWheelZoom: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
-
-      const carIcon = L.divIcon({
-        className: 'custom-car-marker',
-        html: `<div style="background: #1e1e1e; width: 32px; height: 32px; border-radius: 8px 8px 4px 4px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2); border-bottom: 2px solid #c9a96e;">
-                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                   <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" fill="#c9a96e"/>
-                 </svg>
-               </div>`,
-        iconSize: [32, 32],
-        popupAnchor: [0, -16]
+      var pts = stops.map(function (s) { return [s.lat, s.lng]; });
+      pts.push(pts[0]);
+      L.polyline(pts, { color: '#a9823c', weight: 4, dashArray: '8 8' }).addTo(map);
+      stops.forEach(function (s, i) {
+        L.marker([s.lat, s.lng]).addTo(map)
+          .bindPopup('<strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.tag + '<br><a href="/destinations/' + s.slug + '">Explore ' + s.name + ' →</a>');
       });
-
-      routeWaypoints.forEach((wp) => {
-        const marker = L.marker(wp.coords, { icon: carIcon }).addTo(map);
-        marker.bindPopup(`
-          <div style="font-family: 'Inter', sans-serif; padding: 8px; min-width: 200px;">
-            <div style="margin-bottom: 8px;">
-              <span style="background: #009E60; color: white; font-size: 10px; padding: 2px 8px; border-radius: 20px; display: inline-block; font-weight: bold;">${wp.tag}</span>
-            </div>
-            <strong style="color: #c9a96e; font-size: 16px; display: block; margin-bottom: 5px;">🚗 ${wp.name}</strong>
-            <p style="margin: 5px 0; font-size: 11px; color: #4a4a4a;">${wp.desc}</p>
-            <hr style="margin: 8px 0; border-color: #eee;">
-            <a href="/destinations/${wp.slug}" style="color: #009E60; text-decoration: none; font-size: 11px; font-weight: bold;">EXPLORE →</a>
-          </div>
-        `);
-      });
-
-      const waypointsLatLng = routeWaypoints.map((wp) => L.latLng(wp.coords[0], wp.coords[1]));
-
-      try {
-        L.Routing.control({
-          waypoints: waypointsLatLng,
-          routeWhileDragging: false,
-          show: false,
-          lineOptions: {
-            styles: [{ color: '#c9a96e', weight: 4, opacity: 0.85, dashArray: '8, 8' }],
-            extendToWaypoints: true,
-            missingRouteTolerance: 0
-          },
-          addWaypoints: false,
-          draggableWaypoints: false,
-          fitSelectedRoutes: false,
-          showAlternatives: false,
-          createMarker: function() { return null; }
-        }).addTo(map);
-
-        setTimeout(() => {
-          const container = document.querySelector('.leaflet-routing-container');
-          if (container) container.style.display = 'none';
-        }, 500);
-      } catch (err) {
-        console.warn('Routing machine error:', err);
-        const latlngs = routeWaypoints.map((wp) => wp.coords);
-        L.polyline(latlngs, { color: '#c9a96e', weight: 4, dashArray: '8, 8' }).addTo(map);
-      }
-
-      const bounds = L.latLngBounds(routeWaypoints.map((wp) => wp.coords));
-      map.fitBounds(bounds.pad(0.15));
-
-      window.rwandaMap = map;
-    }
+      map.fitBounds(L.latLngBounds(pts).pad(0.12));
+    })();
   </script>
 
   <style>
-    #rwandaMap {
-      background: #e8e4d8;
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 1;
-    }
-    .leaflet-popup-content-wrapper {
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    }
-    .leaflet-popup-tip {
-      background: white;
-    }
-    .leaflet-routing-container {
-      display: none !important;
-    }
-    .ad-container {
-      margin: 2rem auto;
-      text-align: center;
-      background: #faf8f2;
-      border-radius: 16px;
-      padding: 1rem;
-      border: 1px solid var(--border);
-      max-width: 1200px;
-    }
-    .ad-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      color: #8b8b7a;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.5rem;
-    }
-    @media (max-width: 768px) {
-      .ad-container {
-        margin: 1rem;
-        padding: 0.8rem;
-      }
-    }
+    .wrap{max-width:1180px;margin:0 auto;padding:4.5rem 1.5rem}
+    .wrap.narrow{max-width:820px}
+    .h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:500;line-height:1.12;margin-bottom:1.6rem}
+    .h2.light{color:#fff}
+    .lede{color:var(--ink2);margin:-.8rem 0 1.4rem;line-height:1.7}
+    .center{text-align:center;margin-top:2rem}
+    .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff}
+    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,15,.25),rgba(10,20,15,.78))}
+    .hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:9rem 1.5rem 4rem;width:100%}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:#e8cf9a;margin-bottom:1rem}
+    .hero h1{font-family:var(--serif);font-size:clamp(2.8rem,7vw,5.4rem);font-weight:500;line-height:1.02;max-width:13ch}
+    .hero-sub{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.65;max-width:56ch;margin:1.4rem 0 2rem;color:rgba(255,255,255,.92)}
+    .hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.85rem 1.7rem;border-radius:100px;font:700 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{background:var(--gold);color:#fff}
+    .btn-gold:hover{background:var(--gold2)}
+    .btn-ghost{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+    .btn-dark{background:var(--ink);color:#fff}
+    .hero-facts{display:flex;gap:2rem;flex-wrap:wrap;list-style:none;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.28);font-size:.92rem;color:rgba(255,255,255,.9)}
+    .hero-facts strong{display:block;font-family:var(--serif);font-size:1.55rem;color:#e8cf9a}
+    .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+    .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1.8rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;display:block}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+    .card-k{text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;font-weight:700;color:var(--green)}
+    .card h3{font-family:var(--serif);font-size:1.55rem;font-weight:600;line-height:1.2;margin:.6rem 0}
+    .card p{color:var(--ink2);line-height:1.7;font-size:.96rem}
+    .card-link{display:inline-block;margin-top:1rem;font-weight:700;color:var(--gold);font-size:.85rem}
+    .band{background:var(--ink);color:#fff}
+    .band-green{background:var(--green)}
+    .band-sub{color:rgba(255,255,255,.86);line-height:1.75;max-width:68ch;margin:-.8rem 0 2rem}
+    .band-note{margin-top:1.6rem;color:rgba(255,255,255,.85)}
+    .band-note a,.band-note-link{color:#e8cf9a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .price{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:1.9rem;display:flex;flex-direction:column}
+    .price.featured{background:#fff;color:var(--ink)}
+    .price-amt{font-family:var(--serif);font-size:3rem;line-height:1;color:#e8cf9a}
+    .price.featured .price-amt{color:var(--gold)}
+    .price h3{font-size:1.15rem;margin:.7rem 0 .5rem}
+    .price p{line-height:1.7;opacity:.88;flex:1;margin-bottom:1.4rem;font-size:.96rem}
+    #rwandaMap{height:520px;border-radius:20px;overflow:hidden;border:1px solid var(--border);z-index:1}
+    .map-credit{font-size:.75rem;color:var(--ink3);margin:.6rem 0 2rem}
+    .dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+    .dest{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .2s;display:block}
+    .dest:hover{transform:translateY(-4px)}
+    .dest img{height:170px;width:100%;object-fit:cover}
+    .dest-tag{display:inline-block;margin:1rem 1.3rem 0;text-transform:uppercase;letter-spacing:.13em;font-size:.65rem;font-weight:700;color:var(--green)}
+    .dest h3{font-family:var(--serif);font-size:1.6rem;margin:.3rem 1.3rem .4rem}
+    .dest p{color:var(--ink2);line-height:1.65;font-size:.94rem;margin:0 1.3rem 1.4rem}
+    .split{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:center}
+    .b2b-ctas{display:flex;flex-direction:column;gap:.9rem;align-items:flex-start}
+    details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;margin-bottom:.8rem}
+    summary{font-weight:700;cursor:pointer}
+    details p{color:var(--ink2);line-height:1.75;margin-top:.7rem}
+    @media(max-width:900px){.cards3,.dest-grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}#rwandaMap{height:420px}.hero{min-height:88vh}}
   </style>
 </Layout>
