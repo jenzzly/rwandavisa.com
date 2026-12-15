@@ -7,6 +7,7 @@ import { getEntry } from 'astro:content';
 
 const page = await getEntry('pages', 'operators');
 const p = page!.data;
+const pay = (amount: number, item: string) => `https://www.paypal.com/donate/?business=4GVQD57J4EWE8&no_recurring=0&amount=${amount}&item_name=${encodeURIComponent(item)}&currency_code=USD`;
 ---
 
 <Layout title={p.title}>
@@ -40,5 +41,6 @@ const p = page!.data;
     </div>
   </section>
 
+  <section class="s"><div class="s-narrow"><div class="info-box"><h3>List your company</h3><p>Pay the first month by PayPal, then send your company details on WhatsApp. We confirm fit before publishing; if we cannot list you, we refund that payment.</p><p><a class="support-button" href={pay(25, "Operator standard listing 1 month - RwandaVisa.com")} target="_blank" rel="noopener">Pay $25 — standard listing</a> <a class="support-button" href={pay(75, "Operator featured listing 1 month - RwandaVisa.com")} target="_blank" rel="noopener">Pay $75 — featured listing</a></p></div></div></section>
   <Footer />
 </Layout>
