@@ -30,3 +30,17 @@ The dry months, roughly June to September and December to February, concentrate 
 Akagera is roughly a two-and-a-half to three-hour drive east of Kigali, making it realistic as a standalone short trip or as an add-on before or after a gorilla trekking itinerary in the northwest.
 
 <div class="info-box"><strong>Pair your trip:</strong> Akagera works well combined with Kigali city time or a Lake Kivu stop, since it sits on the opposite side of the country from the gorilla trekking region. We can help sequence a multi-region itinerary that doesn't waste driving days.</div>
+
+### What Akagera actually costs (2026–2027 park fees)
+
+International adults pay **$100 for one day or night, $150 for two nights, $200 for three nights** (no further entry fee up to a week). Children 6–12 pay half; under-6s are free. Foreign residents of Rwanda/EAC pay $50/$75/$100; Rwandan/EAC citizens pay RWF 15,000/22,500/30,000. Add a vehicle fee ($10 Rwandan/EAC-registered, $40 foreign-registered), a guide for self-drives ($25 half day, $40 full day), and activities: Lake Ihema boat trip $35 ($45 sunset), night drive $40, camping from $25 per person.
+
+A self-driving international couple doing one day with a full-day guide and the boat trip pays roughly **$320 in park fees**. A private 1-day safari from Kigali with driver-guide typically runs **$270–$520 per person** depending on group size — the per-person price drops sharply with more people, so solo travellers pay the most.
+
+### The gorilla permit hack
+
+From November to May, two nights in Akagera with one paid activity unlocks the 30% gorilla permit discount — about **$450 saved per permit**, which can cover most of the Akagera stay itself. If you are trekking in that window, Akagera is not an add-on; it is how you pay less overall.
+
+### Practical notes
+
+Akagera is about 110 km / 2–2.5 hours from Kigali, making it the easiest Big Five add-on in Rwanda. Best game viewing is the June–September dry season when grass is short and animals gather at the lakes. Fees are cashless. One day works; two nights is the sweet spot.
