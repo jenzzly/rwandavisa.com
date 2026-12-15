@@ -1,6 +1,6 @@
 ---
 label: "Wildlife guide"
-title: "How to book a gorilla trek"
+title: "Gorilla Trek Day: What Actually Happens, Hour by Hour"
 intro: "The trekking itself is unforgettable, but getting a permit is its own process. Here is how booking actually works, from permit categories to timing."
 date: 2026-07-21
 ---

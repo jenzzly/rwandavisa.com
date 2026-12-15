@@ -18,7 +18,7 @@ const { entry } = Astro.props as { entry: CollectionEntry<'guides'> };
 const { Content } = await entry.render();
 const updated = getLastEditedDate('guides', entry.slug, entry.data.date);
 ---
-<Layout title={`${entry.data.title} - Rwanda Visa`}>
+<Layout title={`${entry.data.title} | RwandaVisa.com`}>
   <Header />
   <article class="s support-hero">
     <div class="s-narrow">

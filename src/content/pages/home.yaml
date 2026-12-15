@@ -34,8 +34,6 @@ services:
     desc: "Curated road-trip routes and tours run by local operators for the classic Rwanda circuit."
     link: "/tours"
     linkText: "BROWSE TOURS →"
-testimonialQuote: "The road trip was flawlessly planned — the route, the accommodation, even the car marker on the map made us feel guided. The team at RwandaVisa handled everything."
-testimonialAuthor: "— Amelia, California (self-drive Rwanda, 2025)"
 ctaLabel: "READY TO DRIVE THE THOUSAND HILLS?"
 ctaHeading: "Build your custom road trip"
 ctaButtons:

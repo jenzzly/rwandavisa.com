@@ -8,7 +8,7 @@ const page = await getEntry('pages', 'itinerary');
 const p = page!.data;
 ---
 
-<Layout title={p.title} description="Create a tailored Rwanda travel itinerary in moments.">
+<Layout title={p.title} description="Free Rwanda route and visa checklist planner — then get it reviewed by a human for $29.">
   <Header />
   <section class="s support-hero">
     <div class="s-narrow" style="text-align:center;">
@@ -83,7 +83,7 @@ const p = page!.data;
       const schedule = Array.from({ length: days }, (_, index) => `<p><strong>Day ${index + 1} —</strong> ${stops[Math.min(index, stops.length - 1)]}</p>`).join('');
       const visa = visaRules[country];
       const documents = visa.docs.map(item => `<li>${item}</li>`).join('');
-      (document.getElementById('planText') as HTMLElement).innerHTML = `<p style="margin-bottom:1rem;">A <strong>${style.toLowerCase()}</strong> ${days}-day plan, ready to personalize:</p>${schedule}<hr style="border:0;border-top:1px solid var(--border);margin:1.5rem 0"><p><strong>${visa.title}</strong></p><p>${visa.summary}</p><p><strong>Fees:</strong> ${visa.fee}</p><p style="margin-top:1rem;"><strong>Prepare:</strong></p><ul style="padding-left:1.2rem">${documents}</ul><p class="support-note">This is a planning aid, not legal advice. Rules and eligibility can change—confirm before travel.</p><p style="margin-top:1.5rem;"><a class="support-button" href="https://www.irembo.gov.rw/" target="_blank" rel="noopener">Apply on official IremboGov ↗</a></p>`;
+      (document.getElementById('planText') as HTMLElement).innerHTML = `<p style="margin-bottom:1rem;">A <strong>${style.toLowerCase()}</strong> ${days}-day plan, ready to personalize:</p>${schedule}<hr style="border:0;border-top:1px solid var(--border);margin:1.5rem 0"><p><strong>${visa.title}</strong></p><p>${visa.summary}</p><p><strong>Fees:</strong> ${visa.fee}</p><p style="margin-top:1rem;"><strong>Prepare:</strong></p><ul style="padding-left:1.2rem">${documents}</ul><p class="support-note">This is a planning aid, not legal advice. Rules and eligibility can change—confirm before travel.</p><p style="margin-top:1.5rem;"><a class="support-button" href="https://www.irembo.gov.rw/" target="_blank" rel="noopener">Apply on official IremboGov ↗</a></p><p style="margin-top:1rem;">Want a human to check this route, permit timing and budget? <a href="/contact"><strong>Get the $29 checklist review →</strong></a></p>`;
       document.getElementById('planResult')?.classList.add('show');
     };
     document.getElementById('createPlan')?.addEventListener('click', createPlan);
