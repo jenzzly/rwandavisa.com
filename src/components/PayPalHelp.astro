@@ -1,0 +1,16 @@
+---
+interface Props { title?: string }
+const { title = "Want this checked for your exact trip?" } = Astro.props;
+const pay = (amount: number, item: string) =>
+  `https://www.paypal.com/donate/?business=4GVQD57J4EWE8&no_recurring=0&amount=${amount}&item_name=${encodeURIComponent(item)}&currency_code=USD`;
+---
+<aside class="info-box" style="margin-top:2.5rem">
+  <h3>{title}</h3>
+  <p>Pay securely with PayPal, then message us on WhatsApp with your payment name and question. Advice and planning only — government fees are always paid by you directly to the official channel.</p>
+  <p>
+    <a class="support-button" href={pay(15, "Rwanda quick question - RwandaVisa.com")} target="_blank" rel="noopener">$15 quick question</a>
+    <a class="support-button" href={pay(29, "Rwanda visa and trip checklist review - RwandaVisa.com")} target="_blank" rel="noopener">$29 checklist review</a>
+    <a class="support-button" href={pay(79, "Custom Rwanda itinerary - RwandaVisa.com")} target="_blank" rel="noopener">$79 custom itinerary</a>
+  </p>
+  <p><a href="https://wa.me/250782388933?text=Hi%2C%20I%20just%20paid%20via%20PayPal%20on%20RwandaVisa.com.%20My%20question%20is%3A" target="_blank" rel="noopener">Message us on WhatsApp after paying →</a></p>
+</aside>

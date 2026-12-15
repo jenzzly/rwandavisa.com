@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getLastEditedDate } from '../../utils/lastModified';
+import PayPalHelp from '../../components/PayPalHelp.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -28,7 +29,7 @@ const updated = getLastEditedDate('guides', entry.slug, entry.data.date);
       <div class="s-body guide-body" style="max-width: 100%; margin-top: 1.5rem;">
         <Content />
       </div>
-      <a class="support-button" href="/contact">Get personal help →</a>
+      <PayPalHelp />
     </div>
   </article>
   <Footer />
