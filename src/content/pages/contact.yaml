@@ -1,15 +1,15 @@
 title: Support & Contact - Rwanda Visa
 label: Independent travel guidance
-heading: "Support our work, then get in touch."
+heading: "Paid trip help, then get in touch."
 intro:
-  - "We receive many requests for individual visa and travel help. A small contribution helps keep our guides free and allows us to make time for personal questions."
+  - "Our guides are free. If you want personal help, choose a package below and contribute via PayPal, then send your request. Fees are for our advice and planning time only — we are not a government website, cannot issue visas, and any government visa fee is paid by you direct on irembo.gov.rw or on arrival."
 supportOptions:
-  - amount: "$3"
-    label: A coffee
-  - amount: "$7"
-    label: A helpful reply
   - amount: "$15"
-    label: Visa support
+    label: Quick question — one clear answer
+  - amount: "$29"
+    label: Visa + trip checklist review
+  - amount: "$79"
+    label: Custom Rwanda itinerary
 contactChannels:
   - icon: "💬"
     title: WhatsApp support

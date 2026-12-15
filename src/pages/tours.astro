@@ -25,11 +25,6 @@ const tours = (await getCollection('tours')).sort((a, b) => a.data.order - b.dat
     </div>
   </section>
 
-  <div class="ad-row">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8770614237621568"
-      data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
 
   <SponsorBanner placement="tours" />
 
@@ -49,7 +44,7 @@ const tours = (await getCollection('tours')).sort((a, b) => a.data.order - b.dat
             <div style="margin: 1rem 0; color: var(--gold);">
               <strong>Duration:</strong> {tour.data.duration} | <strong>{tour.data.price}</strong>
             </div>
-            <a href="/contact" class="dest-link">Book this tour →</a>
+            <a href={`https://wa.me/250782388933?text=${encodeURIComponent(`Hello RwandaVisa, I am interested in: ${tour.data.title} (${tour.data.duration}, ${tour.data.price}). Please connect me with the operator.`)}`} target="_blank" rel="noopener" class="dest-link">Enquire about this tour →</a>
           </div>
         </div>
       ))}
