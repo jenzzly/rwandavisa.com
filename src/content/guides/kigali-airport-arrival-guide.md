@@ -35,3 +35,5 @@ Rwanda bans single-use plastic bags — they can be confiscated on arrival, so p
 ### Want the arrival handled?
 
 Send your flight details and hotel. We can arrange a fixed-price pickup and a first-day plan so you land, connect and get to your hotel without negotiating anything at midnight.
+
+**Before you fly:** make sure your travel medical insurance covers Rwanda for the whole trip. [SafetyWing Nomad Insurance](https://safetywing.com/nomad-insurance?referenceID=26658220&utm_source=26658220&utm_medium=Ambassador) can be bought even after departure. *(Affiliate link — we may earn a commission at no extra cost to you.)*

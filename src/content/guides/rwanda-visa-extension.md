@@ -26,3 +26,5 @@ Overstaying can mean fines, problems re-entering Rwanda, and complications with 
 ### Not sure which route fits?
 
 Send your passport country, entry date and how long you want to stay. We will tell you the cleanest legal route and the documents to prepare.
+
+**Staying longer?** Long stays need travel medical insurance that actually covers Rwanda. [SafetyWing Nomad Insurance](https://safetywing.com/nomad-insurance?referenceID=26658220&utm_source=26658220&utm_medium=Ambassador) is built for long trips and can be bought or extended while you are already travelling. *(Affiliate link — we may earn a commission at no extra cost to you.)*

@@ -35,3 +35,5 @@ Company registration in Rwanda is fast and inexpensive, and investor/business pe
 ### What we can do
 
 Tell us your passport, income source and how long you want to stay. We will map which permit class actually fits, what documents to gather before flying, and what it will cost — before you pay anyone.
+
+**Insurance for the move:** if you are relocating or working remotely from Rwanda, [SafetyWing Nomad Insurance](https://safetywing.com/nomad-insurance?referenceID=26658220&utm_source=26658220&utm_medium=Ambassador) covers long stays and can be extended month to month. *(Affiliate link — we may earn a commission at no extra cost to you.)*
