@@ -63,6 +63,8 @@ const destinations = defineCollection({
     lng: z.number().optional(),
     onRoute: z.boolean().default(false), // shown in the classic 7-day loop on the homepage
     order: z.number().default(100),
+    drive: z.string().optional(), // leg from previous stop, e.g. "≈1 hr · 45 km from Kigali"
+    sleep: z.boolean().default(false), // overnight base on the strategic circuit
   }),
 });
 

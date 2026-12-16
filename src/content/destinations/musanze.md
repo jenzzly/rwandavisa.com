@@ -1,7 +1,7 @@
 ---
 name: Musanze
 label: Gorilla Trekking
-tag: DAY 3-4
+tag: DAY 4–5 · SLEEP
 heroImage: https://images.pexels.com/photos/36477999/pexels-photo-36477999.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Musanze, formerly known as Ruhengeri, is the gateway to Volcanoes National Park — home to the world's remaining mountain gorillas. Nestled in the shadow of five ancient volcanoes, this highland town offers one of Africa's most extraordinary wildlife encounters.
 highlights:
@@ -18,5 +18,7 @@ infoBoxText: Gorilla permits are limited to 96 per day. Book 3-6 months in advan
 lat: -1.4989
 lng: 29.6347
 onRoute: true
-order: 3
+order: 6
+drive: "≈1 hr · 40 km from Twin Lakes"
+sleep: true
 ---

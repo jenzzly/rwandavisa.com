@@ -1,7 +1,7 @@
 ---
 name: Karongi
 label: Peninsula Paradise
-tag: DAY 5-6
+tag: DAY 7 · SLEEP
 heroImage: https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Karongi (formerly Kibuye) is arguably the most beautiful town on Lake Kivu, perched on a series of peninsulas surrounded by rolling green hills. Its relaxed atmosphere and stunning lake views make it a favorite among travelers seeking tranquility.
 highlights:
@@ -18,5 +18,7 @@ infoBoxText: Karongi is less developed than Gisenyi, offering a more authentic a
 lat: -2.0149
 lng: 29.343
 onRoute: true
-order: 5
+order: 8
+drive: "≈2.5–3 hrs · 115 km scenic Kivu road"
+sleep: true
 ---

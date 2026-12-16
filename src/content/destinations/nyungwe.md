@@ -1,7 +1,7 @@
 ---
 name: Nyungwe
 label: Rainforest
-tag: DAY 6-7
+tag: DAY 8–9 · SLEEP
 heroImage: https://images.pexels.com/photos/1045852/pexels-photo-1045852.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Nyungwe Forest National Park is one of Africa's oldest rainforests, dating back over 200,000 years. This biodiversity hotspot protects 13 primate species including chimpanzees, colobus monkeys, and 300+ bird species. The famous canopy walk offers a bird's-eye view of this ancient ecosystem.
 highlights:
@@ -21,5 +21,7 @@ infoBoxText: The Canopy Walk is a must-do in Nyungwe — suspended 70 meters abo
 lat: -2.4869
 lng: 29.0389
 onRoute: true
-order: 6
+order: 10
+drive: "≈1.5–2 hrs · 70 km from Nyamasheke"
+sleep: true
 ---

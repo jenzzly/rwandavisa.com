@@ -40,6 +40,8 @@ const mapStops = routeStops.map((d) => ({
   lat: d.data.lat,
   lng: d.data.lng,
   tag: d.data.tag ?? '',
+  drive: d.data.drive ?? '',
+  why: d.data.intro.split('.')[0] + '.',
   img: d.data.heroImage,
 }));
 ---
@@ -105,10 +107,32 @@ const mapStops = routeStops.map((d) => ({
   </section>
 
   <section class="wrap">
-    <div class="section-head"><h2>The classic 7-day Rwanda circuit</h2></div>
+    <div class="section-head"><h2>The strategic Rwanda circuit — 9–10 days, no backtracking</h2></div>
+    <p class="lede">Start and end in <strong>Kigali</strong> and loop <strong>east first</strong>: safari in Akagera while you're fresh (those two park nights also unlock the Nov–May gorilla permit discount to ~$1,050 <em>before</em> you trek), then climb gradually through the Rulindo hills and Twin Lakes to gorilla country — easier on altitude than rushing straight up — drift down Lake Kivu, into Nyungwe's rainforest, and finish with royal and museum culture on the easy southern road home. Every long leg is broken by a stop worth seeing. Short on time? The 7-day version skips the Muhazi, Rulindo and Nyamasheke overnights and keeps them as lunch stops.</p>
     <p class="lede">{routeStops.map((d) => d.data.name).join(' → ')} → Kigali. Tap a marker to explore each stop.</p>
-    <div id="rwandaMap" role="application" aria-label="Map of the 7-day Rwanda route"></div>
-    <p class="map-credit">Map data © OpenStreetMap contributors · Built with Leaflet (open source)</p>
+    <div id="rwandaMap" role="application" aria-label="Map of the strategic Rwanda circuit from Kigali"></div>
+    <p class="map-credit">Map data © OpenStreetMap contributors · Built with Leaflet (open source) · Drive times are honest road estimates, not straight lines</p>
+    <ol class="itin">
+      {routeStops.map((d, i) => (
+        <li>
+          <span class="itin-n">{i + 1}</span>
+          <div>
+            <strong><a href={`/destinations/${d.slug}`}>{d.data.name}</a></strong>
+            {d.data.sleep && <span class="itin-sleep">🛏️ Sleep here</span>}
+            <span class="itin-drive">{i === 0 ? 'Start · arrive, visa on arrival, recover' : '🚗 ' + d.data.drive}</span>
+            <p>{d.data.intro.split('.')[0]}.</p>
+          </div>
+        </li>
+      ))}
+      <li>
+        <span class="itin-n">🏁</span>
+        <div>
+          <strong>Back to Kigali</strong>
+          <span class="itin-drive">🚗 ≈1.5 hrs · 85 km from Nyanza</span>
+          <p>Final night in the capital — buffer before your flight, souvenir stop at Kimironko Market.</p>
+        </div>
+      </li>
+    </ol>
     <div class="dest-grid">
       {routeStops.map((d) => (
         <a class="dest" href={`/destinations/${d.slug}`}>
@@ -231,7 +255,7 @@ const mapStops = routeStops.map((d) => ({
       L.polyline(pts, { color: '#a9823c', weight: 4, dashArray: '8 8' }).addTo(map);
       var markers = stops.map(function (s, i) {
         return L.marker([s.lat, s.lng]).addTo(map)
-          .bindPopup('<div class="map-pop"><img src="' + s.img + '" alt="' + s.name + '"><strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.tag + '<br><a href="/destinations/' + s.slug + '">Explore ' + s.name + ' \u2192</a></div>');
+          .bindPopup('<div class="map-pop"><img src="' + s.img + '" alt="' + s.name + '"><strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.tag + (s.drive ? '<br>🚗 ' + s.drive : '') + '<br>' + s.why + '<br><a href="/destinations/' + s.slug + '">Explore ' + s.name + ' \u2192</a></div>');
       });
       map.fitBounds(L.latLngBounds(pts).pad(0.12));
       var car = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="car-icon" aria-hidden="true">\uD83D\uDE97</div>', iconSize: [38,38], iconAnchor: [19,19] }), interactive: false, zIndexOffset: 1000 }).addTo(map);
@@ -320,7 +344,14 @@ const mapStops = routeStops.map((d) => ({
     details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;margin-bottom:.8rem}
     summary{font-weight:700;cursor:pointer}
     details p{color:var(--ink2);line-height:1.75;margin-top:.7rem}
-    @media(max-width:900px){.cards3,.dest-grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}#rwandaMap{height:420px}.hero{min-height:88vh}}
+    .itin{list-style:none;margin:2rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+    .itin li{display:flex;gap:.9rem;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1rem 1.1rem}
+    .itin-n{flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+    .itin strong a{color:var(--ink);text-decoration:none}
+    .itin-sleep{margin-left:.5rem;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+    .itin-drive{display:block;color:var(--ink2);font-size:.85rem;margin:.2rem 0}
+    .itin p{color:var(--ink2);font-size:.92rem;line-height:1.55;margin:0}
+    @media(max-width:900px){.itin{grid-template-columns:1fr}.cards3,.dest-grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}#rwandaMap{height:420px}.hero{min-height:88vh}}
 
     .front{padding-top:2.2rem;padding-bottom:1rem}
     .front-grid{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem}

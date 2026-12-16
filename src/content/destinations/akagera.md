@@ -1,7 +1,7 @@
 ---
 name: Akagera
 label: Safari
-tag: DAY 1-2
+tag: DAY 2–3 · SLEEP
 heroImage: https://images.pexels.com/photos/16444295/pexels-photo-16444295.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Akagera National Park is Rwanda's great conservation success story. Once nearly destroyed by poaching, this 1,122 km² savannah park now hosts all of the Big Five — lions, leopards, elephants, buffalo, and rhinos — along with zebras, giraffes, and over 500 bird species.
 highlights:
@@ -19,5 +19,7 @@ infoBoxText: Akagera is managed in partnership with African Parks, a non-profit 
 lat: -1.9
 lng: 30.7853
 onRoute: true
-order: 2
+order: 3
+drive: "≈1.5–2 hrs · 90 km from Lake Muhazi"
+sleep: true
 ---
