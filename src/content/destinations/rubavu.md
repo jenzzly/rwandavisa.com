@@ -1,7 +1,7 @@
 ---
 name: Rubavu
 label: Lake Kivu
-tag: DAY 4-5
+tag: DAY 6 · SLEEP
 heroImage: https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Rubavu (also known as Rubavu) is Rwanda's premier beach destination on the shores of Lake Kivu. With its white-sand beaches, colonial-era architecture, and stunning sunsets, this lakeside town offers the perfect relaxation after gorilla trekking.
 highlights:
@@ -19,5 +19,7 @@ infoBoxText: Rubavu is just a 3-hour drive from Kigali or 1.5 hours from Musanze
 lat: -1.7023
 lng: 29.2564
 onRoute: true
-order: 4
+order: 7
+drive: "≈1.5–2 hrs · 65 km from Musanze"
+sleep: true
 ---
