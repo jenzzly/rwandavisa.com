@@ -34,16 +34,28 @@ const pay = (amount: number, item: string) =>
   `https://www.paypal.com/donate/?business=4GVQD57J4EWE8&no_recurring=0&amount=${amount}&item_name=${encodeURIComponent(item)}&currency_code=USD`;
 const wa = (text: string) => `https://wa.me/250782388933?text=${encodeURIComponent(text)}`;
 
-const mapStops = routeStops.map((d) => ({
-  name: d.data.name,
-  slug: d.slug,
-  lat: d.data.lat,
-  lng: d.data.lng,
-  tag: d.data.tag ?? '',
-  drive: d.data.drive ?? '',
-  why: d.data.intro.split('.')[0] + '.',
-  img: d.data.heroImage,
-}));
+const allDests = await getCollection('destinations');
+const destBySlug = Object.fromEntries(allDests.map((d) => [d.slug, d]));
+const stopData = (slug: string, drive: string, sleep: boolean) => {
+  const d = destBySlug[slug];
+  return { name: d.data.name, slug, lat: d.data.lat, lng: d.data.lng, tag: d.data.tag ?? '', drive, sleep, why: d.data.intro.split('.')[0] + '.', img: d.data.heroImage };
+};
+// Trip plans: every route starts and ends in Kigali. drive = leg to reach that stop.
+const tripPlans = [
+  { id: 'full', label: 'Full Rwanda circuit (9–10 days)', blurb: 'The strategic loop: east to Akagera first (safari + permit-discount nights before you trek), gradual climb to gorilla country, down Lake Kivu, Nyungwe rainforest, culture on the way home. No backtracking, every long leg broken.',
+    stops: routeStops.map((d) => stopData(d.slug, d.data.drive ?? '', !!d.data.sleep)), back: '≈1.5 hrs · 85 km from Nyanza' },
+  { id: 'leisure', label: 'Leisure & culture (6–7 days)', blurb: 'Slow Rwanda: royal palaces, the national museum, community culture at Iby\'Iwacu, Lake Kivu sunsets and tea country — no 5am treks required.',
+    stops: [stopData('kigali','Start',true), stopData('nyanza','≈1.5 hrs · 85 km from Kigali',false), stopData('huye','≈45 min · 35 km from Nyanza',true), stopData('gisakura-tea','≈3 hrs · 130 km from Huye via Nyungwe edge',true), stopData('karongi','≈3.5 hrs · 150 km from Gisakura via Nyamasheke',true), stopData('ibyiwacu','≈4 hrs · 170 km from Karongi via Rubavu',true)], back: '≈2.5–3 hrs · 115 km from Iby\'Iwacu via Musanze' },
+  { id: 'gorilla', label: 'Gorilla & wildlife (5–6 days)', blurb: 'The icons, efficiently: Akagera Big Five first (discount nights banked), then gorillas at Kinigi with the Twin Lakes as your rest day.',
+    stops: [stopData('kigali','Start',true), stopData('lake-muhazi','≈1 hr · 45 km from Kigali',false), stopData('akagera','≈1.5–2 hrs · 90 km from Lake Muhazi',true), stopData('rulindo-hills','≈4.5 hrs from Akagera via Kigali (lunch stop)',false), stopData('twin-lakes','≈1.5 hrs · 70 km from Rulindo',false), stopData('musanze','≈1 hr · 40 km from Twin Lakes',true)], back: '≈2.5–3 hrs · 115 km from Musanze' },
+  { id: 'safari', label: 'Safari & nature (7–8 days)', blurb: 'Savannah to rainforest: Akagera game drives, then across the south to Nyungwe chimps and canopy, finishing on Lake Kivu.',
+    stops: [stopData('kigali','Start',true), stopData('lake-muhazi','≈1 hr · 45 km from Kigali',false), stopData('akagera','≈1.5–2 hrs · 90 km from Lake Muhazi',true), stopData('huye','≈5 hrs from Akagera via Kigali (lunch stop)',true), stopData('nyungwe','≈2.5–3 hrs · 120 km from Huye',true), stopData('nyamasheke','≈1.5–2 hrs · 70 km from Nyungwe',false), stopData('karongi','≈2 hrs · 90 km from Nyamasheke',true)], back: '≈3 hrs · 135 km from Karongi' },
+  { id: 'lakes', label: 'Lakes & relaxation (5–6 days)', blurb: 'Water, hills and slow mornings: Muhazi, then the full Lake Kivu shore from Rubavu to Nyamasheke.',
+    stops: [stopData('kigali','Start',true), stopData('lake-muhazi','≈1 hr · 45 km from Kigali',true), stopData('rubavu','≈4 hrs from Muhazi via Kigali and Musanze',true), stopData('karongi','≈2.5–3 hrs · 115 km scenic Kivu road',true), stopData('nyamasheke','≈2 hrs · 90 km from Karongi',true)], back: '≈4.5 hrs from Nyamasheke via Huye (lunch stop)' },
+  { id: 'short', label: 'Short trip — 3 days', blurb: 'One long weekend, done right: gorillas at Kinigi, Twin Lakes volcano views, back to Kigali with a buffer night.',
+    stops: [stopData('kigali','Start · Day 1 in the capital',true), stopData('rulindo-hills','≈1 hr · 45 km from Kigali',false), stopData('twin-lakes','≈1.5 hrs · 70 km from Rulindo',false), stopData('musanze','≈1 hr · 40 km from Twin Lakes · trek Day 2',true)], back: '≈2.5–3 hrs · 115 km from Musanze · Day 3' },
+];
+const mapStops = tripPlans[0].stops;
 ---
 
 <Layout title="Rwanda Visa, Gorilla Permits & Trip Planning — RwandaVisa.com" description="Independent Rwanda travel guide: $0-$50 visa on arrival explained, $1,500 gorilla permits and discounts, safari costs, itineraries and paid trip-planning help. Not a government website.">
@@ -110,9 +122,16 @@ const mapStops = routeStops.map((d) => ({
     <div class="section-head"><h2>The strategic Rwanda circuit — 9–10 days, no backtracking</h2></div>
     <p class="lede">Start and end in <strong>Kigali</strong> and loop <strong>east first</strong>: safari in Akagera while you're fresh (those two park nights also unlock the Nov–May gorilla permit discount to ~$1,050 <em>before</em> you trek), then climb gradually through the Rulindo hills and Twin Lakes to gorilla country — easier on altitude than rushing straight up — drift down Lake Kivu, into Nyungwe's rainforest, and finish with royal and museum culture on the easy southern road home. Every long leg is broken by a stop worth seeing. Short on time? The 7-day version skips the Muhazi, Rulindo and Nyamasheke overnights and keeps them as lunch stops.</p>
     <p class="lede">{routeStops.map((d) => d.data.name).join(' → ')} → Kigali. Tap a marker to explore each stop.</p>
+    <div class="plan-bar">
+      <label for="planSelect">Trip plan</label>
+      <select id="planSelect" aria-label="Choose a Rwanda trip plan">
+        {tripPlans.map((pl) => <option value={pl.id}>{pl.label}</option>)}
+      </select>
+    </div>
+    <p class="lede" id="planBlurb">{tripPlans[0].blurb}</p>
     <div id="rwandaMap" role="application" aria-label="Map of the strategic Rwanda circuit from Kigali"></div>
     <p class="map-credit">Map data © OpenStreetMap contributors · Built with Leaflet (open source) · Drive times are honest road estimates, not straight lines</p>
-    <ol class="itin">
+    <ol class="itin" id="itinList">
       {routeStops.map((d, i) => (
         <li>
           <span class="itin-n">{i + 1}</span>
@@ -229,7 +248,7 @@ const mapStops = routeStops.map((d) => ({
 
   <Footer />
 
-  <script type="application/json" id="route-data" set:html={JSON.stringify(mapStops)} />
+  <script type="application/json" id="route-data" set:html={JSON.stringify(tripPlans)} />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script is:inline>
@@ -243,37 +262,56 @@ const mapStops = routeStops.map((d) => ({
         document.addEventListener('visibilitychange', function(){ if (!document.hidden) tryPlay(); });
         document.addEventListener('pointerdown', tryPlay, { once: true });
       }
-      var stops = JSON.parse(document.getElementById('route-data').textContent);
-      if (!window.L || !stops.length) return;
+      var plans = JSON.parse(document.getElementById('route-data').textContent);
+      if (!window.L || !plans.length) return;
       var map = L.map('rwandaMap', { scrollWheelZoom: false });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
-      var pts = stops.map(function (s) { return [s.lat, s.lng]; });
-      pts.push(pts[0]);
-      L.polyline(pts, { color: '#a9823c', weight: 4, dashArray: '8 8' }).addTo(map);
-      var markers = stops.map(function (s, i) {
-        return L.marker([s.lat, s.lng]).addTo(map)
-          .bindPopup('<div class="map-pop"><img src="' + s.img + '" alt="' + s.name + '"><strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.tag + (s.drive ? '<br>🚗 ' + s.drive : '') + '<br>' + s.why + '<br><a href="/destinations/' + s.slug + '">Explore ' + s.name + ' \u2192</a></div>');
-      });
-      map.fitBounds(L.latLngBounds(pts).pad(0.12));
-      var car = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="car-icon" aria-hidden="true">\uD83D\uDE97</div>', iconSize: [38,38], iconAnchor: [19,19] }), interactive: false, zIndexOffset: 1000 }).addTo(map);
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) { markers[0].openPopup(); return; }
-      var seg = 0, t0 = null, pausedUntil = 0, hovering = false;
+      var layer = L.layerGroup().addTo(map);
+      var car = null, markers = [], pts = [], seg = 0, t0 = null, pausedUntil = 0, hovering = false;
       var SEG_MS = 2600, PAUSE_MS = 2400;
       map.on('mouseover', function(){ hovering = true; });
       map.on('mouseout', function(){ hovering = false; });
+      function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+      function renderPlan(plan) {
+        layer.clearLayers();
+        var stops = plan.stops;
+        pts = stops.map(function (s) { return [s.lat, s.lng]; });
+        pts.push(pts[0]);
+        L.polyline(pts, { color: '#a9823c', weight: 4, dashArray: '8 8' }).addTo(layer);
+        markers = stops.map(function (s, i) {
+          return L.marker([s.lat, s.lng]).addTo(layer)
+            .bindPopup('<div class="map-pop"><img src="' + s.img + '" alt="' + esc(s.name) + '"><strong>' + (i + 1) + '. ' + esc(s.name) + '</strong>' + (s.sleep ? '<br>🛏️ Sleep here' : '') + (i > 0 && s.drive ? '<br>🚗 ' + esc(s.drive) : '') + '<br>' + esc(s.why) + '<br><a href="/destinations/' + s.slug + '">Explore ' + esc(s.name) + ' \u2192</a></div>');
+        });
+        car = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="car-icon" aria-hidden="true">\uD83D\uDE97</div>', iconSize: [38,38], iconAnchor: [19,19] }), interactive: false, zIndexOffset: 1000 }).addTo(layer);
+        map.fitBounds(L.latLngBounds(pts).pad(0.12));
+        seg = 0; t0 = null; pausedUntil = performance.now() + PAUSE_MS;
+        markers[0].openPopup();
+        var blurb = document.getElementById('planBlurb');
+        if (blurb) blurb.textContent = plan.blurb;
+        var list = document.getElementById('itinList');
+        if (list) {
+          var html = stops.map(function (s, i) {
+            return '<li><span class="itin-n">' + (i + 1) + '</span><div><strong><a href="/destinations/' + s.slug + '">' + esc(s.name) + '</a></strong>' +
+              (s.sleep ? '<span class="itin-sleep">🛏️ Sleep here</span>' : '') +
+              '<span class="itin-drive">' + (i === 0 ? esc(s.drive || 'Start') : '🚗 ' + esc(s.drive)) + '</span><p>' + esc(s.why) + '</p></div></li>';
+          }).join('');
+          html += '<li><span class="itin-n">🏁</span><div><strong>Back to Kigali</strong><span class="itin-drive">🚗 ' + esc(plan.back) + '</span><p>Buffer night in the capital before your flight.</p></div></li>';
+          list.innerHTML = html;
+        }
+      }
       function frame(ts) {
         requestAnimationFrame(frame);
-        if (hovering || document.hidden) { t0 = null; return; }
+        if (reduced || hovering || document.hidden || !car) { t0 = null; return; }
         if (ts < pausedUntil) return;
         if (t0 === null) t0 = ts;
         var t = (ts - t0) / SEG_MS;
         if (t >= 1) {
           car.setLatLng(pts[seg + 1]);
-          var stopIdx = (seg + 1) % stops.length;
+          var stopIdx = (seg + 1) % markers.length;
           markers[stopIdx].openPopup();
           seg = (seg + 1) % (pts.length - 1);
           t0 = null; pausedUntil = ts + PAUSE_MS;
@@ -283,9 +321,13 @@ const mapStops = routeStops.map((d) => ({
         var e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
         car.setLatLng([a[0] + (b[0]-a[0])*e, a[1] + (b[1]-a[1])*e]);
       }
-      markers[0].openPopup();
-      pausedUntil = performance.now() + PAUSE_MS;
+      renderPlan(plans[0]);
       requestAnimationFrame(frame);
+      var sel = document.getElementById('planSelect');
+      if (sel) sel.addEventListener('change', function () {
+        var plan = plans.find(function (pl) { return pl.id === sel.value; }) || plans[0];
+        renderPlan(plan);
+      });
     })();
   </script>
 
@@ -344,6 +386,10 @@ const mapStops = routeStops.map((d) => ({
     details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.5rem;margin-bottom:.8rem}
     summary{font-weight:700;cursor:pointer}
     details p{color:var(--ink2);line-height:1.75;margin-top:.7rem}
+    .plan-bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.2rem 0 .4rem}
+    .plan-bar label{font:700 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+    .plan-bar select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23145c3a' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 1rem center;border:1.5px solid var(--border);border-radius:999px;padding:.8rem 2.6rem .8rem 1.2rem;font:600 .95rem var(--sans);color:var(--ink);cursor:pointer;max-width:100%}
+    .plan-bar select:focus{outline:2px solid var(--gold);outline-offset:2px}
     .itin{list-style:none;margin:2rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
     .itin li{display:flex;gap:.9rem;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1rem 1.1rem}
     .itin-n{flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
