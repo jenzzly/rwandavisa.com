@@ -796,3 +796,45 @@ footer{background:var(--green)}
   nav#navbar{justify-content:flex-end}
   .section-head h2{white-space:normal}
 }
+
+/* ═══ DESIGN V2 (16 Dec 2026) — Dev fonts, simple nav, big pictures ═══ */
+:root{
+  --display:"fontProximaNovaExCn","fontProximaNovaExCn Fallback","Barlow Condensed","Archivo Narrow",sans-serif;
+  --eyebrow:"Open Sans",sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --blue:#4498dd; --cream:#faf7f2;
+}
+body{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:.01em}
+h1,h2,.display{font-family:var(--display);font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+.section-head h2,.h2{font-family:var(--serif);font-weight:300;text-transform:none;letter-spacing:0;font-size:clamp(2.2rem,4.5vw,3.75rem);line-height:1.15}
+.eyebrow,.chip,.s-label,.card-k,.art-cat,.dest-tag{font-family:var(--eyebrow);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700}
+a:hover{color:var(--blue)}
+
+/* Simple sticky header: brand | 5 links | CTA */
+.site-head{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem 2rem;background:rgba(250,247,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--display);font-size:1.9rem;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;color:var(--green);line-height:1}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.brand em{font-style:normal;color:var(--gold)}
+.brand small{font-size:.45em;color:var(--ink3)}
+nav#navbar{position:static;display:flex;align-items:center;gap:1.8rem;background:none;border:0;padding:0;box-shadow:none}
+nav#navbar.compact{padding:0;box-shadow:none}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-family:var(--eyebrow);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{background:var(--green);color:var(--cream);font-family:var(--eyebrow);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:.75rem 1.4rem;border-radius:100px}
+.nav-cta:hover{background:var(--blue);color:#fff}
+.mobile-nav a{font-family:var(--display);text-transform:uppercase;font-weight:800;font-size:2.4rem;color:var(--green)}
+@media(max-width:900px){.nav-links,.nav-cta{display:none}.nav-burger{display:flex}.site-head{padding:.7rem 1.2rem}}
+
+/* Big pictures */
+.big-photo{position:relative;overflow:hidden}
+.big-photo img{width:100%;height:min(78vh,720px);object-fit:cover}
+.big-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:3rem 2rem 1.6rem;color:var(--cream);background:linear-gradient(transparent,rgba(8,20,14,.72))}
+.big-photo figcaption strong{font-family:var(--display);font-size:clamp(2rem,5vw,3.6rem);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;display:block}
+.big-photo figcaption span{font-family:var(--serif);font-style:italic;font-size:1.15rem;font-weight:300}
+.photo-duo{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.photo-duo .big-photo img{height:min(62vh,560px)}
+@media(max-width:800px){.photo-duo{grid-template-columns:1fr}.big-photo img{height:52vh}}
+.hl-card img{height:260px}
+.dest img{height:240px}

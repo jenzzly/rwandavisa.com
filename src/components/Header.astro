@@ -1,59 +1,28 @@
 ---
-// Editorial masthead — RwandaVisa's own identity
-const today = new Date().toLocaleDateString('en-GB', {
-  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-  timeZone: 'Africa/Kigali',
-});
-const cats = [
+const links = [
   { label: 'Visa', href: '/visa' },
   { label: 'Gorilla Permits', href: '/guides/gorilla-permit-booking' },
-  { label: 'Safaris', href: '/guides/akagera-safari' },
-  { label: 'Kigali Life', href: '/guides/cost-of-living-kigali' },
-  { label: 'Relocate', href: '/guides/rwanda-work-permit-digital-nomad' },
+  { label: 'Guides', href: '/guides' },
   { label: 'Tours', href: '/tours' },
   { label: 'Operators', href: '/operators' },
-  { label: 'Guides', href: '/guides' },
 ];
 ---
-
-<div class="mobile-nav" id="mobileNav">
-  {cats.map((c) => <a href={c.href}>{c.label}</a>)}
-  <a href="/itinerary">Itinerary Planner</a>
-  <a href="/contact">Contact</a>
-</div>
-
-<header class="masthead">
-  <div class="masthead-top">
-    <span class="masthead-date" id="mastheadDate">{today} · Kigali</span>
-    <span class="masthead-note">Independent guide — not a government site</span>
-    <a class="masthead-contact" href="/contact">Paid trip help</a>
-  </div>
-  <a class="wordmark" href="/" aria-label="RwandaVisa.com home">
-    <img src="/brand/rwanda-visa-mark.png" alt="" width="44" height="44" />
-    <span class="wordmark-name">Rwanda<em>Visa</em><span class="wordmark-tld">.com</span></span>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="RwandaVisa.com home">
+    <img src="/brand/rwanda-visa-mark.png" alt="" width="40" height="40" />
+    <span>Rwanda<em>Visa</em><small>.com</small></span>
   </a>
-  <p class="masthead-tag">Visas, gorilla permits &amp; honest Rwanda trip costs — in plain English</p>
+  <nav id="navbar" aria-label="Main">
+    <ul class="nav-links">
+      {links.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+    </ul>
+    <a class="nav-cta" href="/contact">Get trip help</a>
+    <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
 </header>
-
-<nav id="navbar" aria-label="Categories">
-  <ul class="nav-links">
-    {cats.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-  </ul>
-  <button class="nav-burger" id="burger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<script is:inline>
-  (function () {
-    var el = document.getElementById('mastheadDate');
-    if (el) {
-      try {
-        el.textContent = new Date().toLocaleDateString('en-GB', {
-          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-          timeZone: 'Africa/Kigali',
-        }) + ' · Kigali';
-      } catch (e) {}
-    }
-  })();
-</script>
+<div class="mobile-nav" id="mobileNav">
+  {links.map((c) => <a href={c.href}>{c.label}</a>)}
+  <a href="/contact">Get trip help</a>
+</div>

@@ -22,12 +22,12 @@ const guides = moneyGuides
   .filter(Boolean);
 
 const guideImages: Record<string,string> = {
-  'gorilla-permit-booking':'/images/rwanda_gorilla_nature_1763982585054.png',
-  'rwanda-trip-cost-7-days':'/images/rwanda_landscape_hero_1763982560164.png',
-  'rwanda-visa-requirements':'/images/visa_application_desk_1763983510721.png',
-  'east-africa-tourist-visa':'/images/rwanda_mountains_vista_1763983542124.png',
-  'kigali-airport-arrival-guide':'/images/kigali_city_view_1763982611089.png',
-  'rwanda-work-permit-digital-nomad':'/images/kigali_modern_life_1763983567881.png',
+  'gorilla-permit-booking':'https://images.pexels.com/photos/36477999/pexels-photo-36477999.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'rwanda-trip-cost-7-days':'https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'rwanda-visa-requirements':'https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'east-africa-tourist-visa':'https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'kigali-airport-arrival-guide':'https://images.pexels.com/photos/31464449/pexels-photo-31464449.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'rwanda-work-permit-digital-nomad':'https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1200',
 };
 const pay = (amount: number, item: string) =>
   `https://www.paypal.com/donate/?business=4GVQD57J4EWE8&no_recurring=0&amount=${amount}&item_name=${encodeURIComponent(item)}&currency_code=USD`;
@@ -45,45 +45,33 @@ const mapStops = routeStops.map((d) => ({
 <Layout title="Rwanda Visa, Gorilla Permits & Trip Planning — RwandaVisa.com" description="Independent Rwanda travel guide: $0-$50 visa on arrival explained, $1,500 gorilla permits and discounts, safari costs, itineraries and paid trip-planning help. Not a government website.">
   <Header />
 
-  <section class="front wrap">
-    <div class="front-grid">
-      <article class="lead">
-        <a class="lead-img" href="/visa">
-          <img src="/images/rwanda_gorilla_nature_1763982585054.png" alt="Mountain gorilla in Volcanoes National Park, Rwanda" />
-          <span class="chip lead-chip">Visa</span>
-        </a>
-        <p class="eyebrow">Independent Rwanda travel help — not a government site</p>
-        <h1>Rwanda, without the expensive mistakes.</h1>
-        <p class="lead-sub">Visa rules in plain English, gorilla permit discounts most visitors miss, and honest trip costs — from people on the ground in Kigali.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-gold" href="/visa">Check my visa rules</a>
-          <a class="btn btn-outline" href={wa('Hi, I am planning a Rwanda trip and need help.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
-        </div>
-        <ul class="front-facts">
-          <li><strong>$0–50</strong> visa on arrival, every nationality</li>
-          <li><strong>$1,500 → ~$1,050</strong> gorilla permit with the multi-park discount</li>
-          <li><strong>7 days</strong> is enough for gorillas, chimps &amp; safari</li>
-        </ul>
-      </article>
-      <aside class="front-side">
-        <h2 class="side-head">Start here</h2>
-        <a class="side-story" href="/guides/rwanda-visa-requirements">
-          <span class="chip">Visa</span>
-          <h3>Do I need a visa for Rwanda?</h3>
-          <p>Every nationality gets a visa on arrival. AU, Commonwealth &amp; Francophonie citizens: free 30 days. Everyone else: max $50. No agent needed — ever.</p>
-        </a>
-        <a class="side-story" href="/guides/gorilla-permit-booking">
-          <span class="chip">Gorilla permit</span>
-          <h3>How do I pay less than $1,500?</h3>
-          <p>Nov–May, two nights in Akagera or Nyungwe can cut the permit to ~$1,050. Regional visitors pay $200–500 in 2026.</p>
-        </a>
-        <a class="side-story" href="/guides/rwanda-trip-cost-7-days">
-          <span class="chip">Budget</span>
-          <h3>What does a Rwanda trip really cost?</h3>
-          <p>Budget, mid-range and luxury breakdowns for 7 days — permits, lodges, driver, food — with real numbers.</p>
-        </a>
-      </aside>
+  <section class="vhero">
+    <video class="vhero-video" autoplay muted loop playsinline preload="metadata"
+      poster="https://images.pexels.com/videos/14015300/africa-city-kigali-rwanda-14015300.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      aria-label="Aerial video of Kigali, Rwanda">
+      <source src="https://videos.pexels.com/video-files/14015300/14015300-hd_1920_1080_30fps.mp4" type="video/mp4" />
+    </video>
+    <div class="vhero-shade"></div>
+    <div class="vhero-inner">
+      <p class="eyebrow vhero-eyebrow">Independent Rwanda travel help — not a government site</p>
+      <h1>Rwanda, without the expensive mistakes.</h1>
+      <p class="vhero-sub">Visa rules in plain English, gorilla permit discounts most visitors miss, and honest trip costs — from people on the ground in Kigali.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="/visa">Check my visa rules</a>
+        <a class="btn btn-ghost" href={wa('Hi, I am planning a Rwanda trip and need help.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+      <ul class="vhero-facts">
+        <li><strong>$0–50</strong> visa on arrival, every nationality</li>
+        <li><strong>$1,500 → ~$1,050</strong> gorilla permit, multi-park discount</li>
+        <li><strong>7 days</strong> for gorillas, chimps &amp; safari</li>
+      </ul>
     </div>
+  </section>
+
+  <section class="wrap start3">
+    <a class="side-story" href="/guides/rwanda-visa-requirements"><span class="chip">Visa</span><h3>Do I need a visa for Rwanda?</h3><p>Every nationality gets a visa on arrival. AU, Commonwealth &amp; Francophonie citizens: free 30 days. Everyone else: max $50. No agent needed — ever.</p></a>
+    <a class="side-story" href="/guides/gorilla-permit-booking"><span class="chip">Gorilla permit</span><h3>How do I pay less than $1,500?</h3><p>Nov–May, two nights in Akagera or Nyungwe can cut the permit to ~$1,050. Regional visitors pay $200–500 in 2026.</p></a>
+    <a class="side-story" href="/guides/rwanda-trip-cost-7-days"><span class="chip">Budget</span><h3>What does a Rwanda trip really cost?</h3><p>Budget, mid-range and luxury breakdowns for 7 days — permits, lodges, driver, food — with real numbers.</p></a>
   </section>
 
   <section class="band">
@@ -145,6 +133,12 @@ const mapStops = routeStops.map((d) => ({
     </div>
   </section>
 
+
+  <figure class="big-photo">
+    <img src="https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Mountain gorilla in the forest at Kinigi, Rwanda" loading="lazy" />
+    <figcaption><strong>One hour. Eight visitors.</strong><span>Mountain gorillas at Kinigi, Volcanoes National Park — permits from ~$1,050 with the discount.</span></figcaption>
+  </figure>
+
   <section class="wrap sections3">
     <div>
       <div class="section-head"><h2>Plan your trip</h2></div>
@@ -165,6 +159,16 @@ const mapStops = routeStops.map((d) => ({
       <a class="list-story" href="/guides/kigali-48-hours"><span class="chip">Kigali life</span><h3>48 hours in Kigali</h3></a>
     </div>
   </section>
+
+
+  <div class="photo-duo">
+    <figure class="big-photo"><img src="https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Colourful street in Nyamirambo, Kigali, Rwanda" loading="lazy" /><figcaption><strong>Nyamirambo, Kigali</strong><span>Colour, hills and the best brochettes in the city.</span></figcaption></figure>
+    <figure class="big-photo"><img src="https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Fishermen in a wooden boat on Lake Kivu at sunset" loading="lazy" /><figcaption><strong>Lake Kivu</strong><span>Fishermen at sunset on one of Africa's great lakes.</span></figcaption></figure>
+  </div>
+  <figure class="big-photo">
+    <img src="https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="People walking a hillside path above Kigali, Rwanda" loading="lazy" />
+    <figcaption><strong>The land of a thousand hills</strong><span>Every road in Rwanda climbs — and every view pays you back.</span></figcaption>
+  </figure>
 
   <section class="band band-green">
     <div class="wrap split">
@@ -309,5 +313,18 @@ const mapStops = routeStops.map((d) => ({
     .list-story:hover h3{color:var(--gold)}
     .card,.price,.dest,details{border-radius:6px}
     @media(max-width:900px){.front-grid,.hl-grid,.sections3{grid-template-columns:1fr}.lead-img img{height:300px}}
+
+    .vhero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#faf7f2;overflow:hidden;background:#0e3b2c}
+    .vhero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .vhero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,14,.18),rgba(8,20,14,.78))}
+    .vhero-inner{position:relative;max-width:1180px;margin:0 auto;padding:8rem 1.5rem 3.5rem;width:100%}
+    .vhero-eyebrow{color:#e8cf9a;margin:0 0 1rem}
+    .vhero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,9vw,6.8rem);line-height:.94;letter-spacing:-.02em;text-transform:uppercase;color:#faf7f2;max-width:11ch}
+    .vhero-sub{font-family:var(--serif);font-weight:300;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.55;max-width:52ch;margin:1.4rem 0 2rem}
+    .vhero-facts{display:flex;gap:2.4rem;flex-wrap:wrap;list-style:none;margin-top:2.6rem;padding-top:1.5rem;border-top:1px solid rgba(250,247,242,.35);font-size:.92rem}
+    .vhero-facts strong{display:block;font-family:var(--display);font-size:2rem;font-weight:800;color:#e8cf9a;line-height:1}
+    .start3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;padding-top:2.6rem;padding-bottom:2.6rem}
+    @media(max-width:900px){.start3{grid-template-columns:1fr}.vhero{min-height:86vh}}
+    @media(prefers-reduced-motion:reduce){.vhero-video{display:none}.vhero{background:url("https://images.pexels.com/videos/14015300/africa-city-kigali-rwanda-14015300.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover}}
   </style>
 </Layout>
