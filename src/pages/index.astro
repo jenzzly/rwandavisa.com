@@ -9,20 +9,21 @@ const routeStops = (await getCollection('destinations'))
   .sort((a, b) => a.data.order - b.data.order);
 
 const moneyGuides = [
-  'gorilla-permit-booking',
+  'gorilla-permit-discount',
+  'rwanda-visa-indian-citizens',
   'rwanda-trip-cost-7-days',
   'rwanda-visa-requirements',
   'east-africa-tourist-visa',
   'kigali-airport-arrival-guide',
-  'rwanda-work-permit-digital-nomad',
-];
+  ];
 const allGuides = await getCollection('guides');
 const guides = moneyGuides
   .map((slug) => allGuides.find((g) => g.slug === slug))
   .filter(Boolean);
 
 const guideImages: Record<string,string> = {
-  'gorilla-permit-booking':'https://images.pexels.com/photos/36477999/pexels-photo-36477999.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'gorilla-permit-discount':'https://images.pexels.com/photos/36477999/pexels-photo-36477999.jpeg?auto=compress&cs=tinysrgb&w=1200',
+  'rwanda-visa-indian-citizens':'https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1200',
   'rwanda-trip-cost-7-days':'https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1200',
   'rwanda-visa-requirements':'https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1200',
   'east-africa-tourist-visa':'https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1200',
@@ -47,11 +48,11 @@ const mapStops = routeStops.map((d) => ({
   <Header />
 
   <section class="vhero">
-    <video id="heroVideo" class="vhero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture
-      poster="https://images.pexels.com/videos/14015300/africa-city-kigali-rwanda-14015300.jpeg?auto=compress&cs=tinysrgb&w=1600"
-      aria-label="Aerial video of Kigali, Rwanda">
-      <source src="https://videos.pexels.com/video-files/14015300/14015300-hd_1280_720_30fps.mp4" type="video/mp4" />
-    </video>
+    <video id="heroVideo" class="vhero-video" muted loop playsinline preload="none" disablepictureinpicture
+      poster="https://images.pexels.com/videos/14015300/africa-city-kigali-rwanda-14015300.jpeg?auto=compress&cs=tinysrgb&w=1280"
+      data-src="https://videos.pexels.com/video-files/14015300/14015300-hd_1280_720_30fps.mp4"
+      aria-label="Aerial video of Kigali, Rwanda"></video>
+    <script is:inline>(function(){var v=document.getElementById("heroVideo");if(!v||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function load(){if(v.src)return;v.src=v.dataset.src;v.load();var p=v.play();if(p)p.catch(function(){});}if("requestIdleCallback"in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});})();</script>
     <div class="vhero-shade"></div>
     <div class="vhero-inner">
       <p class="eyebrow vhero-eyebrow">Independent Rwanda travel help — not a government site</p>
@@ -125,7 +126,7 @@ const mapStops = routeStops.map((d) => ({
     <div class="hl-grid">
       {guides.map((g) => (
         <a class="hl-card" href={`/guides/${g!.slug}`}>
-          <img src={guideImages[g!.slug]} alt={g!.data.title} loading="lazy" />
+          <img src={guideImages[g!.slug]} alt={g!.data.title} loading="lazy" width="1200" height="800" />
           <span class="chip">{g!.data.label}</span>
           <h3>{g!.data.title}</h3>
           <p>{g!.data.intro}</p>
@@ -136,7 +137,7 @@ const mapStops = routeStops.map((d) => ({
 
 
   <figure class="big-photo">
-    <img src="https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="Mountain gorilla in the forest at Kinigi, Rwanda" loading="lazy" />
+    <img src="https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Mountain gorilla in the forest at Kinigi, Rwanda" loading="lazy" />
     <figcaption><strong>One hour. Eight visitors.</strong><span>Mountain gorillas at Kinigi, Volcanoes National Park — permits from ~$1,050 with the discount.</span></figcaption>
   </figure>
 
@@ -167,7 +168,7 @@ const mapStops = routeStops.map((d) => ({
     <figure class="big-photo"><img src="https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Fishermen in a wooden boat on Lake Kivu at sunset" loading="lazy" /><figcaption><strong>Lake Kivu</strong><span>Fishermen at sunset on one of Africa's great lakes.</span></figcaption></figure>
   </div>
   <figure class="big-photo">
-    <img src="https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="People walking a hillside path above Kigali, Rwanda" loading="lazy" />
+    <img src="https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="People walking a hillside path above Kigali, Rwanda" loading="lazy" />
     <figcaption><strong>The land of a thousand hills</strong><span>Every road in Rwanda climbs — and every view pays you back.</span></figcaption>
   </figure>
 
