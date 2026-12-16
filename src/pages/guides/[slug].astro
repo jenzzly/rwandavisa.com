@@ -107,6 +107,77 @@ const relatedMap: Record<string, { slug: string; label: string }[]> = {
   ],
 };
 const related = relatedMap[entry.slug] ?? [];
+const heroPhotos: Record<string,[string,string]> = {
+  "akagera-safari": [
+    "https://images.pexels.com/photos/16444295/pexels-photo-16444295.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Giraffe on safari in the savanna"
+  ],
+  "best-time-visit-rwanda": [
+    "https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Green hills of Kigali, Rwanda"
+  ],
+  "cost-of-living-kigali": [
+    "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "People on a hillside path above Kigali, Rwanda"
+  ],
+  "east-africa-tourist-visa": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "gorilla-permit-booking": [
+    "https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Mountain gorilla in the forest at Kinigi, Rwanda"
+  ],
+  "gorilla-trekking-rwanda": [
+    "https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Mountain gorilla in the forest at Kinigi, Rwanda"
+  ],
+  "gorilla-trekking": [
+    "https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Mountain gorilla in the forest at Kinigi, Rwanda"
+  ],
+  "kigali-48-hours": [
+    "https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Colourful street in Nyamirambo, Kigali"
+  ],
+  "kigali-airport-arrival-guide": [
+    "https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Colourful street in Nyamirambo, Kigali"
+  ],
+  "lake-kivu-guide": [
+    "https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Fishermen on Lake Kivu at sunset"
+  ],
+  "living-in-rwanda-expat": [
+    "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "People on a hillside path above Kigali, Rwanda"
+  ],
+  "nyungwe-chimpanzee-trekking": [
+    "https://images.pexels.com/photos/1045852/pexels-photo-1045852.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Canopy walkway through rainforest"
+  ],
+  "rwanda-trip-cost-7-days": [
+    "https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Green hills of Kigali, Rwanda"
+  ],
+  "rwanda-visa-extension": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "rwanda-visa-requirements": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "rwanda-visa-us-citizens": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "rwanda-work-permit-digital-nomad": [
+    "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "People on a hillside path above Kigali, Rwanda"
+  ]
+};
+const hero = heroPhotos[entry.slug] ?? heroPhotos['rwanda-visa-requirements'];
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -122,11 +193,12 @@ const articleSchema = {
 <Layout title={`${entry.data.title} | RwandaVisa.com`} description={entry.data.intro}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <Header />
-  <article class="s support-hero">
-    <div class="s-narrow">
-      <span class="s-label">{entry.data.label}</span>
-      <h1 class="s-heading">{entry.data.title}</h1>
-      <p class="s-body">{entry.data.intro}</p>
+  <article class="guide-article">
+    <figure class="guide-hero"><img src={hero[0]} alt={hero[1]} fetchpriority="high" /></figure>
+    <div class="s-narrow guide-main">
+      <span class="s-label guide-eyebrow">{entry.data.label}</span>
+      <h1 class="guide-title">{entry.data.title}</h1>
+      <p class="guide-intro">{entry.data.intro}</p>
       {updated && <p class="guide-updated">Last updated {updated}</p>}
       <div class="s-body guide-body" style="max-width: 100%; margin-top: 1.5rem;">
         <Content />
@@ -147,6 +219,14 @@ const articleSchema = {
 </Layout>
 
 <style>
+  .guide-article{padding:0 0 4rem;background:#fff}
+  .guide-hero{margin:0}
+  .guide-hero img{width:100%;height:min(52vh,520px);object-fit:cover;display:block}
+  .guide-main{padding:2.2rem 1.5rem 0}
+  .guide-eyebrow{color:var(--green)!important;background:#eef4ef;padding:.4rem .8rem;border-radius:100px}
+  .guide-title{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:0;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.15;color:var(--ink);margin:1rem 0}
+  .guide-intro{font-size:1.08rem;line-height:1.75;color:var(--ink2)}
+  .related-guides{clear:both}
   .guide-updated {
     font-size: 0.8rem;
     color: var(--ink2);

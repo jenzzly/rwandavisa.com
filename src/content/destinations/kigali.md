@@ -2,7 +2,7 @@
 name: Kigali
 label: Capital City
 tag: START/END
-heroImage: /images/kigali_city_view_1763982611089.png
+heroImage: https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Kigali is Africa's cleanest and most modern capital — a city of surprising beauty, extraordinary hospitality, and deep meaning. From the moving Kigali Genocide Memorial to the vibrant Inema Arts Centre and an exploding culinary scene, Kigali demands time beyond a simple transit stop.
 highlights:
   - "🏛️ Kigali Genocide Memorial — one of Africa's most essential museums"

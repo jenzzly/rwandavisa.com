@@ -39,6 +39,7 @@ const mapStops = routeStops.map((d) => ({
   lat: d.data.lat,
   lng: d.data.lng,
   tag: d.data.tag ?? '',
+  img: d.data.heroImage,
 }));
 ---
 
@@ -46,10 +47,10 @@ const mapStops = routeStops.map((d) => ({
   <Header />
 
   <section class="vhero">
-    <video class="vhero-video" autoplay muted loop playsinline preload="metadata"
+    <video id="heroVideo" class="vhero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture
       poster="https://images.pexels.com/videos/14015300/africa-city-kigali-rwanda-14015300.jpeg?auto=compress&cs=tinysrgb&w=1600"
       aria-label="Aerial video of Kigali, Rwanda">
-      <source src="https://videos.pexels.com/video-files/14015300/14015300-hd_1920_1080_30fps.mp4" type="video/mp4" />
+      <source src="https://videos.pexels.com/video-files/14015300/14015300-hd_1280_720_30fps.mp4" type="video/mp4" />
     </video>
     <div class="vhero-shade"></div>
     <div class="vhero-inner">
@@ -208,6 +209,15 @@ const mapStops = routeStops.map((d) => ({
   <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script is:inline>
     (function () {
+      var v = document.getElementById('heroVideo');
+      if (v) {
+        v.muted = true;
+        var tryPlay = function () { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); };
+        tryPlay();
+        v.addEventListener('canplay', tryPlay);
+        document.addEventListener('visibilitychange', function(){ if (!document.hidden) tryPlay(); });
+        document.addEventListener('pointerdown', tryPlay, { once: true });
+      }
       var stops = JSON.parse(document.getElementById('route-data').textContent);
       if (!window.L || !stops.length) return;
       var map = L.map('rwandaMap', { scrollWheelZoom: false });
@@ -218,11 +228,39 @@ const mapStops = routeStops.map((d) => ({
       var pts = stops.map(function (s) { return [s.lat, s.lng]; });
       pts.push(pts[0]);
       L.polyline(pts, { color: '#a9823c', weight: 4, dashArray: '8 8' }).addTo(map);
-      stops.forEach(function (s, i) {
-        L.marker([s.lat, s.lng]).addTo(map)
-          .bindPopup('<strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.tag + '<br><a href="/destinations/' + s.slug + '">Explore ' + s.name + ' →</a>');
+      var markers = stops.map(function (s, i) {
+        return L.marker([s.lat, s.lng]).addTo(map)
+          .bindPopup('<div class="map-pop"><img src="' + s.img + '" alt="' + s.name + '"><strong>' + (i + 1) + '. ' + s.name + '</strong><br>' + s.tag + '<br><a href="/destinations/' + s.slug + '">Explore ' + s.name + ' \u2192</a></div>');
       });
       map.fitBounds(L.latLngBounds(pts).pad(0.12));
+      var car = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="car-icon" aria-hidden="true">\uD83D\uDE97</div>', iconSize: [38,38], iconAnchor: [19,19] }), interactive: false, zIndexOffset: 1000 }).addTo(map);
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { markers[0].openPopup(); return; }
+      var seg = 0, t0 = null, pausedUntil = 0, hovering = false;
+      var SEG_MS = 2600, PAUSE_MS = 2400;
+      map.on('mouseover', function(){ hovering = true; });
+      map.on('mouseout', function(){ hovering = false; });
+      function frame(ts) {
+        requestAnimationFrame(frame);
+        if (hovering || document.hidden) { t0 = null; return; }
+        if (ts < pausedUntil) return;
+        if (t0 === null) t0 = ts;
+        var t = (ts - t0) / SEG_MS;
+        if (t >= 1) {
+          car.setLatLng(pts[seg + 1]);
+          var stopIdx = (seg + 1) % stops.length;
+          markers[stopIdx].openPopup();
+          seg = (seg + 1) % (pts.length - 1);
+          t0 = null; pausedUntil = ts + PAUSE_MS;
+          return;
+        }
+        var a = pts[seg], b = pts[seg + 1];
+        var e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+        car.setLatLng([a[0] + (b[0]-a[0])*e, a[1] + (b[1]-a[1])*e]);
+      }
+      markers[0].openPopup();
+      pausedUntil = performance.now() + PAUSE_MS;
+      requestAnimationFrame(frame);
     })();
   </script>
 

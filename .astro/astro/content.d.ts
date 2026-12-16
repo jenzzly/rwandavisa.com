@@ -213,6 +213,27 @@ declare module 'astro:content' {
   collection: "guides";
   data: InferEntrySchema<"guides">
 } & { render(): Render[".md"] };
+"cost-of-living-kigali.md": {
+	id: "cost-of-living-kigali.md";
+  slug: "cost-of-living-kigali";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"east-africa-tourist-visa.md": {
+	id: "east-africa-tourist-visa.md";
+  slug: "east-africa-tourist-visa";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"gorilla-permit-booking.md": {
+	id: "gorilla-permit-booking.md";
+  slug: "gorilla-permit-booking";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
 "gorilla-trekking-rwanda.md": {
 	id: "gorilla-trekking-rwanda.md";
   slug: "gorilla-trekking-rwanda";
@@ -227,6 +248,27 @@ declare module 'astro:content' {
   collection: "guides";
   data: InferEntrySchema<"guides">
 } & { render(): Render[".md"] };
+"kigali-48-hours.md": {
+	id: "kigali-48-hours.md";
+  slug: "kigali-48-hours";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"kigali-airport-arrival-guide.md": {
+	id: "kigali-airport-arrival-guide.md";
+  slug: "kigali-airport-arrival-guide";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"lake-kivu-guide.md": {
+	id: "lake-kivu-guide.md";
+  slug: "lake-kivu-guide";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
 "living-in-rwanda-expat.md": {
 	id: "living-in-rwanda-expat.md";
   slug: "living-in-rwanda-expat";
@@ -234,9 +276,44 @@ declare module 'astro:content' {
   collection: "guides";
   data: InferEntrySchema<"guides">
 } & { render(): Render[".md"] };
+"nyungwe-chimpanzee-trekking.md": {
+	id: "nyungwe-chimpanzee-trekking.md";
+  slug: "nyungwe-chimpanzee-trekking";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"rwanda-trip-cost-7-days.md": {
+	id: "rwanda-trip-cost-7-days.md";
+  slug: "rwanda-trip-cost-7-days";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"rwanda-visa-extension.md": {
+	id: "rwanda-visa-extension.md";
+  slug: "rwanda-visa-extension";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
 "rwanda-visa-requirements.md": {
 	id: "rwanda-visa-requirements.md";
   slug: "rwanda-visa-requirements";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"rwanda-visa-us-citizens.md": {
+	id: "rwanda-visa-us-citizens.md";
+  slug: "rwanda-visa-us-citizens";
+  body: string;
+  collection: "guides";
+  data: InferEntrySchema<"guides">
+} & { render(): Render[".md"] };
+"rwanda-work-permit-digital-nomad.md": {
+	id: "rwanda-work-permit-digital-nomad.md";
+  slug: "rwanda-work-permit-digital-nomad";
   body: string;
   collection: "guides";
   data: InferEntrySchema<"guides">

@@ -2,7 +2,7 @@
 name: Rubavu
 label: Lake Kivu
 tag: DAY 4-5
-heroImage: /images/rwanda_landscape_hero_1763982560164.png
+heroImage: https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Rubavu (also known as Rubavu) is Rwanda's premier beach destination on the shores of Lake Kivu. With its white-sand beaches, colonial-era architecture, and stunning sunsets, this lakeside town offers the perfect relaxation after gorilla trekking.
 highlights:
   - "🏖️ Beach Relaxation — swim in Africa's sixth-largest lake"
