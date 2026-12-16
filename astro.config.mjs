@@ -7,6 +7,14 @@ export default defineConfig({
   output: 'static',
 
   trailingSlash: 'ignore',
+  redirects: {
+    '/visa-requirements': '/guides/rwanda-visa-requirements/',
+    '/visa-application-guide': '/visa/',
+    '/visa-types': '/visa/',
+    '/visa-fees': '/guides/rwanda-visa-requirements/',
+    '/processing-times': '/visa/',
+    '/blog': '/guides/',
+  },
 
   vite: {
     ssr: {
