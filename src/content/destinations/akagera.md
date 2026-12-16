@@ -2,7 +2,7 @@
 name: Akagera
 label: Safari
 tag: DAY 1-2
-heroImage: /images/visa_application_desk_1763983510721.png
+heroImage: https://images.pexels.com/photos/16444295/pexels-photo-16444295.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Akagera National Park is Rwanda's great conservation success story. Once nearly destroyed by poaching, this 1,122 km² savannah park now hosts all of the Big Five — lions, leopards, elephants, buffalo, and rhinos — along with zebras, giraffes, and over 500 bird species.
 highlights:
   - "🦁 Lions — reintroduced in 2015, now thriving"

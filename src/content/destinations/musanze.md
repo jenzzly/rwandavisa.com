@@ -2,7 +2,7 @@
 name: Musanze
 label: Gorilla Trekking
 tag: DAY 3-4
-heroImage: /images/rwanda_gorilla_nature_1763982585054.png
+heroImage: https://images.pexels.com/photos/36477999/pexels-photo-36477999.jpeg?auto=compress&cs=tinysrgb&w=1600
 intro: Musanze, formerly known as Ruhengeri, is the gateway to Volcanoes National Park — home to the world's remaining mountain gorillas. Nestled in the shadow of five ancient volcanoes, this highland town offers one of Africa's most extraordinary wildlife encounters.
 highlights:
   - "🦍 Gorilla Trekking — once-in-a-lifetime encounter with mountain gorillas"

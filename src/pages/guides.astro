@@ -8,13 +8,75 @@ import { getLastEditedDate } from '../utils/lastModified';
 
 const guidesRaw = await getCollection('guides');
 
-const icons: Record<string, string> = {
-  'rwanda-visa-requirements': '🛂',
-  'gorilla-trekking-rwanda': '🦍',
-  'gorilla-trekking': '🥾',
-  'best-time-visit-rwanda': '🌤️',
-  'living-in-rwanda-expat': '🏠',
-  'akagera-safari': '🦁',
+const photos: Record<string,[string,string]> = {
+  "akagera-safari": [
+    "https://images.pexels.com/photos/16444295/pexels-photo-16444295.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Giraffe on safari in the savanna"
+  ],
+  "best-time-visit-rwanda": [
+    "https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Green hills of Kigali, Rwanda"
+  ],
+  "cost-of-living-kigali": [
+    "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "People on a hillside path above Kigali, Rwanda"
+  ],
+  "east-africa-tourist-visa": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "gorilla-permit-booking": [
+    "https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Mountain gorilla in the forest at Kinigi, Rwanda"
+  ],
+  "gorilla-trekking-rwanda": [
+    "https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Mountain gorilla in the forest at Kinigi, Rwanda"
+  ],
+  "gorilla-trekking": [
+    "https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Mountain gorilla in the forest at Kinigi, Rwanda"
+  ],
+  "kigali-48-hours": [
+    "https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Colourful street in Nyamirambo, Kigali"
+  ],
+  "kigali-airport-arrival-guide": [
+    "https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Colourful street in Nyamirambo, Kigali"
+  ],
+  "lake-kivu-guide": [
+    "https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Fishermen on Lake Kivu at sunset"
+  ],
+  "living-in-rwanda-expat": [
+    "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "People on a hillside path above Kigali, Rwanda"
+  ],
+  "nyungwe-chimpanzee-trekking": [
+    "https://images.pexels.com/photos/1045852/pexels-photo-1045852.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Canopy walkway through rainforest"
+  ],
+  "rwanda-trip-cost-7-days": [
+    "https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Green hills of Kigali, Rwanda"
+  ],
+  "rwanda-visa-extension": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "rwanda-visa-requirements": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "rwanda-visa-us-citizens": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
+  "rwanda-work-permit-digital-nomad": [
+    "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "People on a hillside path above Kigali, Rwanda"
+  ]
 };
 
 const guides = await Promise.all(
@@ -22,7 +84,7 @@ const guides = await Promise.all(
     const wordCount = entry.body.split(/\s+/).length;
     const readingMinutes = Math.max(1, Math.round(wordCount / 200));
     const updated = getLastEditedDate('guides', entry.slug, entry.data.date);
-    return { entry, updated, readingMinutes, icon: icons[entry.slug] ?? '📘' };
+    return { entry, updated, readingMinutes, photo: photos[entry.slug] ?? photos['rwanda-visa-requirements'] };
   })
 );
 ---
@@ -46,7 +108,7 @@ const guides = await Promise.all(
   <!-- Guide Categories -->
   <section class="s">
     <div class="dest-list" style="padding: 0;">
-      {guides.map(({ entry, updated, readingMinutes, icon }, i) => (
+      {guides.map(({ entry, updated, readingMinutes, photo }, i) => (
         <div class={`dest-row ${i % 2 === 1 ? 'reverse' : ''}`}>
           <div class="dest-text-side" style="background: var(--bg3);">
             <div class="dest-num reveal">{String(i + 1).padStart(2, '0')}</div>
@@ -59,7 +121,7 @@ const guides = await Promise.all(
             </div>
             <a href={`/guides/${entry.slug}`} class="dest-link reveal d3">Read full guide →</a>
           </div>
-          <div class="dest-img-side" style="background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 4rem;">{icon}</div>
+          <div class="dest-img-side"><img src={photo[0]} alt={photo[1]} loading="lazy" /></div>
         </div>
       ))}
     </div>

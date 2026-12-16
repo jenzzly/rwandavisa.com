@@ -838,3 +838,17 @@ nav#navbar.compact{padding:0;box-shadow:none}
 @media(max-width:800px){.photo-duo{grid-template-columns:1fr}.big-photo img{height:52vh}}
 .hl-card img{height:260px}
 .dest img{height:240px}
+
+
+/* DESIGN FIXES V3 (16 Dec 2026) */
+.s-heading{font-family:var(--serif);font-weight:400;text-transform:none;letter-spacing:0;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.15}
+.support-hero{padding-top:3rem!important}
+.s-label{color:var(--green)}
+.brand-mark{width:38px;height:38px;flex:0 0 auto}
+.brand-name{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:1.9rem;line-height:1;color:var(--green)}
+.brand-name small{font-size:.45em;color:var(--gold);letter-spacing:.02em}
+.brand-name.light{color:#faf7f2}
+.footer-logo-link{display:inline-flex;align-items:center;gap:.6rem}
+.car-icon{background:#0e3b2c;border:2px solid #faf7f2;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:19px;line-height:1}
+.map-pop img{width:220px;height:120px;object-fit:cover;border-radius:8px;display:block;margin-bottom:.5rem}
+.map-pop strong{font-size:1rem}
