@@ -17,8 +17,110 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as { entry: CollectionEntry<'guides'> };
 const { Content } = await entry.render();
 const updated = getLastEditedDate('guides', entry.slug, entry.data.date);
+
+// Internal linking: each guide points to related guides + the visa hub.
+const relatedMap: Record<string, { slug: string; label: string }[]> = {
+  'rwanda-visa-requirements': [
+    { slug: 'rwanda-visa-us-citizens', label: 'Rwanda visa for US citizens' },
+    { slug: 'east-africa-tourist-visa', label: 'East Africa Tourist Visa: is $100 worth it?' },
+    { slug: 'kigali-airport-arrival-guide', label: 'Kigali airport arrival guide' },
+  ],
+  'rwanda-visa-us-citizens': [
+    { slug: 'rwanda-visa-requirements', label: 'Rwanda visa requirements by nationality' },
+    { slug: 'east-africa-tourist-visa', label: 'East Africa Tourist Visa explained' },
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost and booking' },
+  ],
+  'east-africa-tourist-visa': [
+    { slug: 'rwanda-visa-requirements', label: 'Rwanda visa requirements 2026' },
+    { slug: 'rwanda-trip-cost-7-days', label: 'How much a 7-day Rwanda trip costs' },
+    { slug: 'best-time-visit-rwanda', label: 'Best time to visit Rwanda' },
+  ],
+  'rwanda-visa-extension': [
+    { slug: 'rwanda-work-permit-digital-nomad', label: 'Rwanda work permits and nomad options' },
+    { slug: 'cost-of-living-kigali', label: 'Cost of living in Kigali' },
+    { slug: 'rwanda-visa-requirements', label: 'Rwanda visa requirements' },
+  ],
+  'gorilla-permit-booking': [
+    { slug: 'gorilla-trekking-rwanda', label: 'Gorilla trekking: Rwanda vs Uganda' },
+    { slug: 'gorilla-trekking', label: 'Gorilla trek day, hour by hour' },
+    { slug: 'nyungwe-chimpanzee-trekking', label: 'Nyungwe chimpanzee trekking and the permit discount' },
+  ],
+  'gorilla-trekking-rwanda': [
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost and how to book' },
+    { slug: 'gorilla-trekking', label: 'What gorilla trek day is actually like' },
+    { slug: 'best-time-visit-rwanda', label: 'Best time to visit Rwanda' },
+  ],
+  'gorilla-trekking': [
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost and booking' },
+    { slug: 'gorilla-trekking-rwanda', label: 'Rwanda vs Uganda gorilla trekking' },
+    { slug: 'lake-kivu-guide', label: 'Lake Kivu after your trek' },
+  ],
+  'akagera-safari': [
+    { slug: 'rwanda-trip-cost-7-days', label: '7-day Rwanda trip cost breakdown' },
+    { slug: 'best-time-visit-rwanda', label: 'Best time to visit Rwanda' },
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit discounts with Akagera nights' },
+  ],
+  'nyungwe-chimpanzee-trekking': [
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost and discounts' },
+    { slug: 'lake-kivu-guide', label: 'Lake Kivu guide' },
+    { slug: 'rwanda-trip-cost-7-days', label: '7-day Rwanda trip costs' },
+  ],
+  'lake-kivu-guide': [
+    { slug: 'gorilla-trekking', label: 'Gorilla trek day in Volcanoes' },
+    { slug: 'nyungwe-chimpanzee-trekking', label: 'Nyungwe chimpanzee trekking' },
+    { slug: 'kigali-48-hours', label: '48 hours in Kigali' },
+  ],
+  'kigali-48-hours': [
+    { slug: 'kigali-airport-arrival-guide', label: 'Kigali airport arrival guide' },
+    { slug: 'cost-of-living-kigali', label: 'Cost of living in Kigali' },
+    { slug: 'rwanda-trip-cost-7-days', label: '7-day Rwanda trip costs' },
+  ],
+  'kigali-airport-arrival-guide': [
+    { slug: 'rwanda-visa-requirements', label: 'Rwanda visa requirements' },
+    { slug: 'kigali-48-hours', label: 'Things to do in Kigali in 48 hours' },
+    { slug: 'cost-of-living-kigali', label: 'Cost of living in Kigali' },
+  ],
+  'cost-of-living-kigali': [
+    { slug: 'living-in-rwanda-expat', label: 'Living in Rwanda: expat guide' },
+    { slug: 'rwanda-work-permit-digital-nomad', label: 'Rwanda work permits and nomad options' },
+    { slug: 'kigali-48-hours', label: '48 hours in Kigali' },
+  ],
+  'living-in-rwanda-expat': [
+    { slug: 'cost-of-living-kigali', label: 'Cost of living in Kigali 2026' },
+    { slug: 'rwanda-work-permit-digital-nomad', label: 'Work permits and relocation routes' },
+    { slug: 'rwanda-visa-extension', label: 'Extending your Rwanda visa' },
+  ],
+  'rwanda-work-permit-digital-nomad': [
+    { slug: 'cost-of-living-kigali', label: 'Cost of living in Kigali' },
+    { slug: 'living-in-rwanda-expat', label: 'Expat guide to living in Kigali' },
+    { slug: 'rwanda-visa-extension', label: 'Rwanda visa extension rules' },
+  ],
+  'best-time-visit-rwanda': [
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost and discount window' },
+    { slug: 'akagera-safari', label: 'Akagera safari guide and fees' },
+    { slug: 'rwanda-trip-cost-7-days', label: '7-day Rwanda trip costs' },
+  ],
+  'rwanda-trip-cost-7-days': [
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost breakdown' },
+    { slug: 'akagera-safari', label: 'Akagera safari fees' },
+    { slug: 'best-time-visit-rwanda', label: 'Best time to visit Rwanda' },
+  ],
+};
+const related = relatedMap[entry.slug] ?? [];
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.intro,
+  datePublished: entry.data.date?.toISOString?.() ?? undefined,
+  author: { '@type': 'Organization', name: 'RwandaVisa.com' },
+  publisher: { '@type': 'Organization', name: 'RwandaVisa.com' },
+  mainEntityOfPage: `https://rwandavisa.com/guides/${entry.slug}/`,
+};
+
 ---
-<Layout title={`${entry.data.title} | RwandaVisa.com`}>
+<Layout title={`${entry.data.title} | RwandaVisa.com`} description={entry.data.intro}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <Header />
   <article class="s support-hero">
     <div class="s-narrow">
@@ -29,6 +131,15 @@ const updated = getLastEditedDate('guides', entry.slug, entry.data.date);
       <div class="s-body guide-body" style="max-width: 100%; margin-top: 1.5rem;">
         <Content />
       </div>
+      {related.length > 0 && (
+        <nav class="related-guides" aria-label="Related guides">
+          <h3>Keep planning</h3>
+          <ul>
+            {related.map((r) => <li><a href={`/guides/${r.slug}/`}>{r.label}</a></li>)}
+            <li><a href="/visa/">Rwanda visa guide 2026 — fees and visa on arrival</a></li>
+          </ul>
+        </nav>
+      )}
       <PayPalHelp />
     </div>
   </article>
@@ -59,6 +170,9 @@ const updated = getLastEditedDate('guides', entry.slug, entry.data.date);
     line-height: 1.8;
     margin-bottom: 1rem;
   }
+  .related-guides { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border, #ddd); }
+  .related-guides h3 { margin-bottom: 0.75rem; }
+  .related-guides ul { padding-left: 1.2rem; line-height: 1.9; }
   .guide-body :global(.info-box) {
     margin-top: 2rem;
   }

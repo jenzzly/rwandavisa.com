@@ -1,5 +1,5 @@
 ---
-title: "Working or Living in Rwanda: Permits, Nomads and Relocation"
+title: "Rwanda Work Permit and Digital Nomad Visa: Real Options in 2026"
 label: "GUIDE"
 intro: "Rwanda has no digital nomad visa. The real routes to stay and work legally — H work permits, the K assured-income permit, investor classes, costs and documents."
 date: 2026-12-15

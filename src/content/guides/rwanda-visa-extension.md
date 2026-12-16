@@ -1,5 +1,5 @@
 ---
-title: "Extending Your Stay in Rwanda: Visa Extension and Overstay Rules"
+title: "Rwanda Visa Extension: How to Extend Your Stay and Overstay Rules"
 label: "GUIDE"
 intro: "Falling for Rwanda and want to stay past 30 days? How extensions work, when to apply, and why overstaying is a bad plan."
 date: 2026-12-15

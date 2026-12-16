@@ -1,5 +1,5 @@
 ---
-title: "Landing in Kigali: Visa, SIM Card, Money and Airport Transfer"
+title: "Kigali Airport Arrival Guide: Visa on Arrival, SIM, Money and Transfers"
 label: "GUIDE"
 intro: "Your first two hours in Rwanda sorted: visa on arrival, MTN SIM registration, cash and cards, and what an airport transfer should cost."
 date: 2026-12-15

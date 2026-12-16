@@ -1,6 +1,6 @@
 ---
 label: "Planning guide"
-title: "The best time to visit Rwanda"
+title: "Best Time to Visit Rwanda 2026: Seasons, Rain and Gorilla Discounts"
 intro: "Rwanda's equatorial highland climate is mild year-round, which means there isn't a bad time to visit — but the right season for you depends on what you're prioritizing."
 date: 2026-07-21
 ---

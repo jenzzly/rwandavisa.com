@@ -1,6 +1,6 @@
 ---
 label: "Wildlife guide"
-title: "Rwanda vs Uganda Gorilla Trekking: Cost, Time and Which to Choose"
+title: "Gorilla Trekking in Rwanda vs Uganda: Permit Cost and Which to Choose"
 intro: "Tracking a wild mountain gorilla family through the forests of Volcanoes National Park is, for most travelers, the single reason to visit Rwanda. Here is how to plan it well."
 date: 2026-07-21
 ---

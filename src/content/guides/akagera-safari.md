@@ -1,6 +1,6 @@
 ---
 label: "Safari guide"
-title: "Akagera safari planning"
+title: "Akagera Safari Guide 2026: Park Fees, Costs and How to Plan"
 intro: "Rwanda's only Big Five safari destination sits in the far east of the country, and its wildlife recovery over the past decade is one of Africa's great conservation comeback stories."
 date: 2026-07-21
 ---
