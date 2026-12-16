@@ -12,7 +12,7 @@ const p = page!.data;
 const tours = (await getCollection('tours')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout title={p.title}>
+<Layout title={p.title} description="Rwanda tours with honest indicative pricing: gorilla trekking permits at cost, Akagera safari, Lake Kivu and Kigali tours arranged with licensed local operators.">
   <Header />
 
   <section id="tours-hero" style="padding-top: 150px; background: var(--bg2);">

@@ -1,6 +1,6 @@
 ---
 label: "Living in Rwanda"
-title: "An expat guide to Kigali"
+title: "Living in Rwanda: Expat Guide to Kigali Neighbourhoods and Daily Life"
 intro: "Kigali has become one of East Africa's most popular relocation destinations for remote workers, NGO staff, and entrepreneurs. Here's a practical starting point for settling in."
 date: 2026-07-21
 ---

@@ -1,6 +1,6 @@
 ---
 label: City guide
-title: 48 hours in Kigali — what to see, eat, and skip
+title: "Things to Do in Kigali: A 48-Hour Itinerary, What to Eat and Skip"
 intro: Most Rwanda trips start and end in Kigali. Two days is enough for the memorial, the markets, the food scene, and the hills — if you sequence it right.
 date: 2026-12-15
 ---

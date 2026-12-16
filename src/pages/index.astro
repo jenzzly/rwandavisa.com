@@ -34,7 +34,7 @@ const mapStops = routeStops.map((d) => ({
 }));
 ---
 
-<Layout title="Rwanda Visa, Gorilla Permits & Trip Planning — RwandaVisa.com">
+<Layout title="Rwanda Visa, Gorilla Permits & Trip Planning — RwandaVisa.com" description="Independent Rwanda travel guide: $0-$50 visa on arrival explained, $1,500 gorilla permits and discounts, safari costs, itineraries and paid trip-planning help. Not a government website.">
   <Header />
 
   <section class="hero">
@@ -159,6 +159,15 @@ const mapStops = routeStops.map((d) => ({
 
   <section class="wrap narrow">
     <h2 class="h2">Straight answers</h2>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'Is this an official government website?', acceptedAnswer: { '@type': 'Answer', text: "No. RwandaVisa.com is independent. Official visa channels are irembo.gov.rw, migration.gov.rw, Rwandan missions, and visa on arrival. Rwanda's immigration directorate states no single agent is authorised to apply for a visa on your behalf — we sell advice and planning, never visas." } },
+        { '@type': 'Question', name: 'Can you book my gorilla permit?', acceptedAnswer: { '@type': 'Answer', text: 'Permits are issued by the Rwanda Development Board. We help you choose dates, use the discounts, and avoid scams; you (or a licensed operator) pay the RDB directly.' } },
+        { '@type': 'Question', name: 'How does paid help work?', acceptedAnswer: { '@type': 'Answer', text: 'Pay by PayPal, then WhatsApp us with your payment name, dates and passport country. Quick questions are answered in chat; checklist reviews and itineraries come back as a written plan.' } },
+        { '@type': 'Question', name: 'When is the best time to visit Rwanda?', acceptedAnswer: { '@type': 'Answer', text: 'June–September (long dry season) and mid-December–February. November–May is when the gorilla permit multi-park discount applies — often the best value window.' } },
+      ],
+    })} />
     <details><summary>Is this an official government website?</summary><p>No. RwandaVisa.com is independent. Official visa channels are irembo.gov.rw, migration.gov.rw, Rwandan missions, and visa on arrival. Rwanda's immigration directorate states no single agent is authorised to apply for a visa on your behalf — we sell advice and planning, never visas.</p></details>
     <details><summary>Can you book my gorilla permit?</summary><p>Permits are issued by the Rwanda Development Board. We help you choose dates, use the discounts, and avoid scams; you (or a licensed operator) pay the RDB directly.</p></details>
     <details><summary>How does paid help work?</summary><p>Pay by PayPal, then WhatsApp us with your payment name, dates and passport country. Quick questions are answered in chat; checklist reviews and itineraries come back as a written plan.</p></details>

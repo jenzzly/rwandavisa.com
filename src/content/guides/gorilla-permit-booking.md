@@ -1,6 +1,6 @@
 ---
 label: Wildlife guide
-title: How to book a Rwanda gorilla permit — and not get scammed
+title: "Rwanda Gorilla Permit Cost 2026: How to Book the $1,500 Permit Safely"
 intro: The permit is $1,500, limited every day, and the single most valuable document on your trip. Here is how booking actually works, and the traps around it.
 date: 2026-12-15
 ---
