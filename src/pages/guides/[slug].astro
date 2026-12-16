@@ -100,6 +100,11 @@ const relatedMap: Record<string, { slug: string; label: string }[]> = {
     { slug: 'akagera-safari', label: 'Akagera safari guide and fees' },
     { slug: 'rwanda-trip-cost-7-days', label: '7-day Rwanda trip costs' },
   ],
+  'rwanda-formula-1-african-grand-prix': [
+    { slug: 'rwanda-visa-requirements', label: 'Rwanda visa requirements by nationality' },
+    { slug: 'kigali-48-hours', label: '48 hours in Kigali' },
+    { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost and booking' },
+  ],
   'rwanda-trip-cost-7-days': [
     { slug: 'gorilla-permit-booking', label: 'Gorilla permit cost breakdown' },
     { slug: 'akagera-safari', label: 'Akagera safari fees' },
@@ -175,6 +180,10 @@ const heroPhotos: Record<string,[string,string]> = {
   "rwanda-work-permit-digital-nomad": [
     "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
     "People on a hillside path above Kigali, Rwanda"
+  ],
+  "rwanda-formula-1-african-grand-prix": [
+    "https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Green hills of Kigali, Rwanda — gateway to the Bugesera Grand Prix circuit"
   ]
 };
 const hero = heroPhotos[entry.slug] ?? heroPhotos['rwanda-visa-requirements'];
