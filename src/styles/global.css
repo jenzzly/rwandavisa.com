@@ -729,3 +729,70 @@ footer{
   .support-options{grid-template-columns:1fr;gap:.55rem}
   .private-contact-options{grid-template-columns:1fr}
 }
+
+/* ═══════════════════════════════════════════════
+   EDITORIAL IDENTITY (Dec 2026) — RwandaVisa's own
+   Deep green + gold on warm paper white.
+   ═══════════════════════════════════════════════ */
+:root{
+  --bg:#fbf9f4; --bg2:#f4efe4; --bg3:#ece3d2;
+  --ink:#14231c; --ink2:#3c4a42; --ink3:#6b776e;
+  --green:#0e3b2c; --green2:#176b4a;
+  --gold:#a87b24; --gold2:#8f671c;
+  --border:rgba(20,35,28,.14); --border2:rgba(20,35,28,.26);
+  --serif:'Fraunces',Georgia,serif;
+}
+body{background:var(--bg);font-weight:400}
+.cursor,.cursor-ring{display:none}
+
+/* Masthead */
+.masthead{background:#fff;text-align:center;padding:1.1rem 1.5rem 1.4rem;border-bottom:3px double var(--ink)}
+.masthead-top{max-width:1180px;margin:0 auto 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.masthead-note{font-weight:600;color:var(--green2)}
+.masthead-contact{font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:100px;padding:.35rem .9rem}
+.masthead-contact:hover{background:var(--gold);color:#fff}
+.wordmark{display:inline-flex;align-items:center;gap:.8rem}
+.wordmark img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.wordmark-name{font-family:var(--serif);font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.02em;color:var(--green);line-height:1}
+.wordmark-name em{font-style:italic;font-weight:600;color:var(--gold)}
+.wordmark-tld{font-size:.38em;font-weight:600;color:var(--ink3);letter-spacing:.02em}
+.wordmark-name.light{color:#fff;font-size:1.9rem}
+.masthead-tag{margin-top:.55rem;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* Category nav (sticky) */
+nav#navbar{position:sticky;top:0;left:auto;right:auto;z-index:100;background:#fff;border-bottom:1px solid var(--border);padding:.55rem 1.5rem;justify-content:center;box-shadow:none}
+nav#navbar.compact{padding:.55rem 1.5rem;box-shadow:0 6px 18px rgba(20,35,28,.08)}
+.nav-links{gap:2rem;flex-wrap:wrap;justify-content:center}
+.nav-links a{font-size:.74rem;letter-spacing:.13em;color:var(--ink)}
+.nav-links a:hover{color:var(--gold)}
+.mobile-nav{z-index:99;background:var(--bg)}
+.mobile-nav a{font-family:var(--serif);font-size:1.7rem;color:var(--green)}
+
+/* Inner pages: masthead is in flow now, drop old fixed-nav offset */
+section[style*="padding-top: 150px"],div[style*="padding-top: 150px"]{padding-top:3.2rem!important}
+div[style*="padding-top: 120px"]{padding-top:3.2rem!important}
+.support-hero{padding-top:3.5rem!important}
+
+/* Editorial typography & components site-wide */
+.s-heading,.svc-title,.dest-name,.article-feature h3,.article-mini h4{font-family:var(--serif)}
+.s-label,.card-k,.art-cat{color:var(--gold)!important;font-weight:800}
+.svc-cell,.info-box{background:#fff;border-radius:6px}
+.svc-cell:hover{border-color:var(--green)}
+.info-box{border:1px solid var(--border);border-left:4px solid var(--gold)}
+.support-button{background:var(--green);border-radius:6px;letter-spacing:.1em}
+.support-button:hover{background:var(--green2)}
+.btn-gold{background:var(--gold);color:#fff;border-radius:6px}
+footer{background:var(--green)}
+.footer-brand .footer-logo span{color:inherit}
+.footer-col h4{opacity:.85;color:#e8cf9a}
+.section-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:1.6rem}
+.section-head h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:600;color:var(--green);white-space:nowrap}
+.section-head::after{content:'';flex:1;border-top:2px solid var(--ink)}
+.section-head a{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.chip{display:inline-block;background:var(--green);color:#fff;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.32rem .7rem;border-radius:3px}
+@media(max-width:768px){
+  .masthead-top{flex-direction:column;gap:.4rem}
+  .masthead-note{display:none}
+  nav#navbar{justify-content:flex-end}
+  .section-head h2{white-space:normal}
+}

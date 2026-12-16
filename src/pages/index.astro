@@ -21,6 +21,14 @@ const guides = moneyGuides
   .map((slug) => allGuides.find((g) => g.slug === slug))
   .filter(Boolean);
 
+const guideImages: Record<string,string> = {
+  'gorilla-permit-booking':'/images/rwanda_gorilla_nature_1763982585054.png',
+  'rwanda-trip-cost-7-days':'/images/rwanda_landscape_hero_1763982560164.png',
+  'rwanda-visa-requirements':'/images/visa_application_desk_1763983510721.png',
+  'east-africa-tourist-visa':'/images/rwanda_mountains_vista_1763983542124.png',
+  'kigali-airport-arrival-guide':'/images/kigali_city_view_1763982611089.png',
+  'rwanda-work-permit-digital-nomad':'/images/kigali_modern_life_1763983567881.png',
+};
 const pay = (amount: number, item: string) =>
   `https://www.paypal.com/donate/?business=4GVQD57J4EWE8&no_recurring=0&amount=${amount}&item_name=${encodeURIComponent(item)}&currency_code=USD`;
 const wa = (text: string) => `https://wa.me/250782388933?text=${encodeURIComponent(text)}`;
@@ -37,49 +45,44 @@ const mapStops = routeStops.map((d) => ({
 <Layout title="Rwanda Visa, Gorilla Permits & Trip Planning — RwandaVisa.com" description="Independent Rwanda travel guide: $0-$50 visa on arrival explained, $1,500 gorilla permits and discounts, safari costs, itineraries and paid trip-planning help. Not a government website.">
   <Header />
 
-  <section class="hero">
-    <img class="hero-img" src="/images/rwanda_gorilla_nature_1763982585054.png" alt="Mountain gorilla in Volcanoes National Park, Rwanda" />
-    <div class="hero-shade"></div>
-    <div class="hero-inner">
-      <p class="eyebrow">Independent Rwanda travel help — not a government site</p>
-      <h1>Rwanda, without the expensive mistakes.</h1>
-      <p class="hero-sub">
-        Visa rules in plain English, gorilla permit discounts most visitors miss,
-        and honest trip costs — from people on the ground in Kigali.
-      </p>
-      <div class="hero-ctas">
-        <a class="btn btn-gold" href="/visa">Check my visa rules</a>
-        <a class="btn btn-ghost" href={wa('Hi, I am planning a Rwanda trip and need help.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
-      </div>
-      <ul class="hero-facts">
-        <li><strong>$0–50</strong> visa on arrival, every nationality</li>
-        <li><strong>$1,500 → ~$1,050</strong> gorilla permit with the multi-park discount</li>
-        <li><strong>7 days</strong> is enough for gorillas, chimps &amp; safari</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2 class="h2">The three questions everyone asks</h2>
-    <div class="cards3">
-      <a class="card" href="/guides/rwanda-visa-requirements">
-        <span class="card-k">Visa</span>
-        <h3>Do I need a visa for Rwanda?</h3>
-        <p>Every nationality gets a visa on arrival. AU, Commonwealth &amp; Francophonie citizens: free 30 days. Everyone else: max $50. No agent needed — ever.</p>
-        <span class="card-link">Read the exact rules →</span>
-      </a>
-      <a class="card" href="/guides/gorilla-permit-booking">
-        <span class="card-k">Gorilla permit</span>
-        <h3>How do I pay less than $1,500?</h3>
-        <p>Nov–May, two nights in Akagera or Nyungwe can cut the permit to ~$1,050. Regional visitors pay $200–500 in 2026. Book the permit before anything else.</p>
-        <span class="card-link">Permit discounts &amp; anti-scam guide →</span>
-      </a>
-      <a class="card" href="/guides/rwanda-trip-cost-7-days">
-        <span class="card-k">Budget</span>
-        <h3>What does a Rwanda trip really cost?</h3>
-        <p>Budget, mid-range and luxury breakdowns for 7 days — permits, lodges, driver, food — so you can plan with real numbers, not brochure prices.</p>
-        <span class="card-link">See the cost breakdown →</span>
-      </a>
+  <section class="front wrap">
+    <div class="front-grid">
+      <article class="lead">
+        <a class="lead-img" href="/visa">
+          <img src="/images/rwanda_gorilla_nature_1763982585054.png" alt="Mountain gorilla in Volcanoes National Park, Rwanda" />
+          <span class="chip lead-chip">Visa</span>
+        </a>
+        <p class="eyebrow">Independent Rwanda travel help — not a government site</p>
+        <h1>Rwanda, without the expensive mistakes.</h1>
+        <p class="lead-sub">Visa rules in plain English, gorilla permit discounts most visitors miss, and honest trip costs — from people on the ground in Kigali.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="/visa">Check my visa rules</a>
+          <a class="btn btn-outline" href={wa('Hi, I am planning a Rwanda trip and need help.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+        <ul class="front-facts">
+          <li><strong>$0–50</strong> visa on arrival, every nationality</li>
+          <li><strong>$1,500 → ~$1,050</strong> gorilla permit with the multi-park discount</li>
+          <li><strong>7 days</strong> is enough for gorillas, chimps &amp; safari</li>
+        </ul>
+      </article>
+      <aside class="front-side">
+        <h2 class="side-head">Start here</h2>
+        <a class="side-story" href="/guides/rwanda-visa-requirements">
+          <span class="chip">Visa</span>
+          <h3>Do I need a visa for Rwanda?</h3>
+          <p>Every nationality gets a visa on arrival. AU, Commonwealth &amp; Francophonie citizens: free 30 days. Everyone else: max $50. No agent needed — ever.</p>
+        </a>
+        <a class="side-story" href="/guides/gorilla-permit-booking">
+          <span class="chip">Gorilla permit</span>
+          <h3>How do I pay less than $1,500?</h3>
+          <p>Nov–May, two nights in Akagera or Nyungwe can cut the permit to ~$1,050. Regional visitors pay $200–500 in 2026.</p>
+        </a>
+        <a class="side-story" href="/guides/rwanda-trip-cost-7-days">
+          <span class="chip">Budget</span>
+          <h3>What does a Rwanda trip really cost?</h3>
+          <p>Budget, mid-range and luxury breakdowns for 7 days — permits, lodges, driver, food — with real numbers.</p>
+        </a>
+      </aside>
     </div>
   </section>
 
@@ -112,7 +115,7 @@ const mapStops = routeStops.map((d) => ({
   </section>
 
   <section class="wrap">
-    <h2 class="h2">The classic 7-day Rwanda circuit</h2>
+    <div class="section-head"><h2>The classic 7-day Rwanda circuit</h2></div>
     <p class="lede">{routeStops.map((d) => d.data.name).join(' → ')} → Kigali. Tap a marker to explore each stop.</p>
     <div id="rwandaMap" role="application" aria-label="Map of the 7-day Rwanda route"></div>
     <p class="map-credit">Map data © OpenStreetMap contributors · Built with Leaflet (open source)</p>
@@ -129,18 +132,38 @@ const mapStops = routeStops.map((d) => ({
   </section>
 
   <section class="wrap">
-    <h2 class="h2">Guides that save you money</h2>
-    <div class="cards3">
+    <div class="section-head"><h2>Highlights</h2><a href="/guides">All guides →</a></div>
+    <div class="hl-grid">
       {guides.map((g) => (
-        <a class="card" href={`/guides/${g!.slug}`}>
-          <span class="card-k">{g!.data.label}</span>
+        <a class="hl-card" href={`/guides/${g!.slug}`}>
+          <img src={guideImages[g!.slug]} alt={g!.data.title} loading="lazy" />
+          <span class="chip">{g!.data.label}</span>
           <h3>{g!.data.title}</h3>
           <p>{g!.data.intro}</p>
-          <span class="card-link">Read guide →</span>
         </a>
       ))}
     </div>
-    <p class="center"><a class="btn btn-dark" href="/guides">All Rwanda guides</a></p>
+  </section>
+
+  <section class="wrap sections3">
+    <div>
+      <div class="section-head"><h2>Plan your trip</h2></div>
+      <a class="list-story" href="/guides/best-time-visit-rwanda"><span class="chip">Timing</span><h3>Best time to visit Rwanda, month by month</h3></a>
+      <a class="list-story" href="/guides/kigali-airport-arrival-guide"><span class="chip">Arrival</span><h3>Kigali airport: SIM, money &amp; transfers</h3></a>
+      <a class="list-story" href="/itinerary"><span class="chip">Itinerary</span><h3>Build your 7-day Rwanda circuit</h3></a>
+    </div>
+    <div>
+      <div class="section-head"><h2>Money-saving guides</h2></div>
+      <a class="list-story" href="/guides/akagera-safari"><span class="chip">Safari</span><h3>Akagera safari fees &amp; the permit-discount hack</h3></a>
+      <a class="list-story" href="/guides/nyungwe-chimpanzee-trekking"><span class="chip">Nyungwe</span><h3>Chimpanzee trekking without overpaying</h3></a>
+      <a class="list-story" href="/guides/east-africa-tourist-visa"><span class="chip">Visa</span><h3>East Africa Tourist Visa: is $100 worth it?</h3></a>
+    </div>
+    <div>
+      <div class="section-head"><h2>Living in Rwanda</h2></div>
+      <a class="list-story" href="/guides/cost-of-living-kigali"><span class="chip">Kigali life</span><h3>Cost of living in Kigali, honestly</h3></a>
+      <a class="list-story" href="/guides/rwanda-work-permit-digital-nomad"><span class="chip">Relocate</span><h3>Work permits &amp; the digital-nomad reality</h3></a>
+      <a class="list-story" href="/guides/kigali-48-hours"><span class="chip">Kigali life</span><h3>48 hours in Kigali</h3></a>
+    </div>
   </section>
 
   <section class="band band-green">
@@ -158,7 +181,7 @@ const mapStops = routeStops.map((d) => ({
   </section>
 
   <section class="wrap narrow">
-    <h2 class="h2">Straight answers</h2>
+    <div class="section-head"><h2>Straight answers</h2></div>
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: [
@@ -255,5 +278,36 @@ const mapStops = routeStops.map((d) => ({
     summary{font-weight:700;cursor:pointer}
     details p{color:var(--ink2);line-height:1.75;margin-top:.7rem}
     @media(max-width:900px){.cards3,.dest-grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}#rwandaMap{height:420px}.hero{min-height:88vh}}
+
+    .front{padding-top:2.2rem;padding-bottom:1rem}
+    .front-grid{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem}
+    .lead-img{position:relative;display:block;border-radius:6px;overflow:hidden}
+    .lead-img img{width:100%;height:440px;object-fit:cover}
+    .lead-chip{position:absolute;left:1rem;bottom:1rem}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:800;color:var(--gold);margin:1.4rem 0 .7rem}
+    .lead h1{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);font-weight:600;line-height:1.05;color:var(--green)}
+    .lead-sub{font-size:1.12rem;line-height:1.7;color:var(--ink2);margin:1rem 0 1.6rem;max-width:58ch}
+    .btn-outline{border:1.5px solid var(--green);color:var(--green)}
+    .btn{border-radius:6px}
+    .front-facts{display:flex;gap:2rem;flex-wrap:wrap;list-style:none;margin-top:2rem;padding-top:1.3rem;border-top:2px solid var(--ink);font-size:.9rem;color:var(--ink2)}
+    .front-facts strong{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--gold)}
+    .side-head{font-family:var(--serif);font-size:1.5rem;color:var(--green);border-bottom:2px solid var(--ink);padding-bottom:.6rem;margin-bottom:.4rem}
+    .side-story{display:block;padding:1.1rem 0;border-bottom:1px solid var(--border)}
+    .side-story h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.25;margin:.55rem 0 .4rem;color:var(--ink)}
+    .side-story:hover h3{color:var(--gold)}
+    .side-story p{color:var(--ink2);line-height:1.65;font-size:.93rem}
+    .hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem 1.4rem}
+    .hl-card{display:block;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .hl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+    .hl-card img{height:180px;width:100%;object-fit:cover}
+    .hl-card .chip{margin:1rem 1.2rem 0}
+    .hl-card h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.25;margin:.6rem 1.2rem .4rem}
+    .hl-card p{color:var(--ink2);line-height:1.65;font-size:.93rem;margin:0 1.2rem 1.3rem}
+    .sections3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;padding-top:1rem}
+    .list-story{display:block;padding:1rem 0;border-bottom:1px solid var(--border)}
+    .list-story h3{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.3;margin-top:.5rem}
+    .list-story:hover h3{color:var(--gold)}
+    .card,.price,.dest,details{border-radius:6px}
+    @media(max-width:900px){.front-grid,.hl-grid,.sections3{grid-template-columns:1fr}.lead-img img{height:300px}}
   </style>
 </Layout>
