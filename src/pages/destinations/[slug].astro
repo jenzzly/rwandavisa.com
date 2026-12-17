@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import PayPalHelp from '../../components/PayPalHelp.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as { entry: CollectionEntry<'destinations'> };
 const d = entry.data;
 ---
-<Layout title={`${d.name}, Rwanda — Travel Guide | RwandaVisa.com`}>
+<Layout title={`${d.name}, Rwanda — Travel Guide | RwandaVisa.com`} description={d.intro}>
   <Header />
 
   <div style="padding-top: 120px;" class="destination-page">
@@ -24,7 +25,7 @@ const d = entry.data;
       <span class="destination-label">{d.label}</span>
       <h1 class="destination-title">{d.name}</h1>
       <div class="destination-image">
-        <img src={d.heroImage} alt={d.name} />
+        <img src={d.heroImage} alt={`${d.name}, Rwanda`} loading="lazy" />
       </div>
       <div class="destination-content">
         <p>{d.intro}</p>
@@ -53,6 +54,20 @@ const d = entry.data;
         )}
       </div>
       <a class="support-button" href="/itinerary">Plan this stop →</a>
+
+      <nav class="destination-links" aria-label="Keep planning your Rwanda trip">
+        <h3>Keep planning</h3>
+        <ul>
+          <li><a href="/guides/rwanda-5-day-itinerary/">5-day Rwanda itinerary: Kigali, gorillas and Lake Kivu</a></li>
+          <li><a href="/guides/rwanda-trip-cost-7-days/">How much a Rwanda trip costs, day by day</a></li>
+          <li><a href="/guides/gorilla-permit-discount/">Gorilla permit discount: $1,050 instead of $1,500</a></li>
+          <li><a href="/tours/">Rwanda tours and gorilla trekking</a></li>
+          <li><a href="/visa/">Rwanda visa guide — fees and visa on arrival</a></li>
+        </ul>
+        <p>Questions about this stop? <a href="https://wa.me/250782388933?text=Hi%2C%20I%20have%20a%20question%20about%20visiting%20Rwanda" target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
+      </nav>
+
+      <PayPalHelp title={`Want ${d.name} fitted into your exact trip?`} />
     </div>
   </div>
 
@@ -139,6 +154,15 @@ const d = entry.data;
   .support-button {
     display: inline-block;
     margin-top: 2rem;
+  }
+  .destination-links {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border, #ddd);
+    line-height: 1.9;
+  }
+  .destination-links ul {
+    padding-left: 1.2rem;
   }
   @media (max-width: 768px) {
     .destination-page {
