@@ -1,7 +1,7 @@
 ---
-label: Itineraries
-title: 5-day Rwanda itinerary 2026 — Kigali, gorilla trekking and Lake Kivu
-intro: Five days is enough for the essential Rwanda loop if you sequence it right: Kigali, Volcanoes National Park gorillas, and a Lake Kivu finish — with the permit discount trick that can save $450.
+label: "Itineraries"
+title: "5-day Rwanda itinerary 2026 — Kigali, gorilla trekking and Lake Kivu"
+intro: "Five days is enough for the essential Rwanda loop if you sequence it right — Kigali, Volcanoes National Park gorillas, and a Lake Kivu finish, with the permit discount trick that can save $450."
 date: 2026-12-17
 ---
 ### The short answer
