@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SponsorBanner from '../components/SponsorBanner.astro';
 import OperatorGrid from '../components/OperatorGrid.astro';
+import PayPalHelp from '../components/PayPalHelp.astro';
 import { getCollection, getEntry } from 'astro:content';
 
 const page = await getEntry('pages', 'tours');
@@ -63,6 +64,8 @@ const tours = (await getCollection('tours')).sort((a, b) => a.data.order - b.dat
       </div>
     </div>
   </section>
+
+  <section class="s"><div class="s-narrow"><PayPalHelp title="Want a custom Rwanda itinerary built for you? ($79)" /></div></section>
 
   <!-- Featured Local Operators -->
   <OperatorGrid />
