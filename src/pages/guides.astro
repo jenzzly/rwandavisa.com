@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SponsorBanner from '../components/SponsorBanner.astro';
+import PayPalHelp from '../components/PayPalHelp.astro';
 import { getCollection } from 'astro:content';
 import { getLastEditedDate } from '../utils/lastModified';
 
@@ -76,7 +77,11 @@ const photos: Record<string,[string,string]> = {
   "rwanda-work-permit-digital-nomad": [
     "https://images.pexels.com/photos/36470718/pexels-photo-36470718.jpeg?auto=compress&cs=tinysrgb&w=1600",
     "People on a hillside path above Kigali, Rwanda"
-  ]
+  ],
+  "rwanda-evisa-irembo-how-to-apply": [
+    "https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "Kigali rooftops and hills, Rwanda"
+  ],
 };
 
 const guides = await Promise.all(
@@ -153,9 +158,7 @@ const guides = await Promise.all(
     </div>
   </section>
 
+  <section class="s"><div class="s-narrow"><PayPalHelp title="Not sure which guide fits your trip? Get a checked answer ($15)" /></div></section>
+
   <Footer />
-</Layout>,
-  "rwanda-formula-1-african-grand-prix": [
-    "https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1600",
-    "Green hills of Kigali, Rwanda — gateway to the Bugesera Grand Prix circuit"
-  ]
+</Layout>
