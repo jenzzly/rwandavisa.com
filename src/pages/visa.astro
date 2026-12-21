@@ -7,95 +7,140 @@ import { getEntry } from 'astro:content';
 
 const page = await getEntry('pages', 'visa');
 const p = page!.data;
+const fees = [
+  { name: 'Single entry · 30 days', fee: '$50', note: 'Visa on arrival or Irembo online' },
+  { name: 'Multiple entry · 90 days', fee: '$70', note: 'Come and go within validity' },
+  { name: 'East Africa Tourist Visa · 90 days', fee: '$100', note: 'Rwanda + Kenya + Uganda, enter first via issuing country' },
+  { name: 'Transit · up to 72 hours', fee: '$30', note: 'Passing through Rwanda' },
+  { name: 'AU · Commonwealth · La Francophonie', fee: '$0', note: 'Fee waived, 30 days on arrival' },
+  { name: 'EAC citizens', fee: '$0', note: 'Free pass, up to 6 months' },
+];
+const cards = [
+  { chip: 'United States', fee: '$50 on arrival', title: 'Rwanda visa for US citizens', href: '/guides/rwanda-visa-us-citizens/', img: 'https://images.pexels.com/photos/31466706/pexels-photo-31466706.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+  { chip: 'United Kingdom', fee: 'Free · 30 days', title: 'Rwanda visa for UK citizens', href: '/guides/rwanda-visa-uk-citizens/', img: 'https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+  { chip: 'India', fee: 'Free · 30 days', title: 'Rwanda visa for Indian citizens', href: '/guides/rwanda-visa-indian-citizens/', img: 'https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+  { chip: 'Every nationality', fee: '$0–$50', title: 'Rwanda visa requirements, explained', href: '/guides/rwanda-visa-requirements/', img: 'https://images.pexels.com/photos/31464449/pexels-photo-31464449.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+];
+const more = [
+  { chip: '3 countries, 1 visa', title: 'East Africa Tourist Visa: is $100 worth it?', href: '/guides/east-africa-tourist-visa/' },
+  { chip: 'Apply online', title: 'Rwanda eVisa on Irembo, step by step', href: '/guides/rwanda-evisa-irembo-how-to-apply/' },
+  { chip: 'Stay longer', title: 'Extending your Rwanda visa', href: '/guides/rwanda-visa-extension/' },
+  { chip: 'Work & relocate', title: 'Work permits — and the digital-nomad reality', href: '/guides/rwanda-work-permit-digital-nomad/' },
+  { chip: 'Arrival', title: 'Kigali airport: SIM, money & transfers', href: '/guides/kigali-airport-arrival-guide/' },
+  { chip: 'Save $450', title: 'Gorilla permit discount: $1,050 not $1,500', href: '/guides/gorilla-permit-discount/' },
+];
+const faqs = [
+  ['Do I need to apply before I fly?', 'No. Every nationality can get a visa on arrival at Kigali airport and land borders. Apply online via Irembo first only if you prefer it sorted in advance (~4 days processing).'],
+  ['How much will I actually pay?', 'Maximum $50 single entry. Citizens of AU, Commonwealth and La Francophonie states pay $0 for 30 days; EAC citizens get a free pass up to 6 months.'],
+  ['Is this an official government website?', 'No — RwandaVisa.com is an independent guide. Official channels are irembo.gov.rw, migration.gov.rw, Rwandan missions and visa on arrival. No agent is authorised to apply for a visa on your behalf; we sell advice and planning only.'],
+  ['What do I need at the border?', 'A passport valid at least 6 months, your return/onward plan, and the fee (card or cash) if your nationality pays one. Carry your yellow fever certificate if arriving from an endemic country.'],
+];
 ---
 
 <Layout title={p.title} description="Rwanda visa 2026 explained: visa on arrival for every nationality, $0-$50 fees by passport, East Africa Tourist Visa, and how to apply via Irembo. Independent guide, not a government site.">
   <Header />
 
-  <!-- Hero -->
-  <section id="visa-hero" style="padding-top: 150px; background: var(--bg2);">
-    <div class="s">
-      <div class="s-narrow" style="margin: 0 auto; text-align: center;">
-        <span class="s-label">{p.label}</span>
-        <h1 class="s-heading">{p.heading}</h1>
-        <p class="s-body" style="max-width: 700px; margin: 1.5rem auto 0;">{p.subheading}</p>
-      </div>
+  <section class="visa-hero">
+    <img src="https://images.pexels.com/photos/36470605/pexels-photo-36470605.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Aerial view of Kigali's green hills, Rwanda" fetchpriority="high" />
+    <div class="visa-shade"></div>
+    <div class="visa-hero-inner">
+      <p class="eyebrow">Independent visa guide — not a government website</p>
+      <h1>Visa on arrival.<br />Every nationality.</h1>
+      <p class="visa-sub">{p.subheading}</p>
+      <ul class="visa-facts">
+        <li><strong>$0–50</strong> maximum fee</li>
+        <li><strong>30 days</strong> standard stay</li>
+        <li><strong>~4 days</strong> if you apply on Irembo first</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Ad Top -->
-
-  <!-- Visa Types -->
-  <section class="s">
-    <div class="dest-intro" style="padding: 0 0 3rem 0;">
-      <span class="s-label">Visa Categories</span>
-      <h2 class="s-heading">Choose your<br><em>travel purpose</em></h2>
-    </div>
-
-    <div class="svc-grid" style="margin-top: 0;">
-      {p.visaTypes?.map((v) => (
-        <div class="svc-cell">
-          <div class="svc-icon">{v.icon}</div>
-          <div class="svc-title">{v.title}</div>
-          <p class="svc-desc">{v.desc}</p>
-          <div style="margin-top: 1rem;">
-            <span style="color: var(--gold);">Fee:</span> {v.fee}<br>
-            <span style="color: var(--gold);">Processing:</span> {v.processing}
-          </div>
+  <section class="wrap">
+    <div class="section-head"><h2>What you pay</h2></div>
+    <div class="fee-table" role="table" aria-label="Rwanda visa fees">
+      {fees.map((f) => (
+        <div class="fee-row" role="row">
+          <span class="fee-name">{f.name}</span>
+          <span class="fee-note">{f.note}</span>
+          <span class="fee-amt">{f.fee}</span>
         </div>
+      ))}
+    </div>
+    <p class="fine">Government fees are paid by you directly — on arrival or via <a href="https://irembo.gov.rw" target="_blank" rel="noopener">irembo.gov.rw</a>. Official information: <a href="https://migration.gov.rw" target="_blank" rel="noopener">migration.gov.rw</a>. Anyone charging $70–150 to “process” your Rwanda visa is selling a form you do not need.</p>
+  </section>
+
+  <section class="wrap tight">
+    <div class="section-head"><h2>Visa by nationality</h2><a href="/guides/rwanda-visa-requirements/">All requirements →</a></div>
+    <div class="card-grid">
+      {cards.map((c) => (
+        <a class="v-card" href={c.href}>
+          <img src={c.img} alt={c.title} loading="lazy" width="1200" height="800" />
+          <span class="chip">{c.chip}</span>
+          <h3>{c.title}</h3>
+          <p class="v-fee">{c.fee}</p>
+        </a>
       ))}
     </div>
   </section>
 
-  <!-- Requirements by Nationality -->
-  <section style="background: var(--bg2);">
-    <div class="s">
-      <span class="s-label">Requirements by Country</span>
-      <h2 class="s-heading">Who needs<br><em>a visa?</em></h2>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
-        {p.requirementGroups?.map((g) => (
-          <div style="background: var(--bg3); padding: 2rem; border-radius: 8px;">
-            <h3 style="color: var(--gold); margin-bottom: 1rem;">{g.icon} {g.title}</h3>
-            <p>{g.intro}</p>
-            <ul style="margin-top: 1rem; list-style-position: inside;">
-              {g.items.map((item) => <li>{item}</li>)}
-            </ul>
-            <p style="margin-top: 1rem;"><strong>{g.footnote}</strong></p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Application Process -->
-  <section class="s">
-    <div class="dest-intro" style="padding: 0 0 3rem 0;">
-      <span class="s-label">How to Apply</span>
-      <h2 class="s-heading">Simple<br><em>3-step process</em></h2>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-      {p.steps?.map((step) => (
-        <div style="text-align: center;">
-          <div style="font-size: 3rem; margin-bottom: 1rem;">{step.icon}</div>
-          <h3 style="color: var(--gold); margin-bottom: 0.5rem;">{step.title}</h3>
-          <p style="color: var(--ink2);">{step.desc}</p>
-        </div>
+  <section class="wrap tight">
+    <div class="section-head"><h2>Apply, extend, relocate</h2></div>
+    <div class="link-grid">
+      {more.map((m) => (
+        <a class="list-story" href={m.href}><span class="chip">{m.chip}</span><h3>{m.title}</h3></a>
       ))}
     </div>
-
-    {p.notes && (
-      <div class="info-box" style="background: var(--bg2); padding: 2rem; margin-top: 3rem; border-left: 3px solid var(--gold);">
-        <h4 style="color: var(--gold); margin-bottom: 1rem;">📌 Important Notes</h4>
-        <ul style="list-style-position: inside; color: var(--ink2);">
-          {p.notes.map((note) => <li>{note}</li>)}
-        </ul>
-      </div>
-    )}
   </section>
 
-  <section class="s"><div class="s-narrow"><h2 class="s-heading">Visa by nationality</h2><ul><li><a href="/guides/rwanda-visa-indian-citizens/">Rwanda visa for Indian citizens — free 30 days</a></li><li><a href="/guides/rwanda-visa-uk-citizens/">Rwanda visa for UK citizens — free 30 days</a></li><li><a href="/guides/rwanda-visa-us-citizens/">Rwanda visa for US citizens — $50 on arrival</a></li><li><a href="/guides/rwanda-visa-requirements/">Rwanda visa requirements for every nationality</a></li><li><a href="/guides/gorilla-permit-discount/">Gorilla permit discount — $1,050 instead of $1,500</a></li></ul></div></section>
-  <section class="s"><div class="s-narrow"><PayPalHelp title="Not sure which visa applies to your passport?" /></div></section>
+  <section class="wrap tight narrow">
+    <PayPalHelp title="Not sure which visa applies to your passport?" />
+  </section>
+
+  <section class="wrap tight narrow">
+    <div class="section-head"><h2>Straight answers</h2></div>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    })} />
+    {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+
   <Footer />
+  <style>
+    .wrap{max-width:1180px;margin:0 auto;padding:4rem 1.5rem}
+    .wrap.tight{padding-top:1rem}
+    .wrap.narrow{max-width:820px}
+    .visa-hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;color:#faf7f2;overflow:hidden;background:#0e3b2c}
+    .visa-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .visa-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,14,.15),rgba(8,20,14,.8))}
+    .visa-hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:8rem 1.5rem 3.2rem;width:100%}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:800;color:#e8cf9a;margin-bottom:1rem}
+    .visa-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,6rem);line-height:.96;letter-spacing:-.02em;text-transform:uppercase;color:#faf7f2}
+    .visa-sub{font-family:var(--serif);font-weight:300;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.55;max-width:54ch;margin:1.3rem 0 0}
+    .visa-facts{display:flex;gap:2.4rem;flex-wrap:wrap;list-style:none;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(250,247,242,.35);font-size:.92rem}
+    .visa-facts strong{display:block;font-family:var(--display);font-size:2rem;font-weight:800;color:#e8cf9a;line-height:1}
+    .fee-table{border-top:2px solid var(--ink)}
+    .fee-row{display:grid;grid-template-columns:1.2fr 1.6fr auto;gap:1.5rem;align-items:baseline;padding:1.15rem .2rem;border-bottom:1px solid var(--border)}
+    .fee-name{font-family:var(--serif);font-size:1.25rem;font-weight:600}
+    .fee-note{color:var(--ink2);line-height:1.55}
+    .fee-amt{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--gold);white-space:nowrap}
+    .fine{color:var(--ink2);line-height:1.7;margin-top:1.2rem;max-width:75ch}
+    .fine a{color:var(--gold);font-weight:700}
+    .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem}
+    .v-card{display:block;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .v-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+    .v-card img{height:150px;width:100%;object-fit:cover}
+    .v-card .chip{margin:1rem 1.1rem 0}
+    .v-card h3{font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.3;margin:.55rem 1.1rem .3rem}
+    .v-fee{color:var(--gold);font-weight:800;margin:0 1.1rem 1.2rem}
+    .link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem}
+    .list-story{display:block;padding:1rem 0;border-bottom:1px solid var(--border)}
+    .list-story h3{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.3;margin-top:.5rem}
+    .list-story:hover h3{color:var(--gold)}
+    details{background:#fff;border:1px solid var(--border);border-radius:6px;padding:1.2rem 1.5rem;margin-bottom:.8rem}
+    summary{font-weight:700;cursor:pointer}
+    details p{color:var(--ink2);line-height:1.75;margin-top:.7rem}
+    @media(max-width:900px){.card-grid{grid-template-columns:1fr 1fr}.link-grid{grid-template-columns:1fr}.fee-row{grid-template-columns:1fr auto}.fee-note{grid-column:1/-1;order:3}.visa-hero{min-height:64vh}}
+    @media(max-width:560px){.card-grid{grid-template-columns:1fr}}
+  </style>
 </Layout>

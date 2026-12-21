@@ -218,15 +218,6 @@ const articleSchema = {
       <div class="s-body guide-body" style="max-width: 100%; margin-top: 1.5rem;">
         <Content />
       </div>
-      {related.length > 0 && (
-        <nav class="related-guides" aria-label="Related guides">
-          <h3>Keep planning</h3>
-          <ul>
-            {related.map((r) => <li><a href={`/guides/${r.slug}/`}>{r.label}</a></li>)}
-            <li><a href="/visa/">Rwanda visa guide 2026 — fees and visa on arrival</a></li>
-          </ul>
-        </nav>
-      )}
       <PayPalHelp />
     </div>
   </article>
