@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SponsorBanner from '../components/SponsorBanner.astro';
 import PayPalHelp from '../components/PayPalHelp.astro';
+import SubmitListing from '../components/SubmitListing.astro';
 import { getCollection } from 'astro:content';
 import { getLastEditedDate } from '../utils/lastModified';
 
@@ -98,71 +99,97 @@ const guides = await Promise.all(
 );
 ---
 
+
 <Layout title="Rwanda Travel Guides — Visas, Permits, Costs | RwandaVisa.com" description="Free Rwanda guides: visa requirements by nationality, gorilla permit costs, safari and trip budgets, Kigali cost of living, work permits and relocation.">
   <Header />
-  
-  <section id="guides-hero" style="padding-top: 150px; background: var(--bg2);">
-    <div class="s">
-      <div class="s-narrow" style="margin: 0 auto; text-align: center;">
-        <span class="s-label">Travel Guides</span>
-        <h1 class="s-heading">Expert<br><em>Rwanda Resources</em></h1>
-        <p class="s-body" style="max-width: 700px; margin: 1.5rem auto 0;">In-depth guides to help you plan your perfect Rwanda journey.</p>
-      </div>
+  <section class="mag-hero">
+    <p class="eyebrow">The RwandaVisa magazine</p>
+    <h1>Rwanda guides</h1>
+    <p class="mag-sub">Visas, gorilla permits, safari costs and honest budgets — {guides.length} guides, updated from Kigali.</p>
+    <div class="chips" id="guideChips">
+      <button class="chip-btn active" data-filter="all">All guides</button>
+      {[...new Set(guides.map(g => g.entry.data.label))].map(l => <button class="chip-btn" data-filter={l}>{l}</button>)}
+      <a class="chip-btn submit-chip" href="#submit-listing">Submit to be listed →</a>
     </div>
   </section>
-
 
   <SponsorBanner placement="guides" />
 
-  <!-- Guide Categories -->
-  <section class="s">
-    <div class="dest-list" style="padding: 0;">
+  <section class="wrap">
+    <div class="mag-grid" id="guideGrid">
       {guides.map(({ entry, updated, readingMinutes, photo }, i) => (
-        <div class={`dest-row ${i % 2 === 1 ? 'reverse' : ''}`}>
-          <div class="dest-text-side" style="background: var(--bg3);">
-            <div class="dest-num reveal">{String(i + 1).padStart(2, '0')}</div>
-            <div class="dest-tag-pill reveal d1">{entry.data.label}</div>
-            <h3 class="dest-name reveal d1">{entry.data.title}</h3>
-            <p class="dest-desc reveal d2">{entry.data.intro}</p>
-            <div style="margin: 1rem 0;">
-              {updated && <><span style="color: var(--gold);">📅 Updated:</span> {updated}<br /></>}
-              <span style="color: var(--gold);">⏱️ Reading time:</span> {readingMinutes} minute{readingMinutes === 1 ? '' : 's'}
-            </div>
-            <a href={`/guides/${entry.slug}/`} class="dest-link reveal d3">Read full guide →</a>
-          </div>
-          <div class="dest-img-side"><img src={photo[0]} alt={photo[1]} loading="lazy" /></div>
-        </div>
+        <a class={`mag-card ${i === 0 ? 'featured' : ''}`} href={`/guides/${entry.slug}/`} data-label={entry.data.label}>
+          <img src={photo[0]} alt={photo[1]} loading={i < 3 ? 'eager' : 'lazy'} />
+          <span class="chip">{entry.data.label}</span>
+          <h3>{entry.data.title}</h3>
+          <p>{entry.data.intro}</p>
+          <span class="mag-meta">{updated ? `Updated ${updated} · ` : ''}{readingMinutes} min read</span>
+        </a>
       ))}
     </div>
+    <nav class="pager" id="guidePager" aria-label="Guides pages"></nav>
   </section>
 
-  <!-- Quick Tips -->
-  <section style="background: var(--bg2);">
-    <div class="s">
-      <span class="s-label reveal">Quick Tips</span>
-      <h2 class="s-heading reveal d1">Before you go<br><em>know this</em></h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
-        <div class="reveal" style="background: var(--bg3); padding: 1.5rem; border-left: 3px solid var(--gold);">
-          <h4 style="color: var(--gold);">💰 Currency</h4>
-          <p style="color: var(--ink2);">Rwandan Franc (RWF). ATMs available in Kigali. Cards accepted at hotels and upscale restaurants.</p>
-        </div>
-        <div class="reveal d1" style="background: var(--bg3); padding: 1.5rem; border-left: 3px solid var(--gold);">
-          <h4 style="color: var(--gold);">🗣️ Language</h4>
-          <p style="color: var(--ink2);">Kinyarwanda, English, French. English widely spoken in tourist areas.</p>
-        </div>
-        <div class="reveal d2" style="background: var(--bg3); padding: 1.5rem; border-left: 3px solid var(--gold);">
-          <h4 style="color: var(--gold);">🔌 Electricity</h4>
-          <p style="color: var(--ink2);">220-240V, Type C/E/F plugs. Bring a universal adapter.</p>
-        </div>
-        <div class="reveal d3" style="background: var(--bg3); padding: 1.5rem; border-left: 3px solid var(--gold);">
-          <h4 style="color: var(--gold);">💉 Health</h4>
-          <p style="color: var(--ink2);">Yellow fever vaccine required. Malaria prophylaxis recommended.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <SubmitListing />
 
-  <section class="s"><div class="s-narrow"><PayPalHelp title="Not sure which guide fits your trip? Get a checked answer ($15)" /></div></section>
-
+  <section class="wrap tight"><div class="narrow"><PayPalHelp title="Not sure which guide fits your trip? Get a checked answer ($15)" /></div></section>
   <Footer />
+  <script is:inline>
+    (function () {
+      var PAGE = 9, page = 1, filter = 'all';
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#guideGrid .mag-card'));
+      var pager = document.getElementById('guidePager');
+      function visible() { return cards.filter(function (c) { return filter === 'all' || c.dataset.label === filter; }); }
+      function render() {
+        var vis = visible(), pages = Math.max(1, Math.ceil(vis.length / PAGE));
+        if (page > pages) page = pages;
+        cards.forEach(function (c) { c.style.display = 'none'; });
+        vis.slice((page - 1) * PAGE, page * PAGE).forEach(function (c, i) {
+          c.style.display = '';
+          c.classList.toggle('featured', page === 1 && filter === 'all' && i === 0);
+        });
+        var html = '';
+        for (var n = 1; n <= pages; n++) html += '<button class="page-btn' + (n === page ? ' active' : '') + '" data-page="' + n + '">' + n + '</button>';
+        pager.innerHTML = pages > 1 ? html : '';
+        pager.querySelectorAll('.page-btn').forEach(function (b) {
+          b.addEventListener('click', function () { page = +b.dataset.page; render(); document.getElementById('guideGrid').scrollIntoView({ behavior: 'smooth' }); });
+        });
+      }
+      document.querySelectorAll('#guideChips .chip-btn[data-filter]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('#guideChips .chip-btn').forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active'); filter = b.dataset.filter; page = 1; render();
+        });
+      });
+      render();
+    })();
+  </script>
+  <style>
+    .wrap{max-width:1180px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+    .wrap.tight{padding-top:0}.narrow{max-width:820px;margin:0 auto}
+    .mag-hero{max-width:1180px;margin:0 auto;padding:8.5rem 1.5rem 1.5rem}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:800;color:var(--gold)}
+    .mag-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,5.6rem);line-height:.96;text-transform:uppercase;color:var(--green)}
+    .mag-sub{font-family:var(--serif);font-weight:300;font-size:1.25rem;color:var(--ink2);margin:1rem 0 1.6rem}
+    .chips{display:flex;gap:.55rem;flex-wrap:wrap}
+    .chip-btn{border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:.5rem 1rem;font:700 .75rem var(--sans);letter-spacing:.06em;cursor:pointer;color:var(--ink)}
+    .chip-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+    .submit-chip{background:var(--gold);color:#fff;border-color:var(--gold);text-decoration:none}
+    .mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 1.3rem}
+    .mag-card{display:block;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .mag-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+    .mag-card img{height:185px;width:100%;object-fit:cover}
+    .mag-card.featured{grid-column:span 2}
+    .mag-card.featured img{height:330px}
+    .mag-card.featured h3{font-size:2rem}
+    .mag-card .chip{margin:1rem 1.2rem 0}
+    .mag-card h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.28;margin:.55rem 1.2rem .4rem}
+    .mag-card p{color:var(--ink2);line-height:1.62;font-size:.93rem;margin:0 1.2rem .7rem}
+    .mag-meta{display:block;color:var(--ink3);font-size:.8rem;margin:0 1.2rem 1.2rem}
+    .pager{display:flex;gap:.5rem;justify-content:center;margin-top:2.4rem}
+    .page-btn{width:2.7rem;height:2.7rem;border-radius:50%;border:1.5px solid var(--border);background:#fff;font:800 .95rem var(--sans);cursor:pointer}
+    .page-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+    @media(max-width:900px){.mag-grid{grid-template-columns:1fr 1fr}.mag-card.featured{grid-column:span 2}}
+    @media(max-width:560px){.mag-grid{grid-template-columns:1fr}.mag-card.featured{grid-column:span 1}.mag-card.featured img{height:220px}}
+  </style>
 </Layout>

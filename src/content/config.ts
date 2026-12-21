@@ -25,6 +25,12 @@ const operators = defineCollection({
     startDate: z.date(),
     endDate: z.date().optional(),
     order: z.number().default(100),
+    location: z.string().optional(),
+    services: z.array(z.string()).default([]),
+    contactEmail: z.string().optional(),
+    whatsapp: z.string().optional(),
+    image: z.string().optional(),
+    founding: z.boolean().default(false),
   }),
 });
 

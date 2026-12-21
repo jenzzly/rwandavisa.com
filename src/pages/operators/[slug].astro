@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PayPalHelp from '../../components/PayPalHelp.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const now = new Date();
+  const ops = (await getCollection('operators')).filter((o) =>
+    o.data.active && o.data.startDate <= now && (!o.data.endDate || o.data.endDate >= now));
+  return ops.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: CollectionEntry<'operators'> };
+const d = entry.data;
+const { Content } = await entry.render();
+const waNum = (d.whatsapp || '250782388933').replace(/[^0-9]/g, '');
+const hero = d.image || 'https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1600';
+---
+
+<Layout title={`${d.name} — Rwanda Tour Operator | RwandaVisa.com`} description={d.tagline}>
+  <Header />
+  <section class="op-hero">
+    <img src={hero} alt={d.name} fetchpriority="high" />
+    <div class="op-shade"></div>
+    <div class="op-hero-inner">
+      {d.founding && <span class="op-badge">Founding operator · free 90-day listing</span>}
+      {d.tier === 'featured' && <span class="op-badge gold">Featured</span>}
+      <h1>{d.name}</h1>
+      <p class="op-tag">{d.tagline}</p>
+      {d.location && <p class="op-loc">📍 {d.location}</p>}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="op-grid">
+      <div class="op-main">
+        <h2>About {d.name}</h2>
+        <div class="op-body"><Content /></div>
+        {d.services.length > 0 && (
+          <>
+            <h2>Services &amp; tours</h2>
+            <ul class="op-services">{d.services.map((s) => <li>{s}</li>)}</ul>
+          </>
+        )}
+      </div>
+      <aside class="op-side">
+        {d.logo && <img class="op-logo" src={d.logo} alt={`${d.name} logo`} />}
+        <h3>Enquire</h3>
+        <p>Message the operator directly — mention RwandaVisa.com.</p>
+        <a class="op-btn gold" href={`https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${d.name}, I found you on RwandaVisa.com and want to plan a trip.`)}`} target="_blank" rel="noopener">WhatsApp enquiry</a>
+        {d.contactEmail && <a class="op-btn outline" href={`mailto:${d.contactEmail}`}>Email operator</a>}
+        <a class="op-btn outline" href={d.website} target="_blank" rel="noopener sponsored">Visit website</a>
+        <p class="op-fine">Listing reviewed by RwandaVisa.com. Permits and government fees are paid to the official channel; agree price and inclusions with the operator in writing before paying.</p>
+      </aside>
+    </div>
+    <p class="back"><a href="/operators/">← All Rwanda operators</a></p>
+    <div class="narrow"><PayPalHelp title="Want this operator checked against your exact trip?" /></div>
+  </section>
+  <Footer />
+  <style>
+    .wrap{max-width:1180px;margin:0 auto;padding:3rem 1.5rem 4rem}
+    .narrow{max-width:820px;margin:2.5rem auto 0}
+    .op-hero{position:relative;min-height:58vh;display:flex;align-items:flex-end;color:#faf7f2;overflow:hidden;background:#0e3b2c}
+    .op-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .op-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,14,.12),rgba(8,20,14,.82))}
+    .op-hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:7.5rem 1.5rem 2.8rem;width:100%}
+    .op-badge{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:.35rem .9rem;font:800 .68rem var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 .4rem .8rem 0}
+    .op-badge.gold{background:var(--gold)}
+    .op-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05}
+    .op-tag{font-family:var(--serif);font-weight:300;font-size:1.3rem;margin-top:.7rem;max-width:56ch}
+    .op-loc{margin-top:.6rem;color:#e8cf9a;font-weight:700}
+    .op-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:3rem;align-items:start}
+    .op-main h2{font-family:var(--serif);font-size:1.9rem;font-weight:600;margin:0 0 1rem}
+    .op-main h2:not(:first-child){margin-top:2.4rem}
+    .op-body{color:var(--ink2);line-height:1.8}
+    .op-services{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .op-services li{background:#fff;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:6px;padding:.85rem 1rem;font-weight:600}
+    .op-side{background:#fff;border:1px solid var(--border);border-radius:6px;padding:1.6rem;position:sticky;top:1.2rem}
+    .op-logo{max-height:56px;max-width:100%;object-fit:contain;margin-bottom:1rem}
+    .op-side h3{font-family:var(--serif);font-size:1.5rem;margin-bottom:.5rem}
+    .op-side p{color:var(--ink2);line-height:1.65;margin-bottom:1.1rem}
+    .op-btn{display:flex;justify-content:center;min-height:3.1rem;align-items:center;padding:.8rem 1.2rem;border-radius:6px;font:700 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.7rem;text-decoration:none}
+    .op-btn.gold{background:var(--gold);color:#fff}
+    .op-btn.outline{border:1.5px solid var(--green);color:var(--green)}
+    .op-fine{font-size:.84rem}
+    .back{margin-top:2.5rem}.back a{color:var(--gold);font-weight:700}
+    @media(max-width:900px){.op-grid{grid-template-columns:1fr}.op-side{position:static}.op-services{grid-template-columns:1fr}}
+  </style>
+</Layout>
