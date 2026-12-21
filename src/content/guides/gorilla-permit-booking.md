@@ -36,6 +36,6 @@ Uganda's gorilla permits are cheaper, and some travellers trek there instead —
 
 ### What we do
 
-RwandaVisa.com does not sell permits. We explain the process, help you plan the route around your trek date, and introduce licensed local operators who book permits properly. If you want a second pair of eyes on an operator quote before you wire $1,500, that's exactly what our [checklist review](/contact) is for.
+RwandaVisa.com does not sell permits. We explain the process, help you plan the route around your trek date, and introduce licensed local operators who book permits properly. If you want a second pair of eyes on an operator quote before you wire $1,500, that's exactly what our [checklist review](/contact/) is for.
 
-For the full trip budget including the permit, see our [7-day Rwanda cost guide](/guides/rwanda-trip-cost-7-days).
+For the full trip budget including the permit, see our [7-day Rwanda cost guide](/guides/rwanda-trip-cost-7-days/).
