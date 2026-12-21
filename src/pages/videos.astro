@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+import PayPalHelp from '../components/PayPalHelp.astro';
 
 const videos = (await getCollection('videos')).sort((a, b) => a.data.order - b.data.order);
 
@@ -54,6 +55,8 @@ function getYoutubeId(url: string): string | null {
       })}
     </div>
   </section>
+
+  <section class="s"><div class="s-narrow"><PayPalHelp title="Planning the trip in the video? Get a custom Rwanda itinerary ($79)" /></div></section>
 
   <Footer />
 </Layout>
