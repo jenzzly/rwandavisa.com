@@ -34,11 +34,11 @@ If a site that is not a `.gov.rw` address asks for your passport scan or card de
 
 ### Combining Rwanda with Kenya and Uganda?
 
-The East Africa Tourist Visa costs **$100**, lasts 90 days, and allows multiple entries across Rwanda, Kenya and Uganda. Apply online via Irembo before travel and make Rwanda your first entry if you apply through Rwanda. For a Rwanda-only trip, the $50 visa on arrival is cheaper and simpler. See our [East Africa Tourist Visa guide](/guides/east-africa-tourist-visa) for the maths.
+The East Africa Tourist Visa costs **$100**, lasts 90 days, and allows multiple entries across Rwanda, Kenya and Uganda. Apply online via Irembo before travel and make Rwanda your first entry if you apply through Rwanda. For a Rwanda-only trip, the $50 visa on arrival is cheaper and simpler. See our [East Africa Tourist Visa guide](/guides/east-africa-tourist-visa/) for the maths.
 
 ### Staying longer than 30 days?
 
-Visitor visas can be extended through DGIE — see our [visa extension guide](/guides/rwanda-visa-extension). A visitor visa does not allow employment; for work or long stays, check the permit classes on migration.gov.rw before you travel.
+Visitor visas can be extended through DGIE — see our [visa extension guide](/guides/rwanda-visa-extension/). A visitor visa does not allow employment; for work or long stays, check the permit classes on migration.gov.rw before you travel.
 
 ### Before you fly
 
