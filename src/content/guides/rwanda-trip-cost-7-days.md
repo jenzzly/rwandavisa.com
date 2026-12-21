@@ -10,7 +10,7 @@ A gorilla trekking permit in Volcanoes National Park costs **$1,500 per person**
 
 ### Without gorilla trekking: roughly $700–$1,500
 
-* **Visa:** $0 for AU, Commonwealth, and Francophonie passports; $50 single entry for everyone else. See our [visa guide](/guides/rwanda-visa-requirements) for your passport.
+* **Visa:** $0 for AU, Commonwealth, and Francophonie passports; $50 single entry for everyone else. See our [visa guide](/guides/rwanda-visa-requirements/) for your passport.
 * **Accommodation:** $25–$60/night for good guesthouses and mid-range hotels in Kigali, Musanze, and Karongi; $15–$30 for budget rooms. Seven nights: **$175–$420**.
 * **Food:** Local restaurants serve a full meal for $4–$10; Kigali's international restaurants run $12–$25 per main. Budget **$25–$45/day**, so $175–$315 for the week.
 * **Transport:** Intercity buses are cheap and frequent — Kigali to Musanze or Rubavu is a few dollars. A private driver with a 4x4 costs roughly $120–$200/day including fuel, which is the single biggest upgrade most visitors make. Self-drive rental starts around $60–$100/day before fuel.
@@ -39,4 +39,4 @@ Add the $1,500 permit, one or two nights near Volcanoes National Park (lodges th
 
 Total: **about $2,660**, before flights and souvenirs. Swap the gorilla day for golden monkeys and the same week is about **$1,260**.
 
-Prices are planning estimates checked in December 2026 and change with season and operator. Confirm park fees with the Rwanda Development Board and get operator quotes in writing before you pay. Want this tailored to your dates and group size? Our [custom itinerary package](/contact) does exactly that.
+Prices are planning estimates checked in December 2026 and change with season and operator. Confirm park fees with the Rwanda Development Board and get operator quotes in writing before you pay. Want this tailored to your dates and group size? Our [custom itinerary package](/contact/) does exactly that.
