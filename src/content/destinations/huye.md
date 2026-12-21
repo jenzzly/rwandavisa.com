@@ -2,7 +2,7 @@
 name: Huye
 tag: DAY 9 · SLEEP
 label: Culture & heritage
-heroImage: https://images.pexels.com/photos/36470696/pexels-photo-36470696.jpeg?auto=compress&cs=tinysrgb&w=1600
+heroImage: https://commons.wikimedia.org/wiki/Special:FilePath/RwandaNationalMuseum.jpg?width=1600
 intro: Huye (formerly Butare) is southern Rwanda's cultural heart — home to the Ethnographic Museum, one of the finest museums in East Africa, the National University of Rwanda, and a relaxed, tree-lined university-town atmosphere. It makes an easy, rewarding stop between Kigali and Nyungwe Forest, with coffee country, royal-history sites at Nyanza nearby, and some of the friendliest café culture outside the capital.
 highlights:
   - "🏛️ Ethnographic Museum — Rwanda's national museum, one of the finest in the region"
