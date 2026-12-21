@@ -36,4 +36,4 @@ date: 2026-12-15
 
 Skip trying to "do" a national park as a day trip from Kigali — Akagera is 2.5 hours each way and deserves a night. Skip hotel-booking a visa service; your visa is $0 or $50 on arrival or via Irembo, and no agent is authorised. And skip leaving Kigali unseen: travellers who rush straight to the gorillas consistently say the capital was the surprise of the trip.
 
-Planning the full loop after Kigali? Our [7-day cost guide](/guides/rwanda-trip-cost-7-days) prices the whole route, and the [itinerary planner](/itinerary) sequences it.
+Planning the full loop after Kigali? Our [7-day cost guide](/guides/rwanda-trip-cost-7-days/) prices the whole route, and the [itinerary planner](/itinerary/) sequences it.

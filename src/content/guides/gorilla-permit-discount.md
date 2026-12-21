@@ -21,7 +21,7 @@ RDB's conditions for the 30% discount:
 * **One discounted permit per person** per three-day/two-night stay
 * Book and pay the hotel and activity first — the discount application needs the receipts
 
-That saves **$450 per person** — $900 for a couple — and Akagera or Nyungwe is worth the nights anyway. See our [Akagera safari guide](/guides/akagera-safari) for park fees and our [Nyungwe chimpanzee guide](/guides/nyungwe-chimpanzee-trekking) for the other option.
+That saves **$450 per person** — $900 for a couple — and Akagera or Nyungwe is worth the nights anyway. See our [Akagera safari guide](/guides/akagera-safari/) for park fees and our [Nyungwe chimpanzee guide](/guides/nyungwe-chimpanzee-trekking/) for the other option.
 
 ### Regional rates: $500 and $200
 
@@ -33,7 +33,7 @@ As of December 2026, RDB has published **no 2027 change** to the $1,500 internat
 
 ### How to book without overpaying
 
-Permits are issued by RDB at the rates above — an operator may charge for guiding, transport and lodges, but the permit itself should be at cost. Book early: only 96 permits a day across 12 habituated families, maximum eight visitors per family, one hour with the gorillas, minimum age 15, 7am briefing at Kinigi. Full steps in our [gorilla permit booking guide](/guides/gorilla-permit-booking), and total trip maths in [what a 7-day Rwanda trip costs](/guides/rwanda-trip-cost-7-days).
+Permits are issued by RDB at the rates above — an operator may charge for guiding, transport and lodges, but the permit itself should be at cost. Book early: only 96 permits a day across 12 habituated families, maximum eight visitors per family, one hour with the gorillas, minimum age 15, 7am briefing at Kinigi. Full steps in our [gorilla permit booking guide](/guides/gorilla-permit-booking/), and total trip maths in [what a 7-day Rwanda trip costs](/guides/rwanda-trip-cost-7-days/).
 
 ### Frequently asked questions
 

@@ -73,7 +73,7 @@ const mapStops = tripPlans[0].stops;
       <h1>Rwanda, without the expensive mistakes.</h1>
       <p class="vhero-sub">Visa rules in plain English, gorilla permit discounts most visitors miss, and honest trip costs — from people on the ground in Kigali.</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="/visa">Check my visa rules</a>
+        <a class="btn btn-gold" href="/visa/">Check my visa rules</a>
         <a class="btn btn-ghost" href={wa('Hi, I am planning a Rwanda trip and need help.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
       </div>
       <ul class="vhero-facts">
@@ -85,9 +85,9 @@ const mapStops = tripPlans[0].stops;
   </section>
 
   <section class="wrap start3">
-    <a class="side-story" href="/guides/rwanda-visa-requirements"><span class="chip">Visa</span><h3>Do I need a visa for Rwanda?</h3><p>Every nationality gets a visa on arrival. AU, Commonwealth &amp; Francophonie citizens: free 30 days. Everyone else: max $50. No agent needed — ever.</p></a>
-    <a class="side-story" href="/guides/gorilla-permit-booking"><span class="chip">Gorilla permit</span><h3>How do I pay less than $1,500?</h3><p>Nov–May, two nights in Akagera or Nyungwe can cut the permit to ~$1,050. Regional visitors pay $200–500 in 2026.</p></a>
-    <a class="side-story" href="/guides/rwanda-trip-cost-7-days"><span class="chip">Budget</span><h3>What does a Rwanda trip really cost?</h3><p>Budget, mid-range and luxury breakdowns for 7 days — permits, lodges, driver, food — with real numbers.</p></a>
+    <a class="side-story" href="/guides/rwanda-visa-requirements/"><span class="chip">Visa</span><h3>Do I need a visa for Rwanda?</h3><p>Every nationality gets a visa on arrival. AU, Commonwealth &amp; Francophonie citizens: free 30 days. Everyone else: max $50. No agent needed — ever.</p></a>
+    <a class="side-story" href="/guides/gorilla-permit-booking/"><span class="chip">Gorilla permit</span><h3>How do I pay less than $1,500?</h3><p>Nov–May, two nights in Akagera or Nyungwe can cut the permit to ~$1,050. Regional visitors pay $200–500 in 2026.</p></a>
+    <a class="side-story" href="/guides/rwanda-trip-cost-7-days/"><span class="chip">Budget</span><h3>What does a Rwanda trip really cost?</h3><p>Budget, mid-range and luxury breakdowns for 7 days — permits, lodges, driver, food — with real numbers.</p></a>
   </section>
 
   <section class="band">
@@ -136,7 +136,7 @@ const mapStops = tripPlans[0].stops;
         <li>
           <span class="itin-n">{i + 1}</span>
           <div>
-            <strong><a href={`/destinations/${d.slug}`}>{d.data.name}</a></strong>
+            <strong><a href={`/destinations/${d.slug}/`}>{d.data.name}</a></strong>
             {d.data.sleep && <span class="itin-sleep">🛏️ Sleep here</span>}
             <span class="itin-drive">{i === 0 ? 'Start · arrive, visa on arrival, recover' : '🚗 ' + d.data.drive}</span>
             <p>{d.data.intro.split('.')[0]}.</p>
@@ -154,7 +154,7 @@ const mapStops = tripPlans[0].stops;
     </ol>
     <div class="dest-grid">
       {routeStops.map((d) => (
-        <a class="dest" href={`/destinations/${d.slug}`}>
+        <a class="dest" href={`/destinations/${d.slug}/`}>
           <img src={d.data.heroImage} alt={d.data.name} loading="lazy" />
           <span class="dest-tag">{d.data.tag}</span>
           <h3>{d.data.name}</h3>
@@ -165,10 +165,10 @@ const mapStops = tripPlans[0].stops;
   </section>
 
   <section class="wrap">
-    <div class="section-head"><h2>Highlights</h2><a href="/guides">All guides →</a></div>
+    <div class="section-head"><h2>Highlights</h2><a href="/guides/">All guides →</a></div>
     <div class="hl-grid">
       {guides.map((g) => (
-        <a class="hl-card" href={`/guides/${g!.slug}`}>
+        <a class="hl-card" href={`/guides/${g!.slug}/`}>
           <img src={guideImages[g!.slug]} alt={g!.data.title} loading="lazy" width="1200" height="800" />
           <span class="chip">{g!.data.label}</span>
           <h3>{g!.data.title}</h3>
@@ -187,21 +187,21 @@ const mapStops = tripPlans[0].stops;
   <section class="wrap sections3">
     <div>
       <div class="section-head"><h2>Plan your trip</h2></div>
-      <a class="list-story" href="/guides/best-time-visit-rwanda"><span class="chip">Timing</span><h3>Best time to visit Rwanda, month by month</h3></a>
-      <a class="list-story" href="/guides/kigali-airport-arrival-guide"><span class="chip">Arrival</span><h3>Kigali airport: SIM, money &amp; transfers</h3></a>
-      <a class="list-story" href="/itinerary"><span class="chip">Itinerary</span><h3>Build your 7-day Rwanda circuit</h3></a>
+      <a class="list-story" href="/guides/best-time-visit-rwanda/"><span class="chip">Timing</span><h3>Best time to visit Rwanda, month by month</h3></a>
+      <a class="list-story" href="/guides/kigali-airport-arrival-guide/"><span class="chip">Arrival</span><h3>Kigali airport: SIM, money &amp; transfers</h3></a>
+      <a class="list-story" href="/itinerary/"><span class="chip">Itinerary</span><h3>Build your 7-day Rwanda circuit</h3></a>
     </div>
     <div>
       <div class="section-head"><h2>Money-saving guides</h2></div>
-      <a class="list-story" href="/guides/akagera-safari"><span class="chip">Safari</span><h3>Akagera safari fees &amp; the permit-discount hack</h3></a>
-      <a class="list-story" href="/guides/nyungwe-chimpanzee-trekking"><span class="chip">Nyungwe</span><h3>Chimpanzee trekking without overpaying</h3></a>
-      <a class="list-story" href="/guides/east-africa-tourist-visa"><span class="chip">Visa</span><h3>East Africa Tourist Visa: is $100 worth it?</h3></a>
+      <a class="list-story" href="/guides/akagera-safari/"><span class="chip">Safari</span><h3>Akagera safari fees &amp; the permit-discount hack</h3></a>
+      <a class="list-story" href="/guides/nyungwe-chimpanzee-trekking/"><span class="chip">Nyungwe</span><h3>Chimpanzee trekking without overpaying</h3></a>
+      <a class="list-story" href="/guides/east-africa-tourist-visa/"><span class="chip">Visa</span><h3>East Africa Tourist Visa: is $100 worth it?</h3></a>
     </div>
     <div>
       <div class="section-head"><h2>Living in Rwanda</h2></div>
-      <a class="list-story" href="/guides/cost-of-living-kigali"><span class="chip">Kigali life</span><h3>Cost of living in Kigali, honestly</h3></a>
-      <a class="list-story" href="/guides/rwanda-work-permit-digital-nomad"><span class="chip">Relocate</span><h3>Work permits &amp; the digital-nomad reality</h3></a>
-      <a class="list-story" href="/guides/kigali-48-hours"><span class="chip">Kigali life</span><h3>48 hours in Kigali</h3></a>
+      <a class="list-story" href="/guides/cost-of-living-kigali/"><span class="chip">Kigali life</span><h3>Cost of living in Kigali, honestly</h3></a>
+      <a class="list-story" href="/guides/rwanda-work-permit-digital-nomad/"><span class="chip">Relocate</span><h3>Work permits &amp; the digital-nomad reality</h3></a>
+      <a class="list-story" href="/guides/kigali-48-hours/"><span class="chip">Kigali life</span><h3>48 hours in Kigali</h3></a>
     </div>
   </section>
 
@@ -223,8 +223,8 @@ const mapStops = tripPlans[0].stops;
       </div>
       <div class="b2b-ctas">
         <a class="btn btn-gold" href="https://wa.me/250782388933?text=Hello%20RwandaVisa%2C%20we%20want%20the%20free%2090-day%20founding%20operator%20listing" target="_blank" rel="noopener">Free 90-day founding listing</a>
-        <a class="btn btn-ghost" href="/operators">Then $25/mo — only if it works</a>
-        <a class="band-note-link" href="/operators">See the operators page →</a>
+        <a class="btn btn-ghost" href="/operators/">Then $25/mo — only if it works</a>
+        <a class="band-note-link" href="/operators/">See the operators page →</a>
       </div>
     </div>
   </section>
