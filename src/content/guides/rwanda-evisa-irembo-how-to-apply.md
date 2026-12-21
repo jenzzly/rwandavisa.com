@@ -6,14 +6,14 @@ date: 2026-12-20
 ---
 ### The short answer
 
-Rwanda issues visas **on arrival to citizens of every country** at Kigali International Airport and land borders, so applying online first is optional. If you want it sorted before departure, the only official online channel is **IremboGov (irembo.gov.rw)**, run for the Directorate General of Immigration and Emigration (DGIE). Irembo lists processing at **about 4 days**. The standard holiday visa (V1) costs **$50 single entry / $70 multiple entry** where a fee applies — many nationalities pay **$0**, so check [who pays $0 and who pays $50](/guides/rwanda-visa-requirements) before you pay anything.
+Rwanda issues visas **on arrival to citizens of every country** at Kigali International Airport and land borders, so applying online first is optional. If you want it sorted before departure, the only official online channel is **IremboGov (irembo.gov.rw)**, run for the Directorate General of Immigration and Emigration (DGIE). Irembo lists processing at **about 4 days**. The standard holiday visa (V1) costs **$50 single entry / $70 multiple entry** where a fee applies — many nationalities pay **$0**, so check [who pays $0 and who pays $50](/guides/rwanda-visa-requirements/) before you pay anything.
 
 ### First: do you even need to apply?
 
-- **Fee waived, 30 days:** citizens of African Union, Commonwealth and La Francophonie member states — including the [UK](/guides/rwanda-visa-uk-citizens) and [India](/guides/rwanda-visa-indian-citizens). Just travel and get the visa on arrival.
+- **Fee waived, 30 days:** citizens of African Union, Commonwealth and La Francophonie member states — including the [UK](/guides/rwanda-visa-uk-citizens/) and [India](/guides/rwanda-visa-indian-citizens/). Just travel and get the visa on arrival.
 - **Free longer stays:** East African Community citizens get a free pass up to 6 months; 19 listed countries (including Ghana, Indonesia, Philippines, Qatar, Senegal and Singapore) get up to 90 days free.
-- **Everyone else** — including [US citizens](/guides/rwanda-visa-us-citizens) — pays $50 single entry (30 days) or $70 multiple entry (90 days), either on arrival or online first.
-- Combining Rwanda with Kenya and Uganda? The [East Africa Tourist Visa](/guides/east-africa-tourist-visa) is $100 and is the one case where applying online before travel is normally required.
+- **Everyone else** — including [US citizens](/guides/rwanda-visa-us-citizens/) — pays $50 single entry (30 days) or $70 multiple entry (90 days), either on arrival or online first.
+- Combining Rwanda with Kenya and Uganda? The [East Africa Tourist Visa](/guides/east-africa-tourist-visa/) is $100 and is the one case where applying online before travel is normally required.
 
 Your passport should be valid for **at least 6 months** from arrival.
 
@@ -22,7 +22,7 @@ Your passport should be valid for **at least 6 months** from arrival.
 You can apply **with or without an Irembo account**.
 
 1. Go to **irembo.gov.rw** and, under **Immigration and Emigration**, choose **Visa Application**.
-2. Select **Visa Application** as the request type and click **Apply**. (Already in Rwanda and extending? Use the **Renew Visa** service instead — see our [visa extension guide](/guides/rwanda-visa-extension).)
+2. Select **Visa Application** as the request type and click **Apply**. (Already in Rwanda and extending? Use the **Renew Visa** service instead — see our [visa extension guide](/guides/rwanda-visa-extension/).)
 3. Enter your applicant and demographic details, and choose to pay in **USD or Rwandan francs**.
 4. Pick the visa type for your trip: V1 holiday ($50/$70), V5 conference ($50), V11 East Africa Tourist Visa ($100) or VT transit ($30) are the common visitor options.
 5. Attach the documents (each **500KB or less**): a **photo with a white background** (JPG), a **copy of your passport biodata page** (PDF) and an **application letter** (PDF). Attachments vary by visa type.
@@ -45,13 +45,13 @@ DGIE states it has **no single authorised agent** applying on travellers' behalf
 
 **What documents do I need?** Commonly a white-background photo (JPG, max 500KB), a copy of your passport biodata page (PDF, max 500KB) and an application letter (PDF, max 500KB), plus a passport valid at least 6 months.
 
-**Can someone apply for me?** Rwanda has no authorised visa agent. Anyone charging you to "process" the visa is selling you a form you can submit free on Irembo. If you want a second pair of eyes before you submit, our [$15 checklist review](/contact) checks your nationality, dates and visa type — advice only, and please never send us a passport scan or card details.
+**Can someone apply for me?** Rwanda has no authorised visa agent. Anyone charging you to "process" the visa is selling you a form you can submit free on Irembo. If you want a second pair of eyes before you submit, our [$15 checklist review](/contact/) checks your nationality, dates and visa type — advice only, and please never send us a passport scan or card details.
 
 ### Before you fly
 
 **Insurance:** make sure your travel medical cover includes Rwanda for the whole trip. [SafetyWing Nomad Insurance](https://safetywing.com/nomad-insurance?referenceID=26658220&utm_source=26658220&utm_medium=Ambassador) can be bought even after departure. *(Affiliate link — we may earn a commission at no extra cost to you.)*
 
-**Data on landing:** an [Airalo Rwanda eSIM](https://airalo.tpx.lu/7IGsbrw6) activates before you land, so maps and WhatsApp work the moment you exit arrivals — see our [Kigali airport arrival guide](/guides/kigali-airport-arrival-guide). *(Affiliate link — we may earn a commission at no extra cost to you.)*
+**Data on landing:** an [Airalo Rwanda eSIM](https://airalo.tpx.lu/7IGsbrw6) activates before you land, so maps and WhatsApp work the moment you exit arrivals — see our [Kigali airport arrival guide](/guides/kigali-airport-arrival-guide/). *(Affiliate link — we may earn a commission at no extra cost to you.)*
 
 <div class="info-box"><strong>Plan confidently:</strong> Fees and rules change — confirm on irembo.gov.rw or migration.gov.rw shortly before you travel. RwandaVisa.com is an independent guide, not a government website and not an authorised visa agent — we sell advice and planning only, never visas, and any government fee is paid by you directly to the official channel.</div>
 
