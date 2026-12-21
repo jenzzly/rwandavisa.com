@@ -20,11 +20,11 @@ A private car from your Kigali hotel (or the airport) to Musanze or a Kinigi lod
 
 ### Option 3 — Driver-guide for the whole trek block ($120–$200/day)
 
-This is the standard setup for Volcanoes National Park: one driver-guide and 4x4 for the drive up, the **7am Kinigi briefing** on trek day, the wait while you are in the forest, and the drive back or onward to Lake Kivu. Expect **$120–$200 per day** depending on vehicle and whether fuel is included — always confirm fuel, because some quotes exclude it. Two to three days of driver hire is normal for a gorilla trip; see how it fits the budget in [how much a 7-day Rwanda trip costs](/guides/rwanda-trip-cost-7-days) and the route in our [5-day Rwanda itinerary](/guides/rwanda-5-day-itinerary).
+This is the standard setup for Volcanoes National Park: one driver-guide and 4x4 for the drive up, the **7am Kinigi briefing** on trek day, the wait while you are in the forest, and the drive back or onward to Lake Kivu. Expect **$120–$200 per day** depending on vehicle and whether fuel is included — always confirm fuel, because some quotes exclude it. Two to three days of driver hire is normal for a gorilla trip; see how it fits the budget in [how much a 7-day Rwanda trip costs](/guides/rwanda-trip-cost-7-days/) and the route in our [5-day Rwanda itinerary](/guides/rwanda-5-day-itinerary/).
 
 ### The trek-day trap to avoid
 
-Gorilla trekking starts with a **7am briefing at Kinigi headquarters**, and groups leave from there. Sleeping in Kigali the night before means a 4:30am departure and one traffic jam away from missing a **$1,500 permit** — see [how to book a gorilla permit](/guides/gorilla-permit-booking) and the [gorilla permit discount](/guides/gorilla-permit-discount) before you lock dates. Sleep in Musanze or near Kinigi the night before your trek, whichever transport you choose. If your dates are tight, our [paid trip help](/contact) can sanity-check the sequencing before you pay for anything.
+Gorilla trekking starts with a **7am briefing at Kinigi headquarters**, and groups leave from there. Sleeping in Kigali the night before means a 4:30am departure and one traffic jam away from missing a **$1,500 permit** — see [how to book a gorilla permit](/guides/gorilla-permit-booking/) and the [gorilla permit discount](/guides/gorilla-permit-discount/) before you lock dates. Sleep in Musanze or near Kinigi the night before your trek, whichever transport you choose. If your dates are tight, our [paid trip help](/contact/) can sanity-check the sequencing before you pay for anything.
 
 ### Frequently asked questions
 
@@ -32,7 +32,7 @@ Gorilla trekking starts with a **7am briefing at Kinigi headquarters**, and grou
 
 **How much is the bus from Kigali to Musanze?** 3,821 RWF (about $3) under the regulated fare since 6 April 2026, from Nyabugogo terminal, with Virunga Express, Volcano Express and Ritco among the operators. Fares follow fuel prices and can change — confirm at the counter.
 
-**Can I do gorilla trekking by bus?** You can reach Musanze by bus, but trek day needs a pre-dawn transfer to Kinigi and a vehicle waiting after the trek. Most visitors hire a driver for the trek block and use buses for the rest; our [gorilla trekking guide](/guides/gorilla-trekking-rwanda) explains the day itself.
+**Can I do gorilla trekking by bus?** You can reach Musanze by bus, but trek day needs a pre-dawn transfer to Kinigi and a vehicle waiting after the trek. Most visitors hire a driver for the trek block and use buses for the rest; our [gorilla trekking guide](/guides/gorilla-trekking-rwanda/) explains the day itself.
 
 **Is self-drive an option?** Yes — rentals run roughly $50–$120/day, Rwanda drives on the right, and the Kigali–Musanze road is paved throughout. For a first visit with a permit at stake, a driver-guide is usually worth the difference.
 
