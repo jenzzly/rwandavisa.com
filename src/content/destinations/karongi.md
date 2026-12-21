@@ -2,7 +2,7 @@
 name: Karongi
 label: Peninsula Paradise
 tag: DAY 7 · SLEEP
-heroImage: https://images.pexels.com/photos/30164276/pexels-photo-30164276.jpeg?auto=compress&cs=tinysrgb&w=1600
+heroImage: https://commons.wikimedia.org/wiki/Special:FilePath/Scenery%20in%20Hills%20above%20Lake%20Kivu%20-%20Near%20Karongi-Kibuye%20-%20Western%20Rwanda%20-%2001.jpg?width=1600
 intro: Karongi (formerly Kibuye) is arguably the most beautiful town on Lake Kivu, perched on a series of peninsulas surrounded by rolling green hills. Its relaxed atmosphere and stunning lake views make it a favorite among travelers seeking tranquility.
 highlights:
   - "🏝️ Napoleon Island — boat trip to bat-filled caves and picnic spots"
