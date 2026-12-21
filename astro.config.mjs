@@ -14,6 +14,9 @@ export default defineConfig({
     '/visa-fees': '/guides/rwanda-visa-requirements/',
     '/processing-times': '/visa/',
     '/blog': '/guides/',
+    '/apply': '/visa/',
+    '/faq': '/guides/',
+    '/destinations/volcanoes': '/destinations/musanze/',
   },
 
   vite: {
