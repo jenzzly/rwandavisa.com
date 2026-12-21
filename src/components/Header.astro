@@ -15,7 +15,7 @@ const links = [
     <ul class="nav-links">
       {links.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
     </ul>
-    <a class="nav-cta" href="/contact">Get trip help</a>
+    <a class="nav-cta" href="/contact/">Get trip help</a>
     <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -23,5 +23,5 @@ const links = [
 </header>
 <div class="mobile-nav" id="mobileNav">
   {links.map((c) => <a href={c.href}>{c.label}</a>)}
-  <a href="/contact">Get trip help</a>
+  <a href="/contact/">Get trip help</a>
 </div>
