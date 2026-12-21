@@ -2,45 +2,98 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import OperatorGrid from '../components/OperatorGrid.astro';
-import { getEntry } from 'astro:content';
-
+import PayPalHelp from '../components/PayPalHelp.astro';
+import SubmitListing from '../components/SubmitListing.astro';
+import { getCollection, getEntry } from 'astro:content';
 const page = await getEntry('pages', 'operators');
 const p = page!.data;
-const pay = (amount: number, item: string) => `https://www.paypal.com/donate/?business=4GVQD57J4EWE8&no_recurring=0&amount=${amount}&item_name=${encodeURIComponent(item)}&currency_code=USD`;
+const now = new Date();
+const operators = (await getCollection('operators'))
+  .filter((o) => o.data.active && o.data.startDate <= now && (!o.data.endDate || o.data.endDate >= now))
+  .sort((a, b) => (a.data.tier !== b.data.tier ? (a.data.tier === 'featured' ? -1 : 1) : a.data.order - b.data.order));
+const fallback = 'https://images.pexels.com/photos/36478038/pexels-photo-36478038.jpeg?auto=compress&cs=tinysrgb&w=1200';
 ---
-
 <Layout title={p.title} description="Directory of Rwanda-based tour operators for gorilla trekking, safaris and custom itineraries. Founding operators list free for 90 days.">
   <Header />
-
-  <section id="operators-hero" style="padding-top: 150px; background: var(--bg2);">
-    <div class="s">
-      <div class="s-narrow" style="margin: 0 auto; text-align: center;">
-        <span class="s-label">{p.label}</span>
-        <h1 class="s-heading">{p.heading}</h1>
-        <p class="s-body" style="max-width: 700px; margin: 1.5rem auto 0;">{p.subheading}</p>
-      </div>
-    </div>
+  <section class="mag-hero">
+    <p class="eyebrow">{p.label}</p>
+    <h1>{p.heading}</h1>
+    <p class="mag-sub">{p.subheading}</p>
+    <a class="submit-chip" href="#submit-listing">Submit to be listed — free 90 days →</a>
   </section>
-
-  <OperatorGrid />
-
-  <!-- Pitch for operators wanting a listing -->
-  <section style="background: var(--bg2);">
-    <div class="s" style="text-align: center;">
-      <span class="s-label reveal">{p.ctaLabel}</span>
-      <h2 class="s-heading reveal d1">{p.ctaHeading}</h2>
-      {p.intro?.map((line) => (
-        <p class="s-body" style="max-width: 650px; margin: 1.5rem auto 0;">{line}</p>
-      ))}
-      <div style="margin-top: 2rem;">
-        {p.ctaButtons?.map((btn) => (
-          <a href={btn.link} class="btn-gold" style="display: inline-block; background: var(--gold); color: var(--bg); padding: 0.8rem 2rem; text-decoration: none;">{btn.label}</a>
-        ))}
+  <section class="wrap">
+    {operators.length === 0 ? (
+      <div class="empty">
+        <h2>Founding listings opening now</h2>
+        <p>We are reviewing our first founding operators. Travellers: tell us your dates and we will match you. Operators: submit below — free for 90 days, published only after our approval.</p>
+        <a class="submit-chip" href="https://wa.me/250782388933?text=Hi%2C%20I%20need%20a%20Rwanda%20tour%20operator%20for%20my%20trip" target="_blank" rel="noopener">Ask us to match you on WhatsApp</a>
       </div>
-    </div>
+    ) : (
+      <>
+        <div class="mag-grid" id="opGrid">
+          {operators.map((op, i) => (
+            <a class={`mag-card ${i === 0 ? 'featured' : ''}`} href={`/operators/${op.slug}/`}>
+              <img src={op.data.image || op.data.logo || fallback} alt={op.data.name} loading={i < 3 ? 'eager' : 'lazy'} />
+              <span class="chip">{op.data.founding ? 'Founding operator' : op.data.tier}</span>
+              <h3>{op.data.name}</h3>
+              <p>{op.data.tagline}</p>
+              <span class="mag-meta">{op.data.location ? `📍 ${op.data.location} · ` : ''}View operator →</span>
+            </a>
+          ))}
+        </div>
+        <nav class="pager" id="opPager" aria-label="Operators pages"></nav>
+      </>
+    )}
   </section>
-
-  <section class="s"><div class="s-narrow"><div class="info-box"><h3>Founding operators: free for 90 days</h3><p>First 10 Rwanda operators list free for 90 days — no card, no commitment. Send your company details on WhatsApp and we publish after a fit check. Only pay if it works: then $25/month standard, $75/month featured, or $10 per qualified enquiry.</p><p><a class="support-button" href="https://wa.me/250782388933?text=Hello%20RwandaVisa%2C%20we%20want%20the%20free%2090-day%20founding%20operator%20listing" target="_blank" rel="noopener">Claim free 90-day listing</a> <a class="support-button" href={pay(25, "Operator standard listing 1 month - RwandaVisa.com")} target="_blank" rel="noopener">Pay $25 — standard (after trial)</a> <a class="support-button" href={pay(75, "Operator featured listing 1 month - RwandaVisa.com")} target="_blank" rel="noopener">Pay $75 — featured (after trial)</a></p></div></div></section>
+  <SubmitListing />
+  <section class="wrap tight"><div class="narrow"><PayPalHelp title="Planning with an operator? Get the route checked first" /></div></section>
   <Footer />
+  <script is:inline>
+    (function () {
+      var PAGE = 9, page = 1;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#opGrid .mag-card'));
+      var pager = document.getElementById('opPager');
+      if (!cards.length || !pager) return;
+      function render() {
+        var pages = Math.max(1, Math.ceil(cards.length / PAGE));
+        cards.forEach(function (c, i) {
+          c.style.display = (i >= (page - 1) * PAGE && i < page * PAGE) ? '' : 'none';
+          c.classList.toggle('featured', page === 1 && i === 0);
+        });
+        var html = '';
+        for (var n = 1; n <= pages; n++) html += '<button class="page-btn' + (n === page ? ' active' : '') + '" data-page="' + n + '">' + n + '</button>';
+        pager.innerHTML = pages > 1 ? html : '';
+        pager.querySelectorAll('.page-btn').forEach(function (b) {
+          b.addEventListener('click', function () { page = +b.dataset.page; render(); document.getElementById('opGrid').scrollIntoView({ behavior: 'smooth' }); });
+        });
+      }
+      render();
+    })();
+  </script>
+  <style>
+    .wrap{max-width:1180px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+    .wrap.tight{padding-top:0}.narrow{max-width:820px;margin:0 auto}
+    .mag-hero{max-width:1180px;margin:0 auto;padding:8.5rem 1.5rem 1.5rem}
+    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:800;color:var(--gold)}
+    .mag-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,7vw,5.2rem);line-height:.98;text-transform:uppercase;color:var(--green)}
+    .mag-sub{font-family:var(--serif);font-weight:300;font-size:1.25rem;color:var(--ink2);margin:1rem 0 1.5rem;max-width:62ch;line-height:1.55}
+    .submit-chip{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:.65rem 1.2rem;font:700 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+    .empty{background:#fff;border:1px solid var(--border);border-radius:6px;padding:2.4rem}
+    .empty h2{font-family:var(--serif);font-size:2rem;font-weight:600;margin-bottom:.8rem}
+    .empty p{color:var(--ink2);line-height:1.75;max-width:68ch;margin-bottom:1.4rem}
+    .mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 1.3rem}
+    .mag-card{display:block;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+    .mag-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+    .mag-card img{height:185px;width:100%;object-fit:cover}
+    .mag-card.featured{grid-column:span 2}.mag-card.featured img{height:330px}.mag-card.featured h3{font-size:2rem}
+    .mag-card .chip{margin:1rem 1.2rem 0}
+    .mag-card h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.28;margin:.55rem 1.2rem .4rem}
+    .mag-card p{color:var(--ink2);line-height:1.62;font-size:.93rem;margin:0 1.2rem .7rem}
+    .mag-meta{display:block;color:var(--gold);font-weight:700;font-size:.85rem;margin:0 1.2rem 1.2rem}
+    .pager{display:flex;gap:.5rem;justify-content:center;margin-top:2.4rem}
+    .page-btn{width:2.7rem;height:2.7rem;border-radius:50%;border:1.5px solid var(--border);background:#fff;font:800 .95rem var(--sans);cursor:pointer}
+    .page-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+    @media(max-width:900px){.mag-grid{grid-template-columns:1fr 1fr}.mag-card.featured{grid-column:span 2}}
+    @media(max-width:560px){.mag-grid{grid-template-columns:1fr}.mag-card.featured{grid-column:span 1}.mag-card.featured img{height:220px}}
+  </style>
 </Layout>

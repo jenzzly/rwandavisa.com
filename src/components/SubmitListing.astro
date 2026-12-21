@@ -1,0 +1,67 @@
+---
+interface Props { compact?: boolean }
+---
+<section class="submit-listing" id="submit-listing">
+  <p class="sl-eyebrow">For operators &amp; businesses</p>
+  <h2>Submit to be listed</h2>
+  <p class="sl-sub">Founding operators list <strong>free for 90 days</strong> — no card, no payment now. Send your details; we review every submission in our admin and only publish after approval. Nothing goes live automatically.</p>
+  <form id="listingForm">
+    <label>Business name<input name="name" required placeholder="e.g. Kigali Gorilla Trails Ltd" /></label>
+    <label>Business type
+      <select name="type"><option>Tour operator</option><option>Hotel / lodge</option><option>Transport / car hire</option><option>Guide / fixer</option><option>Other travel business</option></select>
+    </label>
+    <label>Contact person<input name="contact" required placeholder="Your name" /></label>
+    <label>Email<input name="email" type="email" required placeholder="you@company.com" /></label>
+    <label>WhatsApp<input name="whatsapp" placeholder="+250 ..." /></label>
+    <label>Website<input name="website" placeholder="https://..." /></label>
+    <label>Location<input name="location" placeholder="Kigali / Musanze / Rubavu..." /></label>
+    <label class="wide">Services<input name="services" placeholder="Gorilla trekking, Akagera safari, airport transfers..." /></label>
+    <label class="wide">About your business<textarea name="description" rows="4" placeholder="What you offer, licences, years operating, what makes you different"></textarea></label>
+    <div class="sl-actions wide">
+      <button type="submit" class="sl-btn gold">Send via WhatsApp</button>
+      <button type="button" id="listingEmail" class="sl-btn outline">Send by email instead</button>
+    </div>
+    <p class="sl-note wide">Submitting opens WhatsApp/email with your details prefilled to RwandaVisa.com (+250 782 388 933 / byja1101@gmail.com). We reply after review — approved listings are created in our admin and published by us.</p>
+  </form>
+  <script is:inline>
+    (function () {
+      var f = document.getElementById('listingForm');
+      if (!f) return;
+      function text() {
+        var d = new FormData(f);
+        return 'Hello RwandaVisa, I want to submit my business to be listed (founding free 90 days).\n\n' +
+          'Business: ' + (d.get('name') || '') + '\nType: ' + (d.get('type') || '') +
+          '\nContact: ' + (d.get('contact') || '') + '\nEmail: ' + (d.get('email') || '') +
+          '\nWhatsApp: ' + (d.get('whatsapp') || '') + '\nWebsite: ' + (d.get('website') || '') +
+          '\nLocation: ' + (d.get('location') || '') + '\nServices: ' + (d.get('services') || '') +
+          '\nAbout: ' + (d.get('description') || '');
+      }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.open('https://wa.me/250782388933?text=' + encodeURIComponent(text()), '_blank');
+      });
+      var em = document.getElementById('listingEmail');
+      if (em) em.addEventListener('click', function () {
+        if (!f.reportValidity()) return;
+        window.location.href = 'mailto:byja1101@gmail.com?subject=' + encodeURIComponent('Submit to be listed — RwandaVisa.com') + '&body=' + encodeURIComponent(text());
+      });
+    })();
+  </script>
+  <style>
+    .submit-listing{max-width:1180px;margin:0 auto;padding:3.5rem 1.5rem}
+    .sl-eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:800;color:var(--gold)}
+    .submit-listing h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:500;margin:.6rem 0}
+    .sl-sub{color:var(--ink2);line-height:1.7;max-width:68ch;margin-bottom:1.8rem}
+    #listingForm{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1.8rem}
+    #listingForm label{display:flex;flex-direction:column;gap:.4rem;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+    #listingForm input,#listingForm select,#listingForm textarea{font:500 1rem var(--sans);color:var(--ink);border:1.5px solid var(--border);border-radius:6px;padding:.75rem .9rem;background:#fff;text-transform:none;letter-spacing:0}
+    #listingForm input:focus,#listingForm select:focus,#listingForm textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+    #listingForm .wide{grid-column:1/-1}
+    .sl-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+    .sl-btn{min-height:3.1rem;padding:.8rem 1.6rem;border-radius:6px;font:700 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+    .sl-btn.gold{background:var(--gold);color:#fff;border:0}
+    .sl-btn.outline{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+    .sl-note{color:var(--ink2);font-size:.88rem;line-height:1.6}
+    @media(max-width:700px){#listingForm{grid-template-columns:1fr;padding:1.2rem}}
+  </style>
+</section>

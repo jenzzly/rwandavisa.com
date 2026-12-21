@@ -280,7 +280,13 @@ collections:
       - { label: "Listing start date", name: "startDate", widget: "datetime" }
       - { label: "Listing end date (when the payment period ends)", name: "endDate", widget: "datetime", required: false }
       - { label: "Sort order (lower = shown first within its tier)", name: "order", widget: "number", default: 100 }
-      - { label: "Internal notes (not shown on site)", name: "body", widget: "markdown", required: false }
+      - { label: "Location", name: "location", widget: "string", required: false }
+      - { label: "Services (one per line)", name: "services", widget: "list", required: false }
+      - { label: "Contact email", name: "contactEmail", widget: "string", required: false }
+      - { label: "WhatsApp number", name: "whatsapp", widget: "string", required: false }
+      - { label: "Cover image URL", name: "image", widget: "string", required: false }
+      - { label: "Founding operator (free 90 days)", name: "founding", widget: "boolean", default: false }
+      - { label: "About this operator (shown on their page)", name: "body", widget: "markdown", required: false }
 
   - name: "sponsors"
     label: "Banner Ads (paid, sold directly — not Google AdSense)"
