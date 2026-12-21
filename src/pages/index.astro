@@ -139,18 +139,17 @@ const mapStops = tripPlans[0].stops;
       <div class="circuit-itin">
         <ol class="itin" id="itinList">
           {routeStops.map((d, i) => (
-            <li>
+            <li class="itin-item" data-idx={i}>
               <span class="itin-n">{i + 1}</span>
-              <div>
-                <strong><a href={`/destinations/${d.slug}/`}>{d.data.name}</a></strong>
-                {d.data.sleep && <span class="itin-sleep">🛏️ Sleep</span>}
-                <span class="itin-drive">{i === 0 ? 'Start · visa on arrival, recover' : '🚗 ' + d.data.drive}</span>
+              <div class="itin-body">
+                <span class="itin-top"><a class="itin-name" href={`/destinations/${d.slug}/`}>{d.data.name}</a>{d.data.sleep && <span class="itin-sleep">Sleep here</span>}</span>
+                <span class="itin-drive">{i === 0 ? 'Start · visa on arrival, recover' : d.data.drive}</span>
               </div>
             </li>
           ))}
-          <li>
-            <span class="itin-n">🏁</span>
-            <div><strong>Back to Kigali</strong><span class="itin-drive">🚗 ≈1.5 hrs · 85 km from Nyanza</span></div>
+          <li class="itin-item itin-end">
+            <span class="itin-n itin-flag" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></span>
+            <div class="itin-body"><span class="itin-top"><span class="itin-name">Back to Kigali</span></span><span class="itin-drive">≈1.5 hrs · 85 km from Nyanza</span></div>
           </li>
         </ol>
         <p class="circuit-note">Short on time? The 7-day version keeps Muhazi, Rulindo and Nyamasheke as lunch stops instead of overnights. Want this built around your dates? <a href={pay(79, 'Custom Rwanda itinerary - RwandaVisa.com')} target="_blank" rel="noopener">Custom itinerary — $79</a></p>
@@ -266,75 +265,88 @@ const mapStops = tripPlans[0].stops;
       }
       var plans = JSON.parse(document.getElementById('route-data').textContent);
       if (!plans.length) return;
-      var mapReady = false, pendingPlan = plans[0];
+      var mapReady = false, map = null, layer = null, car = null;
+      var markers = [], pts = [], seg = 0, t0 = null, pausedUntil = 0, hovering = false;
+      var SEG_MS = 2600, PAUSE_MS = 2400;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var pendingPlan = plans[0];
+      var CAR_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16 6.5 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 2 1.5L19 16"/><path d="M4 16h16v3h-2.5"/><path d="M4 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg>';
+      var FLAG_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>';
+      function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+      function renderItin(plan) {
+        var blurb = document.getElementById('planBlurb');
+        if (blurb) blurb.textContent = plan.blurb;
+        var list = document.getElementById('itinList');
+        if (!list) return;
+        var html = plan.stops.map(function (st, i) {
+          return '<li class="itin-item" data-idx="' + i + '"><span class="itin-n">' + (i + 1) + '</span>' +
+            '<div class="itin-body"><span class="itin-top"><a class="itin-name" href="/destinations/' + st.slug + '/">' + esc(st.name) + '</a>' +
+            (st.sleep ? '<span class="itin-sleep">Sleep here</span>' : '') + '</span>' +
+            '<span class="itin-drive">' + (i === 0 ? esc(st.drive || 'Start') : CAR_SVG + '<span>' + esc(st.drive) + '</span>') + '</span></div></li>';
+        }).join('');
+        html += '<li class="itin-item itin-end"><span class="itin-n itin-flag">' + FLAG_SVG + '</span>' +
+          '<div class="itin-body"><span class="itin-top"><span class="itin-name">Back to Kigali</span></span>' +
+          '<span class="itin-drive">' + CAR_SVG + '<span>' + esc(plan.back) + '</span></span></div></li>';
+        list.innerHTML = html;
+      }
+      function renderPlan(plan) {
+        pendingPlan = plan;
+        renderItin(plan);
+        if (!mapReady || !map || !layer) return;
+        layer.clearLayers();
+        var stops = plan.stops;
+        pts = stops.map(function (st) { return [st.lat, st.lng]; });
+        pts.push(pts[0]);
+        L.polyline(pts, { color: '#a9823c', weight: 4, dashArray: '8 8' }).addTo(layer);
+        markers = stops.map(function (st, i) {
+          return L.marker([st.lat, st.lng]).addTo(layer)
+            .bindPopup('<div class="map-pop"><img src="' + st.img + '" alt="' + esc(st.name) + '"><strong>' + (i + 1) + '. ' + esc(st.name) + '</strong>' + (st.sleep ? '<br>Sleep here' : '') + (i > 0 && st.drive ? '<br>' + esc(st.drive) : '') + '<br>' + esc(st.why) + '<br><a href="/destinations/' + st.slug + '/">Explore ' + esc(st.name) + ' \u2192</a></div>');
+        });
+        car = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="car-icon" aria-hidden="true">\uD83D\uDE97</div>', iconSize: [38,38], iconAnchor: [19,19] }), interactive: false, zIndexOffset: 1000 }).addTo(layer);
+        map.invalidateSize();
+        map.fitBounds(L.latLngBounds(pts).pad(0.12));
+        seg = 0; t0 = null; pausedUntil = performance.now() + PAUSE_MS;
+        if (markers[0]) markers[0].openPopup();
+        var mapEl2 = document.getElementById('rwandaMap');
+        if (mapEl2) mapEl2.setAttribute('data-plan', plan.id);
+      }
       var sel0 = document.getElementById('planSelect');
       if (sel0) sel0.addEventListener('change', function () {
-        pendingPlan = plans.find(function (pl) { return pl.id === sel0.value; }) || plans[0];
-        var bl = document.getElementById('planBlurb'); if (bl) bl.textContent = pendingPlan.blurb;
+        var plan = plans.find(function (pl) { return pl.id === sel0.value; }) || plans[0];
+        renderPlan(plan);
+        if (!mapReady) loadLeaflet();
         if (window.innerWidth < 900) document.getElementById('rwandaMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (mapReady) renderPlan(pendingPlan); else loadLeaflet();
+      });
+      var itinEl = document.getElementById('itinList');
+      if (itinEl) itinEl.addEventListener('mouseover', function (e) {
+        var li = e.target.closest ? e.target.closest('li[data-idx]') : null;
+        if (!li || !mapReady) return;
+        var m = markers[Number(li.getAttribute('data-idx'))];
+        if (m) m.openPopup();
       });
       function loadLeaflet() {
         if (window.L) { initMap(); return; }
         if (loadLeaflet.loading) return; loadLeaflet.loading = true;
         var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
-        var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; js.onload = initMap; document.body.appendChild(js);
+        var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        js.onload = initMap;
+        js.onerror = function () { loadLeaflet.loading = false; };
+        document.body.appendChild(js);
       }
       var mapEl = document.getElementById('rwandaMap');
       if ('IntersectionObserver' in window && mapEl) {
         new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { ob.disconnect(); loadLeaflet(); } }, { rootMargin: '400px' }).observe(mapEl);
       } else loadLeaflet();
-      function initMap() {
-      if (mapReady || !window.L) return; mapReady = true;
-      var map = L.map('rwandaMap', { scrollWheelZoom: false });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(map);
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var layer = L.layerGroup().addTo(map);
-      var car = null, markers = [], pts = [], seg = 0, t0 = null, pausedUntil = 0, hovering = false;
-      var SEG_MS = 2600, PAUSE_MS = 2400;
-      map.on('mouseover', function(){ hovering = true; });
-      map.on('mouseout', function(){ hovering = false; });
-      function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-      function renderPlan(plan) {
-        layer.clearLayers();
-        var stops = plan.stops;
-        pts = stops.map(function (s) { return [s.lat, s.lng]; });
-        pts.push(pts[0]);
-        L.polyline(pts, { color: '#a9823c', weight: 4, dashArray: '8 8' }).addTo(layer);
-        markers = stops.map(function (s, i) {
-          return L.marker([s.lat, s.lng]).addTo(layer)
-            .bindPopup('<div class="map-pop"><img src="' + s.img + '" alt="' + esc(s.name) + '"><strong>' + (i + 1) + '. ' + esc(s.name) + '</strong>' + (s.sleep ? '<br>🛏️ Sleep here' : '') + (i > 0 && s.drive ? '<br>🚗 ' + esc(s.drive) : '') + '<br>' + esc(s.why) + '<br><a href="/destinations/' + s.slug + '">Explore ' + esc(s.name) + ' \u2192</a></div>');
-        });
-        car = L.marker(pts[0], { icon: L.divIcon({ className: '', html: '<div class="car-icon" aria-hidden="true">\uD83D\uDE97</div>', iconSize: [38,38], iconAnchor: [19,19] }), interactive: false, zIndexOffset: 1000 }).addTo(layer);
-        map.fitBounds(L.latLngBounds(pts).pad(0.12));
-        seg = 0; t0 = null; pausedUntil = performance.now() + PAUSE_MS;
-        markers[0].openPopup();
-        var blurb = document.getElementById('planBlurb');
-        if (blurb) blurb.textContent = plan.blurb;
-        var list = document.getElementById('itinList');
-        if (list) {
-          var html = stops.map(function (s, i) {
-            return '<li><span class="itin-n">' + (i + 1) + '</span><div><strong><a href="/destinations/' + s.slug + '">' + esc(s.name) + '</a></strong>' +
-              (s.sleep ? '<span class="itin-sleep">🛏️ Sleep here</span>' : '') +
-              '<span class="itin-drive">' + (i === 0 ? esc(s.drive || 'Start') : '🚗 ' + esc(s.drive)) + '</span></div></li>';
-          }).join('');
-          html += '<li><span class="itin-n">🏁</span><div><strong>Back to Kigali</strong><span class="itin-drive">🚗 ' + esc(plan.back) + '</span></div></li>';
-          list.innerHTML = html;
-        }
-      }
       function frame(ts) {
         requestAnimationFrame(frame);
-        if (reduced || hovering || document.hidden || !car) { t0 = null; return; }
+        if (reduced || hovering || document.hidden || !car || pts.length < 2) { t0 = null; return; }
         if (ts < pausedUntil) return;
         if (t0 === null) t0 = ts;
         var t = (ts - t0) / SEG_MS;
         if (t >= 1) {
           car.setLatLng(pts[seg + 1]);
           var stopIdx = (seg + 1) % markers.length;
-          markers[stopIdx].openPopup();
+          if (markers[stopIdx]) markers[stopIdx].openPopup();
           seg = (seg + 1) % (pts.length - 1);
           t0 = null; pausedUntil = ts + PAUSE_MS;
           return;
@@ -343,8 +355,19 @@ const mapStops = tripPlans[0].stops;
         var e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
         car.setLatLng([a[0] + (b[0]-a[0])*e, a[1] + (b[1]-a[1])*e]);
       }
-      renderPlan(pendingPlan);
-      requestAnimationFrame(frame);
+      function initMap() {
+        if (mapReady || !window.L) return;
+        map = L.map('rwandaMap', { scrollWheelZoom: false });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        layer = L.layerGroup().addTo(map);
+        map.on('mouseover', function(){ hovering = true; });
+        map.on('mouseout', function(){ hovering = false; });
+        mapReady = true;
+        renderPlan(pendingPlan);
+        requestAnimationFrame(frame);
       }
     })();
   </script>
@@ -408,13 +431,20 @@ const mapStops = tripPlans[0].stops;
     .plan-bar label{font:700 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
     .plan-bar select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23145c3a' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 1rem center;border:1.5px solid var(--border);border-radius:999px;padding:.8rem 2.6rem .8rem 1.2rem;font:600 .95rem var(--sans);color:var(--ink);cursor:pointer;max-width:100%}
     .plan-bar select:focus{outline:2px solid var(--gold);outline-offset:2px}
-    .itin{list-style:none;margin:2rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
-    .itin li{display:flex;gap:.9rem;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1rem 1.1rem}
-    .itin-n{flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
-    .itin strong a{color:var(--ink);text-decoration:none}
-    .itin-sleep{margin-left:.5rem;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
-    .itin-drive{display:block;color:var(--ink2);font-size:.85rem;margin:.2rem 0}
-    .itin p{color:var(--ink2);font-size:.92rem;line-height:1.55;margin:0}
+    .itin{list-style:none;margin:0;padding:0;position:relative}
+    .itin :global(.itin-item){position:relative;display:flex;gap:.9rem;align-items:flex-start;padding:.62rem .8rem;border-radius:12px;transition:background .18s}
+    .itin :global(.itin-item:hover){background:#fff;box-shadow:var(--shadow-sm)}
+    .itin :global(.itin-item)::before{content:'';position:absolute;left:calc(.8rem + .85rem);top:2.45rem;bottom:-.35rem;width:2px;background:linear-gradient(var(--gold),rgba(169,130,60,.25))}
+    .itin :global(.itin-item:last-child)::before{display:none}
+    .itin :global(.itin-n){position:relative;z-index:1;flex:0 0 1.7rem;height:1.7rem;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;box-shadow:0 0 0 3px var(--bg,#faf7f2)}
+    .itin :global(.itin-flag){background:var(--gold);color:#fff}
+    .itin :global(.itin-body){min-width:0;padding-top:.08rem}
+    .itin :global(.itin-top){display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+    .itin :global(.itin-name){font-weight:700;font-size:.98rem;color:var(--ink);text-decoration:none;line-height:1.3}
+    .itin :global(a.itin-name:hover){color:var(--gold)}
+    .itin :global(.itin-sleep){font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--green);background:rgba(20,92,58,.1);border:1px solid rgba(20,92,58,.25);border-radius:999px;padding:.16rem .5rem;white-space:nowrap}
+    .itin :global(.itin-drive){display:flex;align-items:center;gap:.4rem;color:var(--ink2);font-size:.83rem;margin-top:.18rem;line-height:1.45}
+    .itin :global(.itin-drive svg){flex:0 0 auto;color:var(--gold)}
     @media(max-width:900px){.itin{grid-template-columns:1fr}.cards3,.dest-grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}#rwandaMap{height:420px}.hero{min-height:88vh}}
 
     .front{padding-top:2.2rem;padding-bottom:1rem}
@@ -463,16 +493,13 @@ const mapStops = tripPlans[0].stops;
 
     .circuit{padding-top:3.5rem}
     .circuit-grid{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;grid-template-areas:"head map" "itin map";gap:1.2rem 2.5rem;align-items:start}
-    .circuit-head{grid-area:head}.circuit-map{grid-area:map;position:sticky;top:1.2rem}.circuit-itin{grid-area:itin}
+    .circuit-head{grid-area:head}.circuit-map{grid-area:map;position:sticky;top:5.4rem;align-self:start;z-index:1;isolation:isolate}.circuit-itin{grid-area:itin}
     .circuit .h2{margin-bottom:.8rem}.circuit .lede{margin:0 0 1.2rem}
     .plan-blurb{color:var(--ink2);line-height:1.65;font-size:.95rem;margin:.8rem 0 0}
-    .circuit #rwandaMap{height:min(640px,78vh)}
-    .circuit .itin{grid-template-columns:1fr;gap:.45rem;margin:0}
-    .circuit .itin li{padding:.55rem .8rem;align-items:center}
-    .circuit .itin-n{flex-basis:1.7rem;height:1.7rem;font-size:.78rem}
+    .circuit #rwandaMap{height:min(600px,calc(100vh - 9.5rem));position:relative;z-index:0}
     .circuit-note{color:var(--ink2);font-size:.92rem;line-height:1.65;margin-top:1rem}
     .circuit-note a{color:var(--gold);font-weight:700}
     .circuit .dest-grid{margin-top:2.5rem}
-    @media(max-width:900px){.circuit-grid{grid-template-columns:1fr;grid-template-areas:"head" "map" "itin"}.circuit-map{position:static}.circuit #rwandaMap{height:420px}}
+    @media(max-width:900px){.circuit-grid{grid-template-columns:1fr;grid-template-areas:"head" "map" "itin"}.circuit-map{position:relative;top:auto;z-index:1;isolation:isolate}.circuit #rwandaMap{height:420px}}
   </style>
 </Layout>
