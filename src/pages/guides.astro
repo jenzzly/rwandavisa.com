@@ -128,7 +128,7 @@ const guides = await Promise.all(
               {updated && <><span style="color: var(--gold);">📅 Updated:</span> {updated}<br /></>}
               <span style="color: var(--gold);">⏱️ Reading time:</span> {readingMinutes} minute{readingMinutes === 1 ? '' : 's'}
             </div>
-            <a href={`/guides/${entry.slug}`} class="dest-link reveal d3">Read full guide →</a>
+            <a href={`/guides/${entry.slug}/`} class="dest-link reveal d3">Read full guide →</a>
           </div>
           <div class="dest-img-side"><img src={photo[0]} alt={photo[1]} loading="lazy" /></div>
         </div>
