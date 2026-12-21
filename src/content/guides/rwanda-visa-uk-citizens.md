@@ -25,11 +25,11 @@ Commercial sites charge £60–£120+ to "process" a Rwanda visa that costs Brit
 
 ### Rwanda plus Kenya or Uganda?
 
-The [East Africa Tourist Visa](/guides/east-africa-tourist-visa) is **$100** for 90 days across Rwanda, Kenya and Uganda. For Rwanda only, your free 30-day visa on arrival wins. Note the waiver is for the Rwanda entry; budget for Kenya/Uganda fees separately if you do not buy the joint visa.
+The [East Africa Tourist Visa](/guides/east-africa-tourist-visa/) is **$100** for 90 days across Rwanda, Kenya and Uganda. For Rwanda only, your free 30-day visa on arrival wins. Note the waiver is for the Rwanda entry; budget for Kenya/Uganda fees separately if you do not buy the joint visa.
 
 ### Staying longer than 30 days?
 
-Extensions go through DGIE — see our [visa extension guide](/guides/rwanda-visa-extension). A visitor visa does not allow work. British citizens applying for resident, business or missionary multiple-entry visas need a UK Police Certificate, which takes at least 10 working days, so start early.
+Extensions go through DGIE — see our [visa extension guide](/guides/rwanda-visa-extension/). A visitor visa does not allow work. British citizens applying for resident, business or missionary multiple-entry visas need a UK Police Certificate, which takes at least 10 working days, so start early.
 
 ### Frequently asked questions
 
