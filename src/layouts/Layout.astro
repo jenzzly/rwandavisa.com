@@ -6,7 +6,8 @@ export interface Props {
 }
 import '../styles/global.css';
 const { title, description = "Independent Rwanda travel guide — visa rules explained, gorilla trekking, tours, and trip planning help. Not a government website." } = Astro.props;
-const canonical = new URL(Astro.url.pathname, 'https://rwandavisa.com').href;
+const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(canonicalPath, 'https://rwandavisa.com').href;
 ---
 
 <!DOCTYPE html>
