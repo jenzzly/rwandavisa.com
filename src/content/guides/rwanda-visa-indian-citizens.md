@@ -25,11 +25,11 @@ Search "Rwanda visa for Indian citizens" and commercial sites will offer to "pro
 
 ### Combining Rwanda with Kenya or Uganda?
 
-The [East Africa Tourist Visa](/guides/east-africa-tourist-visa) costs **$100** for 90 days across Rwanda, Kenya and Uganda. For Rwanda only, your free 30-day visa on arrival is cheaper. If you leave Rwanda and re-enter on a separate trip, a new visitor visa is issued on arrival.
+The [East Africa Tourist Visa](/guides/east-africa-tourist-visa/) costs **$100** for 90 days across Rwanda, Kenya and Uganda. For Rwanda only, your free 30-day visa on arrival is cheaper. If you leave Rwanda and re-enter on a separate trip, a new visitor visa is issued on arrival.
 
 ### Staying longer than 30 days?
 
-Visitor stays can be extended through DGIE in some cases — see our [visa extension guide](/guides/rwanda-visa-extension). A visitor visa does not allow employment; for work, study or business, check the permit classes before you travel, starting with our [work permit guide](/guides/rwanda-work-permit-digital-nomad).
+Visitor stays can be extended through DGIE in some cases — see our [visa extension guide](/guides/rwanda-visa-extension/). A visitor visa does not allow employment; for work, study or business, check the permit classes before you travel, starting with our [work permit guide](/guides/rwanda-work-permit-digital-nomad/).
 
 ### Frequently asked questions
 
