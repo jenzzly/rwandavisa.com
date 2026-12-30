@@ -39,3 +39,5 @@ Send your flight details and hotel. We can arrange a fixed-price pickup and a fi
 **Before you fly:** make sure your travel medical insurance covers Rwanda for the whole trip. [SafetyWing Nomad Insurance](https://safetywing.com/nomad-insurance?referenceID=26658220&utm_source=26658220&utm_medium=Ambassador) can be bought even after departure. *(Affiliate link — we may earn a commission at no extra cost to you.)*
 
 **Data on landing:** an [Airalo Rwanda eSIM](https://airalo.tpx.lu/7IGsbrw6) activates before you land, so maps, WhatsApp and ride apps work the moment you exit arrivals — buy a local MTN SIM later for a Rwandan number and MoMo. *(Affiliate link — we may earn a commission at no extra cost to you.)*
+
+**Flight delayed or cancelled getting here?** Check whether you are owed compensation with [AirHelp](https://airhelp.tpx.lu/DfKPubWu) — they handle the claim with the airline and only charge if they win. *(Affiliate link — we may earn a commission at no extra cost to you.)*
