@@ -1,12 +1,12 @@
 ---
 label: Wildlife guide
-title: "Rwanda Gorilla Permit Cost 2026: How to Book the $1,500 Permit Safely"
-intro: The permit is $1,500, limited every day, and the single most valuable document on your trip. Here is how booking actually works, and the traps around it.
-date: 2026-12-15
+title: "Rwanda Gorilla Permit Cost 2027: How to Book Safely ($1,500 Peak, $1,050 Low Season)"
+intro: "The permit is $1,500 in peak season and $1,050 in low season for international visitors in 2027–2028, limited every day, and the single most valuable document on your trip. Here is how booking actually works, and the traps around it."
+date: 2026-12-31
 ---
 ### The basics
 
-Mountain gorilla trekking happens in **Volcanoes National Park**, near Musanze, about 2.5 hours from Kigali. A permit costs **$1,500 per person** for international visitors and covers one trek, on one date, with park guides and trackers. Only a limited number of permits are issued per day — eight visitors per gorilla family — so dry-season dates (roughly June–September and December–February) sell out months in advance.
+Mountain gorilla trekking happens in **Volcanoes National Park**, near Musanze, about 2.5 hours from Kigali. A permit costs **$1,500 per person** for international visitors in peak season (1 June–31 October) and **$1,050 in low season** under RDB promotional rates extended through 2027 and 2028 — African citizens pay $500 and EAC citizens $200 in low season; see our [gorilla permit discount guide](/guides/gorilla-permit-discount/). It covers one trek, on one date, with park guides and trackers. Only a limited number of permits are issued per day — eight visitors per gorilla family — so dry-season dates (roughly June–September and December–February) sell out months in advance.
 
 The permit is issued by the **Rwanda Development Board (RDB)**. That sentence is the whole anti-scam guide: if the money is not ultimately buying an RDB permit in your name, for your date, you don't have a permit.
 
@@ -20,11 +20,11 @@ The permit is issued by the **Rwanda Development Board (RDB)**. That sentence is
 * Ask for the operator's business registration and RDB tour-operator licence details, and check the company name matches the bank account you're paying.
 * Get everything in writing: trek date, permit cost, what's included (transport, lodging, park fees), and the cancellation terms. Permit fees are generally non-refundable and date changes are restricted — anyone promising a fully refundable permit is telling you what you want to hear.
 * Pay by a traceable method to the company, not cash to an individual, and keep the confirmation showing the permit reserved in your name.
-* Be suspicious of prices far below $1,500 for the permit itself. There is no discount channel. A "cheap permit" is either a different country's permit, a different activity, or a scam.
+* Be suspicious of prices below the official rate for your category and season ($1,050 low season / $1,500 peak for international visitors; $500 African citizens; $200 EAC citizens). Discounts exist only through RDB's published promotional rates — a "cheap permit" below those is either a different country's permit, a different activity, or a scam.
 
 ### Uganda and Congo comparisons
 
-Uganda's gorilla permits are cheaper, and some travellers trek there instead — a legitimate choice, but a different trip: longer drives, different parks, and a Ugandan visa. What is not legitimate is a seller blurring the two. If your itinerary says Volcanoes National Park, Rwanda, the permit is $1,500. Full stop.
+Uganda's gorilla permits are cheaper, and some travellers trek there instead — a legitimate choice, but a different trip: longer drives, different parks, and a Ugandan visa. What is not legitimate is a seller blurring the two. If your itinerary says Volcanoes National Park, Rwanda, the permit is the RDB rate for your category and season — $1,500 peak or $1,050 low season for international visitors.
 
 ### Planning around the permit
 
