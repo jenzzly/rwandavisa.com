@@ -33,7 +33,7 @@ Need more than 30 days? Extensions are handled inside Rwanda through the DGIE/Ir
 
 ### The money question Nigerians actually ask us: gorilla permits
 
-A standard gorilla permit is $1,500, but Rwanda has run a regional promotion pricing permits at **$500 for African citizens and residents in Africa** (and $200 for Rwandan/EAC citizens), excluding June–October. The published promotion runs **to 31 December 2026**, and 2027 terms had not been announced when we checked — so if a gorilla trek is the point of your trip, confirm the current rate with the Rwanda Development Board or a licensed operator before assuming $500 still applies. The separate November–May multi-park discount (about $1,050) and exact conditions are in our [gorilla permit discount guide](/guides/gorilla-permit-discount/), and a workable route is in the [5-day itinerary](/guides/rwanda-5-day-itinerary/).
+A standard gorilla permit is $1,500, but as a Nigerian citizen you qualify for the **$500 African-citizen promotional rate** in low season (November to May, excluding 1 June–31 October) with a valid passport. RDB extended these promotional rates through the low seasons of **2027 and 2028** (announced late December 2026), so the $500 rate is not expiring — still confirm your rate for your exact date with the Rwanda Development Board or a licensed operator before paying. Full rates and documents are in our [gorilla permit discount guide](/guides/gorilla-permit-discount/), and a workable route is in the [5-day itinerary](/guides/rwanda-5-day-itinerary/).
 
 ### Frequently asked questions
 

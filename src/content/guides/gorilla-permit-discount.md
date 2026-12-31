@@ -1,49 +1,55 @@
 ---
 label: Gorilla permits
-title: Rwanda gorilla permit discount 2026 — pay $1,050 instead of $1,500
-intro: From November to May, Rwanda takes 30% off the $1,500 gorilla permit if you also stay two nights in Akagera or Nyungwe. Here are the exact conditions, the regional $500/$200 rates, and what is confirmed for 2027.
-date: 2026-12-16
+title: "Rwanda gorilla permit discount 2027 — pay $1,050 instead of $1,500"
+intro: "RDB has extended promotional gorilla permit rates to the low seasons of 2027 and 2028: international visitors pay $1,050 instead of $1,500, African citizens $500, EAC citizens $200. Here are the exact rates, documents and dates."
+date: 2026-12-31
 ---
 ### The short answer
 
-A Volcanoes National Park gorilla permit costs **$1,500 per person** for international visitors, issued by the Rwanda Development Board (RDB) for one trek on one date. Three legitimate ways to pay less:
+A Volcanoes National Park gorilla permit costs **$1,500 per person** for international visitors in peak season, issued by the Rwanda Development Board (RDB) for one trek on one date. In **low season**, promotional rates now run through **2027 and 2028** (RDB public notice, reported 28 December 2026):
 
-* **$1,050** — 30% low-season discount, **November to May**, combined with two nights in Akagera or Nyungwe (conditions below)
-* **$500** — promotional rate for African citizens and foreign residents in Africa, through **31 December 2026**, not valid June–October 2026
-* **$200** — promotional rate for Rwandan and East African Community citizens, same 2026 terms
+* **$1,050** — international visitors, low season, valid passport only
+* **$500** — African citizens (valid passport), and African/Rwandan residents with a resident ID, diplomatic card, or a valid visa covering at least four consecutive months
+* **$200** — East African Community citizens, national ID or valid passport
+* **RWF 250,000** — Rwandan citizens, national ID or valid passport (minors without ID may use a birth certificate)
 
-### The $1,050 multi-park discount, exactly
+Low season excludes **1 June to 31 October** each year — in practice, November to May. Peak-season permits stay at the standard rates.
 
-RDB's conditions for the 30% discount:
+### What changed for 2027
 
-* Travel **November to May** (the discount does not apply June–October)
-* Stay **two paid nights in Akagera or Nyungwe** with a hotel payment receipt and at least one paid activity, **or one night in each** on consecutive nights with an activity
-* **One discounted permit per person** per three-day/two-night stay
-* Book and pay the hotel and activity first — the discount application needs the receipts
+The previous promotion was due to expire on 31 December 2026. RDB extended it for the low seasons of **2027 and 2028** and, as reported, international visitors now qualify for the $1,050 rate with **only a valid passport**. That is a change from the 2026 arrangement, where the 30% discount was tied to staying two nights in Akagera or Nyungwe with a paid activity.
 
-That saves **$450 per person** — $900 for a couple — and Akagera or Nyungwe is worth the nights anyway. See our [Akagera safari guide](/guides/akagera-safari/) for park fees and our [Nyungwe chimpanzee guide](/guides/nyungwe-chimpanzee-trekking/) for the other option.
+One caution while this rolls out: RDB's booking portal may still display the earlier multi-park conditions during the transition. Before you pay anyone, confirm the rate for your exact trek date and category with RDB (call centre 1415, info@rdb.rw) or a licensed operator, and get the permit price in writing. Promotional rates apply to **new permit bookings** — permits already purchased are not exchanged or refunded.
 
-### Regional rates: $500 and $200
+That is a **$450 saving per person** — $900 for a couple — for travelling November to May instead of June to October. Akagera and Nyungwe are still worth adding for the safari and chimpanzees; see our [Akagera safari guide](/guides/akagera-safari/) and [Nyungwe chimpanzee guide](/guides/nyungwe-chimpanzee-trekking/). They are just no longer the price of unlocking the discount, as reported under the new notice.
 
-Through 31 December 2026 (excluding June–October 2026), RDB's promotional rates are **$500** for citizens of African countries and foreign residents in Africa (including foreign residents of Rwanda), and **$200** for Rwandan and EAC citizens. Carry proof of citizenship or residence; the rate is set by your status, not by which operator you book through.
+### Which rate do you pay?
 
-### What about 2027?
+Your category is set by your documents, not by which operator you book through:
 
-As of December 2026, RDB has published **no 2027 change** to the $1,500 international permit, and the $500/$200 promotional rates are stated to run to 31 December 2026 — whether they are extended into 2027 is **not yet announced**. The November–May 30% multi-park discount is the standing low-season offer. If you are travelling in 2027, budget $1,500 (or $1,050 if your dates and itinerary fit the discount) and confirm your rate with RDB or a licensed operator before paying anyone.
+* **International visitor** (outside the categories below): $1,050 low season / $1,500 peak
+* **African citizen**: $500 low season with a valid passport
+* **African or Rwandan resident**: $500 low season with resident ID, diplomatic card, or a visa covering at least four consecutive months
+* **EAC citizen**: $200 low season with national ID or passport
+* **Rwandan citizen**: RWF 250,000 low season with national ID or passport
+
+Carry the same document you booked with — it is checked against your permit.
+
+### Frequently asked questions
+
+**When is the Rwanda gorilla permit cheapest?** November to May. International visitors pay $1,050 instead of $1,500; African citizens and qualifying residents pay $500; EAC citizens $200; Rwandan citizens RWF 250,000. These promotional rates run through the low seasons of 2027 and 2028.
+
+**Do I still need two nights in Akagera or Nyungwe for the $1,050 rate?** Under the RDB notice reported on 28 December 2026, no — international visitors need only a valid passport. That replaces the 2026 multi-park condition. Because the booking portal may lag the announcement, confirm your rate before paying.
+
+**Can I get the discount in July?** No — 1 June to 31 October is excluded every year. Budget the full $1,500 in peak season.
+
+**Is the $500 African rate valid in 2027?** Yes — RDB extended it through the low seasons of 2027 and 2028, excluding 1 June to 31 October.
+
+**I already bought a permit at $1,500. Can I get the difference back?** No. Promotional rates apply to new bookings only; purchased permits are not exchanged or refunded.
 
 ### How to book without overpaying
 
 Permits are issued by RDB at the rates above — an operator may charge for guiding, transport and lodges, but the permit itself should be at cost. Book early: only 96 permits a day across 12 habituated families, maximum eight visitors per family, one hour with the gorillas, minimum age 15, 7am briefing at Kinigi. Full steps in our [gorilla permit booking guide](/guides/gorilla-permit-booking/), and total trip maths in [what a 7-day Rwanda trip costs](/guides/rwanda-trip-cost-7-days/).
-
-### Frequently asked questions
-
-**When is the Rwanda gorilla permit cheapest?** November to May with the multi-park discount ($1,050), or year-round at $500/$200 if you qualify for the 2026 regional promotional rates outside June–October.
-
-**Do I have to stay in Akagera AND Nyungwe?** No. Two nights in either park, or one consecutive night in each, with a paid activity.
-
-**Can I get the discount in July?** No — June to October is excluded. Budget the full $1,500 in peak season.
-
-**Is the $500 African rate valid in 2027?** Not confirmed. It is published to 31 December 2026; check RDB before relying on it for 2027 travel.
 
 ### Before you book
 
